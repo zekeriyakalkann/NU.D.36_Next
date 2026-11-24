@@ -21,7 +21,10 @@ namespace NU36.Editor
     /// </summary>
     public static class TeslimKopyasi
     {
-        public static readonly string[] Sahneler = { "Assets/Scenes/AnaMenu.unity", "Assets/Scenes/Bolum4_KursunDaglari.unity" };
+        /// <summary>Hafta 8's scenes (the default). Lab 9: other scenes with -teslimSahneler "a.unity;b.unity".</summary>
+        public static readonly string[] VarsayilanSahneler = { "Assets/Scenes/AnaMenu.unity", "Assets/Scenes/Bolum4_KursunDaglari.unity" };
+        public static string[] Sahneler =>
+            Arguman("-teslimSahneler")?.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).ToArray() ?? VarsayilanSahneler;
         static readonly string[] HepsiKlasorler = { "Assets/Scripts", "Assets/Settings" };
         static readonly string[] Tekil = { "Assets/InputSystem_Actions.inputactions", "Assets/VARLIKLAR.md" };
 

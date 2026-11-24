@@ -183,3 +183,8 @@ Plan: `Lab9_Plan.md`. State: `Lab9_Implementation.md`.
 - **Player:** `-executeMethod NU36.Editor.BuildCommands.BuildWindowsBolum5` → `Builds/Windows_Bolum5/NU.D.36.exe` (starts in Bölüm 5); `BuildWindowsOyun` → `Builds/Windows_Oyun/` (menu first; GÖREVE BAŞLA opens Bölüm 5).
 - **Main menu:** `-executeMethod NU36.Editor.Lab9Menu.Guncelle` (the Bölüm 5 builder also does it).
 - **Keys in Bölüm 5:** as Bölüm 4 — W/S nose, A/D turn, ↑/↓ throttle, Ctrl or left mouse = machine gun, Space = bomb, T = next target, O = firing assist, M = GPS, K = flight mode, F/B = brake, R = restart after the end, Esc = menu.
+
+## Lab 9 submission (Hafta 9)
+- Close Unity, then from the workspace root: `powershell -ExecutionPolicy Bypass -File Tools\Teslim\teslim_h9.ps1 -ZipAdi <ad> -Hedef <klasör>` → `<klasör>\<ad>.zip` (15–25 min; `-BuildYok` skips the check build).
+- Contents: AnaMenu, Bölüm 4 and Bölüm 5 with their dependencies, all scripts, URP settings, input actions, `VARLIKLAR.md`, Packages, ProjectSettings (build list = the three scenes). No video (the Hafta 9 worksheet asks for none). `TeslimKopyasi` takes the scene list with `-teslimSahneler "a.unity;b.unity"` (default: Hafta 8's two scenes).
+- Logs: `Logs/lab9/teslim_*.log`, `teslim_dogrulama.txt`.
