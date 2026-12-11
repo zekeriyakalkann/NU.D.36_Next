@@ -41,7 +41,7 @@ namespace NU36.Tests
             return tex;
         }
 
-        static void Kaydet(Camera oyun, string ad, int w, int h)
+        internal static void Kaydet(Camera oyun, string ad, int w, int h, string klasor = null)
         {
             // Game view (with its post-processing).
             var hdr = new RenderTexture(w, h, 24, RenderTextureFormat.DefaultHDR);
@@ -103,8 +103,9 @@ namespace NU36.Tests
             }
             zemin.SetPixels(a);
             zemin.Apply();
-            Directory.CreateDirectory(Dir);
-            File.WriteAllBytes(Path.Combine(Dir, $"{ad}_{w}x{h}.png"), zemin.EncodeToPNG());
+            string hedef = klasor ?? Dir;
+            Directory.CreateDirectory(hedef);
+            File.WriteAllBytes(Path.Combine(hedef, $"{ad}_{w}x{h}.png"), zemin.EncodeToPNG());
             foreach (Object o in new Object[] { zemin, ust }) Object.Destroy(o);
             foreach (RenderTexture r in new[] { hdr, ldr, ui }) { r.Release(); Object.Destroy(r); }
         }

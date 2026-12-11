@@ -110,6 +110,19 @@ namespace NU36.Tests
             Assert.AreEqual(Lab9SceneBuilder.SceneName, menu.Bolumler[7].sahne);
             foreach (AnaMenu.Bolum b in menu.Bolumler)
                 Assert.Contains($"Assets/Scenes/{b.sahne}.unity", yollar, b.ad);
+            // TÜM HAFTALAR (D-139): the scene's list is AnaMenu.TumHaftalar() with a description and a preview per week.
+            AnaMenu.Bolum[] haftalar = AnaMenu.TumHaftalar();
+            Assert.AreEqual(haftalar.Length, menu.Bolumler.Count);
+            for (int i = 0; i < haftalar.Length; i++)
+            {
+                Assert.AreEqual(haftalar[i].ad, menu.Bolumler[i].ad);
+                Assert.AreEqual(haftalar[i].sahne, menu.Bolumler[i].sahne);
+                Assert.AreEqual(haftalar[i].aciklama, menu.Bolumler[i].aciklama);
+                Assert.IsFalse(string.IsNullOrWhiteSpace(menu.Bolumler[i].aciklama), haftalar[i].sahne + " description");
+                Assert.IsNotNull(menu.Bolumler[i].onizleme, haftalar[i].sahne + " preview");
+                Assert.AreEqual(HaftalarMenu.OnizlemeYolu(haftalar[i].sahne), AssetDatabase.GetAssetPath(menu.Bolumler[i].onizleme));
+                StringAssert.StartsWith($"Hafta {i + 2} · ", haftalar[i].ad, "one entry per week, Hafta 2 … 9 in order");
+            }
             Assert.IsNotNull(Tek<Camera>(roots));
             Assert.IsFalse(roots.SelectMany(r => r.GetComponentsInChildren<Component>(true)).Any(c => c == null), "missing script");
         }

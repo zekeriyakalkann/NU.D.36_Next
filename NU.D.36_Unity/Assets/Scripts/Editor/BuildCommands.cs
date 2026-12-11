@@ -33,7 +33,7 @@ namespace NU36.Editor
         // Lab 7 night mission player: Rota07 first.
         public static void BuildWindowsRota07() => Build("../Builds/Windows_Rota07/NU.D.36.exe", Lab7SceneBuilder.ScenePath);
 
-        // Game player: the main menu first (GÖREVE BAŞLA → Rota07, BÖLÜM SEÇ → every lab scene).
+        // Game player: the main menu first (GÖREVE BAŞLA → the latest mission, TÜM HAFTALAR → every week, D-139).
         public static void BuildWindowsOyun() => Build("../Builds/Windows_Oyun/NU.D.36.exe", MenuSceneBuilder.ScenePath);
 
         // Lab 8: player that starts straight in Bölüm 4 (video recording); Esc → menu still reaches the other levels.

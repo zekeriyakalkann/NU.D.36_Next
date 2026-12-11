@@ -188,3 +188,10 @@ Plan: `Lab9_Plan.md`. State: `Lab9_Implementation.md`.
 - Close Unity, then from the workspace root: `powershell -ExecutionPolicy Bypass -File Tools\Teslim\teslim_h9.ps1 -ZipAdi <ad> -Hedef <klasör>` → `<klasör>\<ad>.zip` (15–25 min; `-BuildYok` skips the check build).
 - Contents: AnaMenu, Bölüm 4 and Bölüm 5 with their dependencies, all scripts, URP settings, input actions, `VARLIKLAR.md`, Packages, ProjectSettings (build list = the three scenes). No video (the Hafta 9 worksheet asks for none). `TeslimKopyasi` takes the scene list with `-teslimSahneler "a.unity;b.unity"` (default: Hafta 8's two scenes).
 - Logs: `Logs/lab9/teslim_*.log`, `teslim_dogrulama.txt`.
+
+## Main menu: TÜM HAFTALAR (2026-12-11)
+Details: `Haftalar_Menusu.md` (D-139 … D-141).
+- **List and previews into AnaMenu:** **NU36 → Menu → Update TÜM HAFTALAR List** or `-executeMethod NU36.Editor.HaftalarMenu.Guncelle` (idempotent; the week texts are in `AnaMenu.TumHaftalar`).
+- **New previews:** `-runTests -testPlatform PlayMode -testFilter NU36.Tests.HaftaOnizlemeKayit` → `Assets/UI/Haftalar/*.png`, then the command above.
+- **Tests:** EditMode `-testFilter NU36.Tests.MenuTests`; PlayMode `-testFilter "NU36.Tests.MenuPlayTests;NU36.Tests.HaftalarTurTests"`.
+- **Player:** `BuildWindowsOyun` → `Builds/Windows_Oyun/NU.D.36.exe` (menu first, every week).

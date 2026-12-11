@@ -21,6 +21,7 @@ namespace NU36.Tests
         {
             Time.timeScale = 1f;
             AudioListener.pause = false;
+            AnaMenu.DonusuUnut();
             if (DuraklatmaMenusu.Kalici != null)
                 Object.Destroy(DuraklatmaMenusu.Kalici.gameObject);
         }
@@ -54,8 +55,22 @@ namespace NU36.Tests
             basla.onClick.Invoke();
             Assert.AreEqual("Bolum5_KartalGecidi", yuklenen.Last(), "Hafta 9: the current mission (D-118, D-136)");
 
+            Assert.AreEqual("TÜM HAFTALAR", menu.Dugme("Bolumler").Yazi);
             menu.Dugme("Bolumler").onClick.Invoke();
             Assert.AreEqual(AnaMenu.Panel.Bolumler, menu.Acik);
+            // Detail card (D-139): shows the first week on opening, follows the selected week.
+            Assert.AreEqual(0, menu.SeciliHafta);
+            Assert.AreEqual("HAFTA 2 · ROTA 02", menu.KartBasligi);
+            MenuArayuzu.Sec(menu.Dugme("Bolum_Rota07"));
+            yield return null;
+            Assert.AreEqual(5, menu.SeciliHafta);
+            Assert.AreEqual("HAFTA 7 · GECE GÖREVİ", menu.KartBasligi);
+            Assert.AreEqual(menu.Bolumler[5].aciklama, menu.KartAciklamasi);
+            Assert.AreSame(menu.Bolumler[5].onizleme, menu.KartResmi);
+            // Every week button, GERİ and the card lie inside the screen (8 weeks pushed GERİ off it before D-139).
+            foreach (string ad in menu.Bolumler.Select(b => "Bolum_" + b.sahne).Append("Geri_Bolumler"))
+                EkranIcinde((RectTransform)menu.Dugme(ad).transform, ad);
+            EkranIcinde((RectTransform)menu.Dugme("Geri_Bolumler").transform.parent.Find("Kart"), "Kart");
             Assert.IsTrue(menu.Dugme("Bolum_Rota05").gameObject.activeInHierarchy);
             Assert.IsFalse(menu.Dugme("Basla").gameObject.activeInHierarchy, "main panel hidden");
             foreach (AnaMenu.Bolum b in menu.Bolumler)
@@ -105,6 +120,16 @@ namespace NU36.Tests
             menu.Dugme("Cikis").onClick.Invoke();
             Assert.IsTrue(cikti);
             Assert.AreEqual(1f, Time.timeScale);
+        }
+
+        static void EkranIcinde(RectTransform r, string ad)
+        {
+            var k = new Vector3[4];
+            r.GetWorldCorners(k);   // overlay canvas: screen pixels
+            Assert.GreaterOrEqual(k[0].x, -0.5f, ad + " left");
+            Assert.GreaterOrEqual(k[0].y, -0.5f, ad + " bottom");
+            Assert.LessOrEqual(k[2].x, Screen.width + 0.5f, ad + " right");
+            Assert.LessOrEqual(k[2].y, Screen.height + 0.5f, ad + " top");
         }
 
         [UnityTest]

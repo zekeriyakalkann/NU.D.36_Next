@@ -335,3 +335,14 @@ NOT TESTED / USER:
 Only Bölüm 5 files changed in this round (shared scripts untouched), so the earlier labs' suites were not rerun.
 
 NOT TESTED / USER: watching the landing in the built game with a keyboard.
+
+## 14. TÜM HAFTALAR menu, 2026-12-11
+Details: `Haftalar_Menusu.md` (D-139 … D-141). Logs: `Logs/haftalar/`.
+| Test | Result |
+|---|---|
+| EditMode, all (`editmode_tum.xml`) | 287 passed, 1 failed, 1 skipped. The failure was `Lab8VarlikTests.Register_…` on Bölüm 5 rows of `VARLIKLAR.md` written after the Lab 9 run (D-141), not the menu; after the fix `MenuTests` + `Lab8VarlikTests` 9/9 passed (`editmode_menu_varlik.xml`) |
+| PlayMode, all (`playmode_tum.xml`) | 160 passed, 0 failed, 6 skipped (the explicit image tests). Includes `HaftalarTurTests`: each of the 8 weeks opened from its menu button (real scene load), 2 s running, paused with the scene's own or the persistent pause menu, ANA MENÜ → back on the list with that week selected; no error logged |
+| Previews (`HaftaOnizlemeKayit`, explicit) | 8 pictures in `Assets/UI/Haftalar/`, all assigned (`HaftalarMenu`: "8 weeks, 8 with a preview") |
+| Panel images (`Logs/haftalar/gorsel/`) | 1920×1080, 1280×720, 1440×1080 (4:3): list, GERİ and card inside the screen; checked by eye |
+| Scene bytes | Only `AnaMenu.unity` changed (`sahne_md5_once.txt`) |
+| Build `BuildWindowsOyun` | Succeeded, 0 errors (`build_oyun.log`) → `Builds/Windows_Oyun/NU.D.36.exe`. The player itself was **not run**; mouse/keyboard use of the panel by a person is NOT TESTED |

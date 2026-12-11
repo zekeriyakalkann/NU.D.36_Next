@@ -248,20 +248,36 @@ MonoBehaviour:
   bolumler:
   - ad: "Hafta 2 \xB7 Rota 02"
     sahne: Rota02
+    aciklama: "Vekt\xF6rler ve y\xF6nelim. U\xE7ak balona kendi kendine u\xE7ar, d\xF6n\xFC\u015Fte kanat yat\u0131r\u0131r; u\xE7aksavar\u0131n radar\u0131 u\xE7a\u011F\u0131 g\xF6r\xFC\u015F konisinde arar (sonu\xE7 Console'da).\nKontrol yok: izleme sahnesi."
+    onizleme: {fileID: 2800000, guid: e47a246c5e895984e8f745b673024be7, type: 3}
   - ad: "Hafta 3 \xB7 Rota 03"
     sahne: Rota03
+    aciklama: "Pilot koltu\u011Fu. U\xE7a\u011F\u0131 klavyeyle u\xE7: W / S burun, A / D yat\u0131\u015F, Q / E d\xFCmen, \u2191 / \u2193 gaz. Takip kameras\u0131 gaza g\xF6re a\xE7\u0131l\u0131r; sa\u011Fl\u0131k ve can yaz\u0131s\u0131.\nSerbest u\xE7u\u015F, g\xF6rev yok."
+    onizleme: {fileID: 2800000, guid: 004a7a1995004c9458d1237d861cdf35, type: 3}
   - ad: "Hafta 4 \xB7 Ke\u015Fif (HUD)"
     sahne: Rota04Hud
+    aciklama: "Ke\u015Fif turu. S\xFCre bitmeden \xFC\xE7 ke\u015Fif hedefinin \xFCst\xFCnden ge\xE7, puan\u0131 topla, \xFCsse d\xF6n ve in. \xC7ak\u0131l\u0131rsan ya da s\xFCre dolarsa g\xF6rev ba\u015Far\u0131s\u0131z. G\xF6stergeler HUD'da."
+    onizleme: {fileID: 2800000, guid: 03c3755d6c18e0d40b35ac5ea2657ad4, type: 3}
   - ad: "Hafta 5 \xB7 S\u0131n\u0131r Hatt\u0131"
     sahne: Rota05
+    aciklama: "B\xF6l\xFCm 2. U\xE7aksavarlar ve ses dedekt\xF6r\xFC s\u0131n\u0131r\u0131 koruyor: tepelerin arkas\u0131na saklan. D\xF6rt m\xFChimmat mevziini b\u0131rakma penceresinde (45\u201370\xB0 dal\u0131\u015F, 120\u2013260 m) bombayla vur; \xFCste ikmal al."
+    onizleme: {fileID: 2800000, guid: fdaed04755861ad4283f74a1859b77f3, type: 3}
   - ad: "Hafta 6 \xB7 Gri Kutu"
     sahne: Bolum3_GriKutu
+    aciklama: "B\xF6l\xFCm 3'\xFCn k\xE2\u011F\u0131t haritas\u0131 (1 kare = 200 m) gri kutu olarak: pist, nehir, k\xF6pr\xFC, \u0131\u015F\u0131ldak ve top yerleri. Kronometre k\xF6pr\xFCye var\u0131\u015F\u0131 ve piste d\xF6n\xFC\u015F\xFC \xF6l\xE7er; R yeniden ba\u015Flat\u0131r."
+    onizleme: {fileID: 2800000, guid: 3011cfd9e8e1a214ba6b08a7cb689f7d, type: 3}
   - ad: "Hafta 7 \xB7 Gece G\xF6revi"
     sahne: Rota07
+    aciklama: "B\xF6l\xFCm 3 gece. I\u015F\u0131ldaklardan ve iz mermilerinden ka\xE7arak nehirdeki k\xF6pr\xFCy\xFC bombala, \u015Fafaktan \xF6nce \xFCsse d\xF6n ve in. Yard\u0131mlar: K kolay u\xE7u\u015F, T / O hedefleme, M GPS."
+    onizleme: {fileID: 2800000, guid: 776fc93479c44de41954b273f16ea3bb, type: 3}
   - ad: "Hafta 8 \xB7 Kur\u015Fun Da\u011Flar\u0131"
     sahne: Bolum4_KursunDaglari
+    aciklama: "B\xF6l\xFCm 4. Da\u011Flardaki treni koru: tanklar\u0131, u\xE7aksavarlar\u0131 ve d\xFC\u015Fman u\xE7aklar\u0131n\u0131 makineli (Ctrl / sol t\u0131k) ve bombayla sustur. Tren g\xFCvenli b\xF6lgeye var\u0131nca \xFCsse d\xF6n."
+    onizleme: {fileID: 2800000, guid: 370fa1ee93be28f4e96e936f9c60e20b, type: 3}
   - ad: "Hafta 9 \xB7 Kartal Ge\xE7idi"
     sahne: Bolum5_KartalGecidi
+    aciklama: "B\xF6l\xFCm 5. Ge\xE7itten koya u\xE7 ve tank \xE7\u0131karan 12 \xE7\u0131karma gemisini durdur; koruma u\xE7aklar\u0131 sana sald\u0131r\u0131r. Karaya 12 tank \xE7\u0131karsa k\u0131y\u0131 d\xFC\u015Fer."
+    onizleme: {fileID: 2800000, guid: 0d4da7cfa7cdf6e468a2bd18a3494678, type: 3}
   geriTusu:
     m_Name: Geri
     m_Type: 1

@@ -21,6 +21,9 @@ namespace NU36
         /// <summary>Row shown at the moment; for tests.</summary>
         public int GorselSatir { get; private set; }
 
+        /// <summary>Raised when the button becomes highlighted (mouse over) or selected (keyboard / gamepad).</summary>
+        public event System.Action Secildi;
+
         public Text Etiket
         {
             get => etiket;
@@ -39,7 +42,7 @@ namespace NU36
             switch (state)
             {
                 case SelectionState.Highlighted:
-                case SelectionState.Selected: GorselSatir = Uzerinde; break;
+                case SelectionState.Selected: GorselSatir = Uzerinde; Secildi?.Invoke(); break;
                 case SelectionState.Pressed: GorselSatir = Basili; break;
                 case SelectionState.Disabled: GorselSatir = Pasif; break;
                 default: GorselSatir = Normal; break;
