@@ -30,9 +30,9 @@ Bölüm 5'te kullanılan hazır varlıklar. Yeni indirilen yalnız kum dokusu; g
 |---|---|---|---|---|
 | Kum dokusu: `coast_sand_01` (kumsal ve sığ deniz dibi); 2K, Diffuse ve Normal (GL) | `Bolum5/Dokular` | Poly Haven: https://polyhaven.com/a/coast_sand_01 | CC0 | Hayır: dosyalar aynen; arazi katmanında hafif renk tonu verildi |
 | Tank (gemiden inen araç) | `Bolum4/Modeller/Tank` (Bölüm 4'teki dosya) | Quaternius, "Animated Tanks": https://quaternius.com/packs/animatedtanks.html | CC0 1.0 | Evet: 7 m gövde olacak biçimde ölçeklendi; silahsız `CikarmaTanki` prefab'ı (`Bolum5/Prefablar`). Geometri değişmedi |
-| Düşman (koruma) uçağı: "Aeroplane" | `Bolum4/Modeller/DusmanUcagi` (Bölüm 4'teki prefab) | Poly Pizza, yazar **Gilang Romadhan**: https://poly.pizza/m/9VeIc0cybp4 | CC BY 3.0. Yazar: Gilang Romadhan | Bölüm 4'teki gibi (ek değişiklik yok) |
-| Çam ağaçları ve kayalar | `Bolum4/Modeller/Doga` | Quaternius, "Ultimate Nature Pack": https://quaternius.com/packs/ultimatenature.html | CC0 1.0 | Bölüm 4'teki gibi |
-| Arazi dokuları (`aerial_grass_rock`, `aerial_rocks_02`, `cliff_side`, `gravel_road`) | `Bolum4/Dokular` | Poly Haven (bağlantılar yukarıda) | CC0 | Bölüm 4'teki katmanlar aynen |
+| Düşman (koruma) uçağı: "Aeroplane" | `Bolum4/Modeller/DusmanUcagi` (Bölüm 4'teki prefab) | Poly Pizza, yazar **Gilang Romadhan**: https://poly.pizza/m/9VeIc0cybp4 | CC BY 3.0. Yazar: Gilang Romadhan | Evet: Bölüm 4'teki değişiklikler (ek değişiklik yok) |
+| Çam ağaçları ve kayalar | `Bolum4/Modeller/Doga` | Quaternius, "Ultimate Nature Pack": https://quaternius.com/packs/ultimatenature.html | CC0 1.0 | Evet: Bölüm 4'teki değişiklikler (ek değişiklik yok) |
+| Arazi dokuları (`aerial_grass_rock`, `aerial_rocks_02`, `cliff_side`, `gravel_road`) | `Bolum4/Dokular` | Poly Haven: https://polyhaven.com (her dokunun bağlantısı yukarıdaki Bölüm 4 tablosunda) | CC0 | Hayır: Bölüm 4'teki katmanlar aynen |
 
 ## Hazır olmayan öğeler (kendi yapımımız)
 - **Çıkarma gemisi:** Unity'nin temel şekillerinden (küp, silindir) kodla kurulur (`Scripts/Editor/Lab9Varliklar.cs`): gövde, açık güverte, kıç köşkü, köprü üstü, direk, baca ve menteşeli pruva rampası. İçinde ve üstünde insan figürü yok; bayrak, arma ya da numara yok.
