@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NU36
@@ -10,9 +11,12 @@ namespace NU36
     /// <item>along the deck to the bow (slowly) and down the ramp, pitched with it; where the ramp meets the surf the water
     /// splashes;</item>
     /// <item>onto the wet sand — out of the water, it has landed (<see cref="KarayaCikti"/>, the worksheet's count);</item>
-    /// <item>up the beach and inland to its parking spot like a vehicle: it speeds up, steers in curves towards each point,
-    /// follows the ground (pitch and roll from the slope) and raises dust; it slows down and stops at its spot.</item>
+    /// <item>up the beach and inland to its place in the assembly area like a vehicle: it speeds up, steers in curves towards
+    /// each point, follows the ground (pitch and roll from the slope) and raises dust; it slows down and stops at its
+    /// spot.</item>
     /// </list>
+    /// Lab 10: on land it finds its own way (<see cref="KiyiYolu"/>) round rocks and wrecks, plans again when a new obstacle
+    /// (<see cref="YolEngeli"/>) lies on the way, gives way to other tanks, and is an obstacle itself once parked.
     /// Unarmed: the worksheet only counts the landing. No crew model.
     /// </summary>
     public class CikarmaTanki : MonoBehaviour
@@ -31,6 +35,13 @@ namespace NU36
         [Tooltip("Water splash where the tank leaves the ramp into the surf (prefab, removes itself).")]
         [SerializeField] GameObject sicramaOn;
 
+        /// <summary>Radius of a parked tank as an obstacle; distance at which a tank waits for the one ahead.</summary>
+        const float ParkYaricapi = 3f, YolVermeMesafesi = 13f;
+        static readonly List<CikarmaTanki> yuruyenler = new List<CikarmaTanki>();
+        static int sonrakiNo;
+        int no, yolSurumu;
+        float sonrakiKontrol;
+
         Vector3[] yol = new Vector3[0];
         int sira, karaSirasi;
         float yon, hiz, egim, yatma;
@@ -42,6 +53,9 @@ namespace NU36
         /// <summary>Pitch of the hull (°, nose down positive), smoothed.</summary>
         public float Egim => egim;
         public bool TozCikiyor => toz != null && toz.emission.enabled;
+        /// <summary>The planned way (from the landing point on) and how often it was planned.</summary>
+        public IReadOnlyList<Vector3> Yol => yol;
+        public int PlanSayisi { get; private set; }
         public event Action<CikarmaTanki> KarayaCikti;
 
         void Awake()
@@ -75,8 +89,56 @@ namespace NU36
             }
             yon = transform.eulerAngles.y;
             egim = 0f;
+            no = sonrakiNo++;
             Simdiki = Durum.Iniyor;
             if (toz != null) toz.Play(true);
+        }
+
+        void OnDisable() => yuruyenler.Remove(this);
+
+        /// <summary>Plans the way from <paramref name="p"/> to the last point; a straight line when there is no way.</summary>
+        void YolPlanla(Vector3 p)
+        {
+            Vector3 son = yol[yol.Length - 1];
+            List<Vector3> y = KiyiYolu.Bul(p, son);
+            if (y == null || y.Count == 0)
+            {
+                Debug.LogWarning($"[CikarmaTanki] {name}: no way to the assembly area, drives straight");
+                y = new List<Vector3> { son };
+            }
+            yol = y.ToArray();
+            sira = 0;
+            karaSirasi = -1;
+            yolSurumu = YolEngeli.Surum;
+            PlanSayisi++;
+        }
+
+        /// <summary>When obstacles have appeared or gone since the plan: plans again if the rest of the way is blocked.</summary>
+        void YoluKontrolEt(Vector3 p)
+        {
+            if (yolSurumu == YolEngeli.Surum || Time.time < sonrakiKontrol) return;
+            sonrakiKontrol = Time.time + 0.3f;
+            yolSurumu = YolEngeli.Surum;
+            Vector3 a = p;
+            for (int i = sira; i < yol.Length; i++)
+            {
+                if (!KiyiYolu.DuzYolAcik(a, yol[i])) { YolPlanla(p); return; }
+                a = yol[i];
+            }
+        }
+
+        /// <summary>Another tank drives close ahead: the one behind waits; where two ways cross, the later one.</summary>
+        bool YolVer(Vector3 p, Vector3 ileri)
+        {
+            foreach (CikarmaTanki t in yuruyenler)
+            {
+                if (t == this || t == null) continue;
+                Vector3 d = t.transform.position - p;
+                d.y = 0f;
+                if (d.sqrMagnitude > YolVermeMesafesi * YolVermeMesafesi || Vector3.Angle(ileri, d) > 55f) continue;
+                if (t.no < no || Vector3.Angle(ileri, t.transform.forward) < 60f) return true;
+            }
+            return false;
         }
 
         void Update()
@@ -114,8 +176,11 @@ namespace NU36
                     {
                         Simdiki = Durum.Karada;
                         KarayaCikti?.Invoke(this);
+                        yuruyenler.Add(this);
+                        YolPlanla(p);
                     }
-                    sira++;
+                    else
+                        sira++;
                 }
                 else
                     p += d.normalized * adim;
@@ -124,6 +189,7 @@ namespace NU36
             else
             {
                 // On land: a vehicle steering towards the next point, slowing for the last one.
+                YoluKontrolEt(p);
                 Vector3 hedef = yol[sira];
                 Vector3 d = new Vector3(hedef.x - p.x, 0f, hedef.z - p.z);
                 bool son = sira == yol.Length - 1;
@@ -134,16 +200,19 @@ namespace NU36
                 // Slow down in a sharp turn.
                 float aci = Mathf.Abs(Mathf.DeltaAngle(yon, Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg));
                 istenen *= Mathf.Lerp(1f, 0.45f, Mathf.InverseLerp(20f, 90f, aci));
-                hiz = Mathf.MoveTowards(hiz, istenen, ivme * dt);
                 Vector3 ileri = Quaternion.Euler(0f, yon, 0f) * Vector3.forward;
+                if (YolVer(p, ileri)) istenen = 0f;
+                hiz = Mathf.MoveTowards(hiz, istenen, (istenen < hiz ? 2f : 1f) * ivme * dt);
                 p += ileri * (hiz * dt);
-                if (mesafe < (son ? 0.6f : 6f))
+                if (mesafe < (son ? 0.6f : 5f))
                 {
                     sira++;
                     if (sira >= yol.Length)
                     {
                         Simdiki = Durum.Park;
                         hiz = 0f;
+                        yuruyenler.Remove(this);
+                        YolEngeli.Ekle(gameObject, ParkYaricapi);
                     }
                 }
                 // Sit on the ground: height under the centre, pitch and roll from the slope under the tracks.

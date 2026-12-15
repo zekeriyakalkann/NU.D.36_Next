@@ -172,7 +172,7 @@ Plan: `Lab8_Plan.md`. State: `Lab8_Implementation.md`.
 ## Lab 9: Bölüm 5 · Kartal Geçidi (Bolum5_KartalGecidi)
 Plan: `Lab9_Plan.md`. State: `Lab9_Implementation.md`.
 - **Scene:** menu **NU36 → Lab 9 → Create Bolum5 Scene** or `-executeMethod NU36.Editor.Lab9SceneBuilder.Create` (copies Bölüm 4, so Bölüm 4 must exist; refuses to overwrite).
-  - After a change to `KartalGecidiHaritasi`, `Lab9Arazi` or `Lab9Varliklar`, rebuild with `-executeMethod NU36.Editor.Lab9SceneBuilder.YenidenKur` (about 1 min). It deletes only the scene and `Assets/Bolum5/{Malzemeler,Prefablar,Uretilen,Arazi}`; `Assets/Bolum5/Dokular` (the downloaded sand) is kept.
+  - After a change to `KartalGecidiHaritasi`, `Lab9Arazi` or `Lab9Varliklar`, rebuild with `-executeMethod NU36.Editor.Lab9SceneBuilder.YenidenKur` (about 1 min). It deletes only the scene and `Assets/Bolum5/{Malzemeler,Prefablar,Uretilen,Arazi}`; `Assets/Bolum5/Dokular` (the downloaded sand) is kept. Afterwards run `-executeMethod NU36.Editor.Lab10SceneBuilder.Apply` (Hafta 10: enemy minds, seed, rocks and wrecks), which the rebuild does not contain.
   - Bölüm 5 uses Bölüm 4's tank model, enemy aircraft prefab, trees, rocks and terrain layers: after `Lab8SceneBuilder.YenidenKur` (new GUIDs) rebuild Bölüm 5 too.
 - **Downloads:** `Indirilenler/Bolum5/` (`KAYNAKLAR.txt`): Poly Haven `coast_sand_01`, copied to `Assets/Bolum5/Dokular`.
 - **Tests:**

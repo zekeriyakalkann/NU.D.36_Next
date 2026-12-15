@@ -138,7 +138,7 @@ namespace NU36.Tests
 
             // Tanks parked behind the beach.
             yield return Kare(5);
-            Vector3 park = H.ParkYeri(1, 1);
+            Vector3 park = H.ToplanmaYeri(1);
             park.y = ZeminOlcer.Yukseklik(park.x, park.z);
             cam.transform.SetPositionAndRotation(park + new Vector3(60f, 30f, -40f), Quaternion.LookRotation(park - (park + new Vector3(60f, 30f, -40f))));
             Kaydet(cam, "09_karaya_cikan_tanklar", false);

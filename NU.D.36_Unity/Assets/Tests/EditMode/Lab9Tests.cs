@@ -227,12 +227,13 @@ namespace NU36.Tests
                     Vector3 bas = dur - H.KiyiyaDogru * u;
                     Assert.Less(H.Yukseklik(bas.x, bas.z), -10f, "ships start out at sea");
                 }
-                for (int n = 0; n < 9; n++)
-                {
-                    Vector3 p = H.ParkYeri(i, n);
-                    Assert.Greater(H.Yukseklik(p.x, p.z), 2f, "parking rows are on land");
-                    Assert.Less(H.DenizUzakligi(p.x, p.z), -H.KumsalGenisligi, "parking behind the beach");
-                }
+            }
+            // Lab 10: one assembly area at the mouth of the pass instead of parking rows behind each lane.
+            for (int n = 0; n < H.GemiSayisi * H.GemiBasinaTank; n++)
+            {
+                Vector3 p = H.ToplanmaYeri(n);
+                Assert.Greater(H.Yukseklik(p.x, p.z), 2f, "the assembly area is on land");
+                Assert.Less(H.DenizUzakligi(p.x, p.z), -H.KumsalGenisligi, "behind the beach");
             }
         }
 

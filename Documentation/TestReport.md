@@ -376,3 +376,16 @@ Details: `Lab5_Implementation.md` §6 (D-146). Logs: `Logs/lab5_kadran/`.
 | PlayMode, filter Lab8 (`play_lab8.xml`) | **26 passed**, 0 failed; the full-round test now also checks that the text fits (panel 980 × 470, text 538 × 372) |
 | Image | `Logs/lab8/gorsel/tur_06_gorev_tamam.png`, checked by eye |
 | `BuildWindowsOyun` | Succeeded, 0 errors (`Logs/lab8_panel/build.log`); the player was **not run** |
+
+## 18. Lab 10 "Düşman Hattı" in Bölüm 5, 2026-12-16
+Details: `Lab10_Implementation.md` (D-147 … D-153). Logs, measurements and images: `Logs/lab10/`.
+| Test | Result |
+|---|---|
+| EditMode, all (`edit_tum.xml`) | **304 passed**, 0 failed, 1 explicit skipped; new `Lab10Tests` (4) |
+| PlayMode, Lab 10 and Lab 9 (`play3.xml`, `play4.xml`) | 16 tests: **14 passed** in the first run; the other 2 (Lab 9) **passed** in a second run after the fixes (`SonHedef` kept after a lost track, tank count read earlier, D-153). Measurements: `oyun_olcumu.txt` |
+| PlayMode, all | **NOT COMPLETED**: stopped on 2026-12-16 because the computer ran low on memory. The Bölüm 4 tests were not repeated although `DusmanUcagi` (shared) changed |
+| Scene bytes | Only `Bolum5_KartalGecidi.unity` changed (`Logs/lab10_md5_once.txt`) |
+| Images (1920×1080) | `gorsel/01` … `08`; checked by eye |
+| `BuildWindowsOyun` | **NOT DONE**: `Builds/Windows_Oyun/` is still the build without Lab 10 |
+
+NOT TESTED / USER: keyboard play; hiding behind a rock stack in the bay (the mountain case is tested).

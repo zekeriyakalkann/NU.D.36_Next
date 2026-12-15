@@ -135,26 +135,27 @@ namespace NU36.Tests
             Assert.AreEqual(3, g.KarayaCikan, "three tanks landed");
             Assert.AreEqual(0, g.GemideKalan);
             Assert.AreEqual(3, filo.KaradakiTank);
+            yield return null;
+            string tankSatiri = hud.SonDurum.Split('\n')[1];
+            Assert.AreEqual("KARADA TANK  3 / 12", tankSatiri, "worksheet: the count is on screen");
             foreach (CikarmaTanki t in g.Tanklar)
             {
                 Assert.IsTrue(t.KaradaMi);
                 Assert.IsNull(t.transform.parent, "off the ship");
                 Assert.Less(H.DenizUzakligi(t.transform.position.x, t.transform.position.z), 0f, "on land");
             }
-            yield return Bekle(() => g.Tanklar.All(t => t.Simdiki == CikarmaTanki.Durum.Park), 60f);
+            yield return Bekle(() => g.Tanklar.All(t => t.Simdiki == CikarmaTanki.Durum.Park), 200f);   // Lab 10: up to 600 m to the assembly area
             foreach (CikarmaTanki t in g.Tanklar)
             {
                 Vector3 p = t.transform.position;
                 Assert.AreEqual(CikarmaTanki.Durum.Park, t.Simdiki);
                 Assert.Less(Mathf.Abs(p.y - ZeminOlcer.Yukseklik(p.x, p.z)), 0.6f, "standing on the ground");
             }
-            yield return null;
-            StringAssert.Contains("KARADA TANK  3 / 12", hud.SonDurum, "worksheet: the count is on screen");
             Assert.IsFalse(Susturulabilir.Serbestler.Contains(g.GetComponent<Susturulabilir>()), "an empty ship is no longer a target");
             Olcum.AppendLine($"TEST-904 ramp {rampa:F1}° down to the sand; the first tank pitched {enCokEgim:F1}° on it and raised dust ashore; the beach camera showed lane {g.Serit + 1}");
             Olcum.AppendLine($"TEST-904 a ship 40 m out: beached, ramp down, three tanks off and the ship leaving after {sure:F1} s game time; " +
                              $"tanks parked at {string.Join(", ", g.Tanklar.Select(t => $"({t.transform.position.x:F0}, {t.transform.position.z:F0})"))}");
-            Olcum.AppendLine($"TEST-908 HUD: \"{hud.SonDurum.Split('\n')[1]}\"");
+            Olcum.AppendLine($"TEST-908 HUD: \"{tankSatiri}\"");
         }
 
         // ---- TEST-905 -------------------------------------------------------------------------------------------------------

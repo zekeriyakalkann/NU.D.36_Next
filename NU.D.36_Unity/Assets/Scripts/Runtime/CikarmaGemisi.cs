@@ -23,6 +23,8 @@ namespace NU36
     public class CikarmaGemisi : MonoBehaviour
     {
         public enum Durum { Bekliyor, Yolda, Yanasti, Indiriyor, Ayriliyor, Durdu, Gitti }
+        /// <summary>Lab 10 (Düşman Hattı): the states the worksheet names, shown in the game; Durduruldu = put out of action.</summary>
+        public enum Hal { Acikta, Yanas, Indir, Cekil, Durduruldu }
 
         /// <summary>Default beached pose: bow-up trim (°) and lift (m).</summary>
         public const float OturmaEgimi = 0.6f, OturmaYuksekligi = 0.1f;
@@ -46,6 +48,10 @@ namespace NU36
         [SerializeField, Min(0.5f)] float geriHiz = 3f;
         [SerializeField, Min(10f)] float geriMesafe = 140f;
         [SerializeField, Min(1f)] float donmeHizi = 18f;
+        [Tooltip("Lab 10: within this distance of its berth the ship is in the state Yanaş (farther out: Açıkta).")]
+        [SerializeField, Min(0f)] float yanasMesafesi = 400f;
+        [Tooltip("Lab 10: speed of the empty ship on its way out of the bay.")]
+        [SerializeField, Min(0.5f)] float cikisHizi = 11f;
         [Header("Karaya oturma")]
         [Tooltip("Bow-up trim (°) and lift (m) once beached; time to settle (s).")]
         [SerializeField] float oturmaEgimi = OturmaEgimi, oturmaYuksekligi = OturmaYuksekligi;
@@ -69,11 +75,15 @@ namespace NU36
         Vector3 baslangic, yanasma, kara;
         Vector3 hizVektoru;
         float durumZamani, oturmaZamani = -1f, kalkmaZamani = -1f, sonrakiTank, rampaAci, rampaBaslangic, rampaHedef, dalga, durmaHizi, yonAci;
-        int indirilen, karadaki;
+        int indirilen, karadaki, cikisSirasi;
         readonly List<CikarmaTanki> yoldakiler = new List<CikarmaTanki>();
 
         /// <summary>Parking spot for a tank that has left this ship (set by the fleet).</summary>
         public Func<CikarmaTanki, Vector3> ParkYeri;
+
+        /// <summary>Lab 10: way out of the bay after unloading (set by the fleet); without it the ship returns to where it
+        /// started.</summary>
+        public Vector3[] CikisYolu;
 
         public event Action<CikarmaGemisi, CikarmaTanki> TankKarayaCikti;
         public event Action<CikarmaGemisi> Durduruldu;
@@ -81,6 +91,22 @@ namespace NU36
         public event Action<CikarmaGemisi> Bosaldi;
 
         public Durum Simdiki { get; private set; } = Durum.Bekliyor;
+        public Hal SimdikiHal =>
+            Simdiki == Durum.Durdu ? Hal.Durduruldu
+            : Simdiki == Durum.Ayriliyor || Simdiki == Durum.Gitti ? Hal.Cekil
+            : Simdiki == Durum.Indiriyor ? Hal.Indir
+            : Simdiki == Durum.Yanasti || (Simdiki == Durum.Yolda && KalanMesafe <= yanasMesafesi) ? Hal.Yanas
+            : Hal.Acikta;
+
+        public static string HalAdi(Hal h) => h switch
+        {
+            Hal.Acikta => "AÇIKTA",
+            Hal.Yanas => "YANAŞ",
+            Hal.Indir => "İNDİR",
+            Hal.Cekil => "ÇEKİL",
+            _ => "DURDU",
+        };
+
         public Saglik Saglik => saglik;
         public Vector3 HizVektoru => hizVektoru;
         public int Serit { get; private set; } = -1;
@@ -259,15 +285,19 @@ namespace NU36
                     }
                     else
                     {
-                        // Turn round, then sail out the way it came.
-                        Vector3 disari = new Vector3(baslangic.x - yatay.x, 0f, baslangic.z - yatay.z);
+                        // Turn round, then sail out of the bay (without a given way: back to where it started).
+                        bool yolVar = CikisYolu != null && CikisYolu.Length > 0;
+                        Vector3 nokta = yolVar ? CikisYolu[cikisSirasi] : baslangic;
+                        Vector3 disari = new Vector3(nokta.x - yatay.x, 0f, nokta.z - yatay.z);
                         float hedefAci = Mathf.Atan2(disari.x, disari.z) * Mathf.Rad2Deg;
                         yonAci = Mathf.MoveTowardsAngle(yonAci, hedefAci, donmeHizi * dt);
                         ileri = Quaternion.Euler(0f, yonAci, 0f) * Vector3.forward;
-                        v = Mathf.Abs(Mathf.DeltaAngle(yonAci, hedefAci)) < 30f ? hiz : 2f;
+                        v = Mathf.Abs(Mathf.DeltaAngle(yonAci, hedefAci)) < 30f ? Mathf.MoveTowards(hizVektoru.magnitude, yolVar ? cikisHizi : hiz, 0.8f * dt) : 2f;
                         yatay += ileri * (v * dt);
                         if (kopuk != null && !kopuk.isEmitting) kopuk.Play(true);
-                        if (disari.magnitude < 20f)
+                        if (disari.magnitude < 20f && yolVar && cikisSirasi < CikisYolu.Length - 1)
+                            cikisSirasi++;
+                        else if (disari.magnitude < 20f)
                         {
                             Simdiki = Durum.Gitti;
                             gameObject.SetActive(false);
@@ -323,11 +353,11 @@ namespace NU36
             uc.y = Mathf.Max(uc.y, ZeminOlcer.Yukseklik(uc.x, uc.z));
             Vector3 park = ParkYeri != null ? ParkYeri(t) : kara + (kara - yanasma).normalized * 120f;
             Vector3 islak = new Vector3(kara.x, ZeminOlcer.Yukseklik(kara.x, kara.z), kara.z);
-            Vector3 cikis = Serit >= 0 ? H.KumsalCikisi(Serit, park.z) : kara + (kara - yanasma).normalized * 50f;
             t.KarayaCikti += Karada;
             yoldakiler.Add(t);
-            // Deck → bow edge → ramp tip → wet sand (the landing) → beach exit → parking spot (driven over the ground).
-            t.IndirmeyeBasla(new[] { pruva, uc, islak, cikis, park }, 2);
+            // Deck → bow edge → ramp tip → wet sand (the landing) → its place in the assembly area; from the landing on the
+            // tank finds the way itself.
+            t.IndirmeyeBasla(new[] { pruva, uc, islak, park }, 2);
         }
 
         void Karada(CikarmaTanki t)
@@ -360,6 +390,7 @@ namespace NU36
                 yangin.Play(true);
             }
             if (susturulabilir != null) susturulabilir.ListedenCik();
+            YolEngeli.Ekle(gameObject, 5f, 36f);   // a wreck: tanks keep clear of its bow
             Debug.Log($"[CikarmaGemisi] {name} durduruldu: {indirilen}/{tanklar.Length} tank indirmişti, {GemideKalan} gemide kaldı");
             Durduruldu?.Invoke(this);
             Bosaldi?.Invoke(this);

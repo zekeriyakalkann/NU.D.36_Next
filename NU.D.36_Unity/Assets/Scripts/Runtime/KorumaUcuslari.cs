@@ -19,6 +19,8 @@ namespace NU36
         [SerializeField, Min(1)] int ayniAnda = H.KorumaAyniAnda;
         [SerializeField, Min(0f)] float yenileme = H.KorumaYenileme;
         [SerializeField] bool otomatikBasla = true;
+        [Tooltip("Lab 10: the landing the fighters protect; a fighter low on health withdraws over its ships.")]
+        [SerializeField] CikarmaFilosu filo;
 
         int siradaki;
         readonly System.Collections.Generic.List<float> bekleyenler = new System.Collections.Generic.List<float>();
@@ -45,9 +47,12 @@ namespace NU36
 
         void Awake()
         {
+            int sira = 0;
             foreach (DusmanUcagi u in ucaklar)
             {
                 if (u == null) continue;
+                if (u.Akil != null)
+                    u.Akil.Kur(ucus, H.KoyMerkezi, H.DevriyeYuksekligi, H.KorumaYaricapi, sira++, GemilerinUstu);
                 u.Oyuncu = ucus;
                 u.Tren = null;
                 u.KorumaAyarla(H.KoyMerkezi, H.DevriyeYaricapi, H.DevriyeYuksekligi, H.KorumaYaricapi, H.HaritaMerkezi, H.CikisYaricapi);
@@ -58,6 +63,17 @@ namespace NU36
                 }
                 u.gameObject.SetActive(false);
             }
+        }
+
+        /// <summary>The middle of the ships that are still landing or coming; the bay centre when there are none.</summary>
+        Vector3 GemilerinUstu()
+        {
+            if (filo == null) return H.KoyMerkezi;
+            Vector3 t = Vector3.zero;
+            int n = 0;
+            foreach (CikarmaGemisi g in filo.Gemiler)
+                if (g != null && g.Tehdit) { t += g.transform.position; n++; }
+            return n > 0 ? t / n : H.KoyMerkezi;
         }
 
         void OnDestroy()

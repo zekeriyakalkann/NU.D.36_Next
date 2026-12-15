@@ -36,6 +36,8 @@ namespace NU36
         [SerializeField, Min(0.5f)] float yenidenSuresi = 4f;
         [SerializeField] string menuSahnesi = "AnaMenu";
         [SerializeField] InputAction yenidenTusu = new InputAction("YenidenBasla", InputActionType.Button, "<Keyboard>/r");
+        [Tooltip("Lab 10: starts again with the same seed (the same landing layout).")]
+        [SerializeField] InputAction ayniDuzenTusu = new InputAction("AyniDuzen", InputActionType.Button, "<Keyboard>/y");
 
         float baslangic, yenidenZamani = -1f;
         int sonTank = -1;
@@ -70,8 +72,8 @@ namespace NU36
                     return n > 0 ? $"Çıkarmayı durdur — koyda {n} gemi" : "Çıkarmayı durdur — yeni gemi geliyor";
                 case Asama.Tamam: return "Bölüm tamam";
                 case Asama.KiyiDustu: return "Kıyı düştü";
-                case Asama.Vuruldun: return "Vuruldun";
-                default: return "Çakıldın";
+                case Asama.Vuruldun: return "Vuruldun — R yeni düzen · Y aynı düzen";
+                default: return "Çakıldın — R yeni düzen · Y aynı düzen";
             }
         }
 
@@ -86,6 +88,7 @@ namespace NU36
         void OnEnable()
         {
             yenidenTusu.Enable();
+            ayniDuzenTusu.Enable();
             if (ucakSagligi != null) ucakSagligi.Oldu += UcakVuruldu;
             if (algilayici != null) algilayici.Cakildi += Cakildi;
             if (filo != null)
@@ -99,6 +102,7 @@ namespace NU36
         void OnDisable()
         {
             yenidenTusu.Disable();
+            ayniDuzenTusu.Disable();
             if (ucakSagligi != null) ucakSagligi.Oldu -= UcakVuruldu;
             if (algilayici != null) algilayici.Cakildi -= Cakildi;
             if (filo != null)
@@ -132,6 +136,8 @@ namespace NU36
             }
             if (Bitti && yenidenTusu.WasPressedThisFrame())
                 YenidenBaslat();
+            else if (Bitti && ayniDuzenTusu.WasPressedThisFrame())
+                AyniDuzenleBaslat();
         }
 
         /// <summary>Announcements on the way: into the pass, out over the bay (then the defence starts).</summary>
@@ -147,6 +153,12 @@ namespace NU36
         }
 
         public void YenidenBaslat() => SahneYukle(SceneManager.GetActiveScene().name);
+        /// <summary>Lab 10: the same level again: same seed, same order and berths.</summary>
+        public void AyniDuzenleBaslat()
+        {
+            if (filo != null && filo.Duzen != null) CikarmaFilosu.SonrakiTohum = filo.Tohum;
+            YenidenBaslat();
+        }
         public void AnaMenuyeDon() => SahneYukle(menuSahnesi);
 
         void AsamaAyarla(Asama a, string bildirim)

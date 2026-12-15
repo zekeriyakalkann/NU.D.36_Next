@@ -70,8 +70,11 @@ namespace NU36
         public static Vector3 YanasmaNoktasi(int serit) => new Vector3(KiyiX(SeritZ[serit]) + PruvaUzakligi + PruvaPayi, DenizSeviyesi, SeritZ[serit]);
         /// <summary>Where a tank, off the ramp, is out of the water on the wet sand: it has landed (worksheet count).</summary>
         public static Vector3 KaraNoktasi(int serit) => new Vector3(KiyiX(SeritZ[serit]) - 4f, 0f, SeritZ[serit]);
-        /// <summary>Where the tanks leave the beach, side by side towards their parking rows.</summary>
-        public static Vector3 KumsalCikisi(int serit, float z) => new Vector3(KiyiX(SeritZ[serit]) - 55f, 0f, Mathf.Lerp(SeritZ[serit], z, 0.5f));
+        /// <summary>The same two points for a berth anywhere along the beach (Lab 10: berths come from the seed).</summary>
+        public static Vector3 YanasmaYeri(float z) => new Vector3(KiyiX(z) + PruvaUzakligi + PruvaPayi, DenizSeviyesi, z);
+        public static Vector3 KaraYeri(float z) => new Vector3(KiyiX(z) - 4f, 0f, z);
+        /// <summary>Lab 10: an unloaded ship sails out past the headlands (x ≈ 3.9 km) before it disappears.</summary>
+        public const float KoyAgziX = 4000f;
         /// <summary>Towards the beach (ships sail west).</summary>
         public static readonly Vector3 KiyiyaDogru = Vector3.left;
         /// <summary>Start distances of the first four ships from their stop point (staggered: they arrive one by one).</summary>
@@ -79,12 +82,14 @@ namespace NU36
         public const float YeniGemiUzakligi = 1400f, YenilemeGecikmesi = 6f;
         public const int GemiSayisi = 12, GemiBasinaTank = 3, KiyiDusmeSiniri = 12;
 
-        /// <summary>Parking spot of the n-th tank landed in a lane: rows of three behind the beach.</summary>
-        public static Vector3 ParkYeri(int serit, int n)
+        /// <summary>Lab 10: the assembly area of the landed tanks, at the mouth of the pass (the only way inland).</summary>
+        public static Vector3 ToplanmaMerkezi => new Vector3(KiyiX(0f) - 190f, 0f, 0f);
+
+        /// <summary>Place of the n-th tank in the assembly area: rows of six, filled from inland towards the beach.</summary>
+        public static Vector3 ToplanmaYeri(int n)
         {
-            float z0 = SeritZ[serit];
-            int sira = n / 3, sutun = n % 3;
-            return new Vector3(KiyiX(z0) - 125f - sira * 17f, 0f, z0 + (sutun - 1) * 13f);
+            n %= 36;
+            return new Vector3(KiyiX(0f) - 225f + n / 6 * 16f, 0f, (n % 6 - 2.5f) * 13f);
         }
 
         // ---- air ---------------------------------------------------------------------------------------------

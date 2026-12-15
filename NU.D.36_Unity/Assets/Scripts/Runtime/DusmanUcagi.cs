@@ -13,6 +13,8 @@ namespace NU36
     /// Lab 9 (Bölüm 5) adds a guard mode (<see cref="Koruma"/>, off by default): with nothing to attack it patrols a circle
     /// over the guarded point (<see cref="Durum.Devriye"/>); the player becomes the target as soon as it is within
     /// <c>korumaYaricapi</c> of that point, wherever the nose points.
+    /// Lab 10 (Düşman Hattı): with an <see cref="AvciAkli"/> on the same object, that component decides where to fly and when
+    /// to fire (vision cone, line of sight, hearing, five states); this class only flies, avoids the ground and shoots.
     /// </summary>
     public class DusmanUcagi : MonoBehaviour
     {
@@ -63,6 +65,7 @@ namespace NU36
         [SerializeField] Vector3 haritaMerkezi;
 
         Rigidbody govde;
+        AvciAkli akil;
         System.Random rastgele;
         float siyrilmaBitis, sonrakiAtis, yatis;
         int namluSirasi;
@@ -72,6 +75,9 @@ namespace NU36
         public UcusKontrol Oyuncu { get => oyuncu; set => oyuncu = value; }
         public Tren Tren { get => tren; set => tren = value; }
         public Saglik Saglik => saglik;
+        /// <summary>Lab 10: the fighter's mind, or null (Bölüm 4).</summary>
+        public AvciAkli Akil => akil != null ? akil : akil = GetComponent<AvciAkli>();
+        public float MermiHizi => mermiHizi;
         public float Hiz => hiz;
         public float Koni => koni;
         public float Menzil => menzil;
@@ -118,6 +124,11 @@ namespace NU36
             if (govde != null) { govde.position = giris; govde.rotation = q; }
             Simdiki = Durum.Saldiri;
             sonrakiAtis = Time.time + 1f;
+            if (Akil != null)
+            {
+                Simdiki = Durum.Devriye;
+                akil.Basla();
+            }
         }
 
         /// <summary>Its zone is over: it leaves without being counted as silenced.</summary>
@@ -189,8 +200,18 @@ namespace NU36
             Vector3 istenen = ileri;
             Transform hedef = null;
             Vector3 nisan = Vector3.zero;
-
-            switch (Simdiki)
+            bool akilli = akil != null && Aktif, atesSerbest = true;
+            if (akilli)
+            {
+                AvciAkli.Karar k = akil.Dusun(p, ileri);
+                istenen = k.Yon;
+                nisan = k.Nisan;
+                atesSerbest = k.AtesSerbest;
+                hedef = k.Hedef;
+                if (hedef != null) SonHedef = hedef;
+                Simdiki = hedef != null ? Durum.Saldiri : Durum.Devriye;
+            }
+            else switch (Simdiki)
             {
                 case Durum.Saldiri:
                     hedef = HedefSec(out Vector3 hh);
@@ -258,7 +279,7 @@ namespace NU36
             else
                 transform.SetPositionAndRotation(yeniKonum, q);
 
-            if (Simdiki == Durum.Saldiri && hedef != null)
+            if (Simdiki == Durum.Saldiri && hedef != null && atesSerbest)
                 AtesDene(yeniKonum, yeniIleri, nisan);
         }
 

@@ -10,6 +10,8 @@ namespace NU36
     /// rounds and bombs, the task; the airspeed dial and throttle lever; warnings (a ship on the beach unloading, too high to
     /// bomb, no rounds); markers over the ships and the guard fighters with their distance, the selected target, the lead
     /// ring of the machine-gun assist, an edge arrow to the nearest ship; the end panel ("BÖLÜM TAMAM" / "KIYI DÜŞTÜ").
+    /// Lab 10 (Düşman Hattı): every ship's and fighter's state on its marker and in the enemy lines (<see cref="DusmanYazisi"/>),
+    /// with the seed of the landing.
     /// </summary>
     public class Bolum5Hud : MonoBehaviour
     {
@@ -29,6 +31,8 @@ namespace NU36
         [SerializeField] Text hizMetni;
         [SerializeField] Text gazMetni;
         [SerializeField] Text uyariMetni;
+        [Tooltip("Lab 10: states of the ships and fighters, seed.")]
+        [SerializeField] Text dusmanMetni;
         [SerializeField] RectTransform isaretKoku;
         [SerializeField] Text oncuHalka;
         [SerializeField] GameObject sonPaneli;
@@ -45,6 +49,7 @@ namespace NU36
         public string SonBildirim => bildirim;
         public string SonUyari { get; private set; } = "";
         public string SonDurum { get; private set; } = "";
+        public string SonDusman { get; private set; } = "";
         public int GorunenIsaret { get; private set; }
         public bool SonPaneliGorunuyor => sonPaneli != null && sonPaneli.activeSelf;
         public string SonPaneliYazisi { get; private set; } = "";
@@ -84,6 +89,38 @@ namespace NU36
                    $"GÖREV  {Gorev}";
         }
 
+        /// <summary>Lab 10: "GEMİLER 1 AÇIKTA · 2 İNDİR …", "AVCILAR DEVRİYE · TAKİP", "TOHUM 48213 …".</summary>
+        public string DusmanYazisi()
+        {
+            var b = new System.Text.StringBuilder();
+            if (filo != null)
+            {
+                b.Append("GEMİLER ");
+                int cekilen = 0;
+                for (int i = 0; i < filo.SeritSayisi; i++)
+                {
+                    CikarmaGemisi g = filo.SeritGemisi(i);
+                    if (g == null) continue;
+                    b.Append(i > 0 ? "  ·  " : " ").Append(i + 1).Append(' ').Append(CikarmaGemisi.HalAdi(g.SimdikiHal));
+                }
+                foreach (CikarmaGemisi g in filo.Gemiler)
+                    if (g != null && g.Simdiki == CikarmaGemisi.Durum.Ayriliyor && filo.SeritGemisi(g.Serit) != g) cekilen++;
+                if (cekilen > 0) b.Append("  ·  +").Append(cekilen).Append(" ÇEKİL");
+            }
+            if (koruma != null)
+            {
+                b.Append("\nAVCILAR ");
+                int n = 0;
+                foreach (DusmanUcagi u in koruma.Ucaklar)
+                    if (u != null && u.gameObject.activeInHierarchy && u.Aktif && u.Akil != null)
+                        b.Append(n++ > 0 ? "  ·  " : " ").Append(AvciAkli.Ad(u.Akil.Simdiki));
+                if (n == 0) b.Append(" —");
+            }
+            if (filo != null && filo.Duzen != null)
+                b.Append("\nTOHUM  ").Append(filo.Tohum).Append("  ·  geliş sırası ").Append(filo.Duzen.SiraYazisi());
+            return b.ToString();
+        }
+
         public string UyariYazisi()
         {
             if (gorevAkisi != null && gorevAkisi.Bitti) return "";
@@ -110,14 +147,16 @@ namespace NU36
                    $"Durdurulan gemi:  {(filo != null ? filo.Durdurulan : 0)} / {(filo != null ? filo.ToplamGemi : 12)}\n" +
                    $"Düşürülen düşman uçağı:  {dusen}\n" +
                    $"Kalan cephane:  {(makineli != null ? makineli.Kalan.ToString() : "—")} mermi · {(yuk != null ? yuk.Kalan.ToString() : "—")} bomba\n" +
-                   $"Süre:  {(g != null ? Bolum4Hud.SureYazisi(g.Sure) : "—")}\n\n" +
-                   (tamam ? "R  yeniden başla   ·   Esc  menü" : "Bölüm yeniden başlıyor   ·   R  hemen");
+                   $"Süre:  {(g != null ? Bolum4Hud.SureYazisi(g.Sure) : "—")}{(filo != null && filo.Duzen != null ? $"   ·   Tohum:  {filo.Tohum}" : "")}\n\n" +
+                   (tamam ? "R  yeni düzen   ·   Y  aynı düzen   ·   Esc  menü" : "Bölüm yeniden başlıyor   ·   R  hemen   ·   Y  aynı düzen");
         }
 
         void LateUpdate()
         {
             SonDurum = DurumYazisi();
             if (durumMetni != null) durumMetni.text = SonDurum;
+            SonDusman = DusmanYazisi();
+            if (dusmanMetni != null) dusmanMetni.text = SonDusman;
             if (gorevMetni != null) gorevMetni.text = Gorev;
             if (bildirimMetni != null) bildirimMetni.text = Time.time < bildirimBitis ? bildirim : "";
             if (ucus != null)
@@ -184,8 +223,27 @@ namespace NU36
             return false;
         }
 
-        static string GemiDurumu(CikarmaGemisi g) =>
-            g.Simdiki == CikarmaGemisi.Durum.Indiriyor ? "TANK İNİYOR" : g.Simdiki == CikarmaGemisi.Durum.Yanasti ? "KIYIDA" : "";
+        static readonly Color GemiRengi = new Color(1f, 0.5f, 0.3f), KiyidaRengi = new Color(1f, 0.15f, 0.15f), CekilenRengi = new Color(0.75f, 0.8f, 0.85f);
+
+        static Color AvciRengi(AvciAkli a) => a == null ? new Color(1f, 0.35f, 0.9f) : a.Simdiki switch
+        {
+            AvciAkli.Hal.Tespit => new Color(1f, 0.85f, 0.2f),
+            AvciAkli.Hal.Takip => new Color(1f, 0.55f, 0.15f),
+            AvciAkli.Hal.Ates => new Color(1f, 0.15f, 0.15f),
+            AvciAkli.Hal.GeriCekil => CekilenRengi,
+            _ => new Color(1f, 0.35f, 0.9f),
+        };
+
+        /// <summary>The next free marker at a place on the screen.</summary>
+        void YeniIsaret(ref int k, Vector2 p, string metin, Color renk)
+        {
+            if (k == isaretler.Count) isaretler.Add(Isaret());
+            Text t = isaretler[k++];
+            t.gameObject.SetActive(true);
+            t.rectTransform.anchoredPosition = p;
+            t.text = metin;
+            t.color = renk;
+        }
 
         void IsaretleriGuncelle(bool gizle)
         {
@@ -206,18 +264,18 @@ namespace NU36
                     float d = Vector3.Distance(benim, s.transform.position);
                     if (gemiMi && d < enYakinD) { enYakinD = d; enYakin = g; }
                     if (!Ekranda(cam, s.transform.position + Vector3.up * (gemiMi ? 12f : 4f), out Vector2 p)) continue;
-                    if (k == isaretler.Count) isaretler.Add(Isaret());
-                    Text t = isaretler[k++];
-                    t.gameObject.SetActive(true);
-                    t.rectTransform.anchoredPosition = p;
                     bool sec = secili != null && secili.Kaynak == s;
-                    string ad = gemiMi ? "GEMİ" : "UÇAK";
-                    string durum = gemiMi ? GemiDurumu(g) : "";
-                    string satir = $"{ad} {d / 1000f:F1} km{(durum.Length > 0 ? " · " + durum : "")}";
-                    t.text = sec ? $">[ ]<\n{satir}" : $"[ ]\n{satir}";
-                    bool iniyor = gemiMi && durum.Length > 0;
-                    t.color = sec ? new Color(1f, 0.9f, 0.3f) : iniyor ? new Color(1f, 0.15f, 0.15f) : gemiMi ? new Color(1f, 0.5f, 0.3f) : new Color(1f, 0.35f, 0.9f);
+                    AvciAkli akil = !gemiMi && s.TryGetComponent(out DusmanUcagi avci) ? avci.Akil : null;
+                    string durum = gemiMi ? CikarmaGemisi.HalAdi(g.SimdikiHal) : akil != null ? AvciAkli.Ad(akil.Simdiki) : "";
+                    string satir = $"{(gemiMi ? "GEMİ" : "AVCI")} {d / 1000f:F1} km{(durum.Length > 0 ? " · " + durum : "")}";
+                    YeniIsaret(ref k, p, sec ? $">[ ]<\n{satir}" : $"[ ]\n{satir}",
+                        sec ? new Color(1f, 0.9f, 0.3f) : gemiMi ? (g.KiyidaMi ? KiyidaRengi : GemiRengi) : AvciRengi(akil));
                 }
+                // Unloaded ships on their way out: no target any more, only their state.
+                if (filo != null)
+                    foreach (CikarmaGemisi g in filo.Gemiler)
+                        if (g != null && g.Simdiki == CikarmaGemisi.Durum.Ayriliyor && Ekranda(cam, g.transform.position + Vector3.up * 12f, out Vector2 q))
+                            YeniIsaret(ref k, q, $"GEMİ {Vector3.Distance(benim, g.transform.position) / 1000f:F1} km · {CikarmaGemisi.HalAdi(g.SimdikiHal)}", CekilenRengi);
             }
             GorunenIsaret = k;
             for (int i = k; i < isaretler.Count; i++) isaretler[i].gameObject.SetActive(false);

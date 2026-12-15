@@ -10,7 +10,8 @@ namespace NU36
     /// Lab 9 (Bölüm 5): a north-up map in the bottom-right corner (M shows/hides it), as in Bölüm 4. Drawn once at the start
     /// from the terrain: sea in blue, beach in sand colour, land in height colours with hill shading. Markers: the aircraft
     /// (arrow), the ships (orange; red while unloading; grey when stopped), the guard fighters (magenta), the tanks ashore
-    /// (dark red), the selected target (yellow) with a line to it. No image assets.
+    /// (dark red), the selected target (yellow) with a line to it. Lab 10: each fighter's vision cone and the assembly area of
+    /// the tanks. No image assets.
     /// </summary>
     public class Bolum5Gps : MonoBehaviour
     {
@@ -34,6 +35,8 @@ namespace NU36
         Sprite daire, ok;
         Image ucakIsareti, hedefIsareti, rota;
         readonly List<Image> isaretler = new List<Image>();
+        readonly List<Image> koniler = new List<Image>();
+        Sprite koniSekli;
 
         public bool Acik
         {
@@ -58,6 +61,8 @@ namespace NU36
             ok = Sprite.Create(Sekil(32, (x, y) => y > -0.8f && Mathf.Abs(x) < (1f - y) * 0.5f && y < 1f), new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f));
             doku = HaritaCiz();
             if (harita != null) harita.texture = doku;
+            Image toplanma = Isaret("Toplanma Noktasi", null, new Color(0.75f, 0.1f, 0.1f, 0.55f), 9f);
+            toplanma.rectTransform.anchoredPosition = Harita(H.ToplanmaMerkezi);
             rota = Isaret("Rota", null, new Color(1f, 0.92f, 0.3f, 0.8f), 2f);
             hedefIsareti = Isaret("Hedef", daire, new Color(1f, 0.92f, 0.3f, 0.9f), 18f);
             ucakIsareti = Isaret("Ucak", ok, new Color(0.3f, 0.95f, 1f), 16f);
@@ -150,6 +155,30 @@ namespace NU36
             return im;
         }
 
+        /// <summary>A wedge with the fighter at its point, as wide and as long as its vision cone; red while it sees the player.</summary>
+        void KoniCiz(int i, DusmanUcagi u)
+        {
+            AvciAkli a = u.Akil;
+            if (koniSekli == null)
+            {
+                float yarim = a.GorusKonisi * Mathf.Deg2Rad;
+                koniSekli = Sprite.Create(Sekil(96, (x, y) => x * x + y * y <= 1f && Mathf.Abs(Mathf.Atan2(x, y)) <= yarim), new Rect(0, 0, 96, 96), new Vector2(0.5f, 0.5f));
+            }
+            if (i == koniler.Count)
+            {
+                koniler.Add(Isaret("Gorus Konisi", koniSekli, Color.white, 10f));
+                koniler[i].transform.SetAsFirstSibling();
+            }
+            Image im = koniler[i];
+            im.gameObject.SetActive(a.Simdiki != AvciAkli.Hal.GeriCekil);
+            float boy = a.GorusMenzili / yariBoy * (isaretKoku != null ? isaretKoku.rect.width : 300f);
+            im.rectTransform.sizeDelta = new Vector2(boy, boy);
+            im.rectTransform.anchoredPosition = Harita(u.transform.position);
+            Vector3 f = u.transform.forward;
+            im.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg);
+            im.color = a.Goruyor ? new Color(1f, 0.25f, 0.2f, 0.38f) : new Color(1f, 0.95f, 0.5f, 0.25f);
+        }
+
         void Update()
         {
             if (Time.timeScale > 0f && tus.WasPressedThisFrame())
@@ -163,7 +192,7 @@ namespace NU36
             ucakIsareti.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -yon);
             ucakIsareti.transform.SetAsLastSibling();
 
-            int k = 0;
+            int k = 0, koni = 0;
             if (filo != null)
             {
                 foreach (CikarmaGemisi g in filo.Gemiler)
@@ -193,7 +222,9 @@ namespace NU36
                     im.rectTransform.sizeDelta = new Vector2(8f, 8f);
                     im.color = new Color(1f, 0.3f, 0.9f);
                     im.rectTransform.anchoredPosition = Harita(u.transform.position);
+                    if (u.Akil != null) KoniCiz(koni++, u);
                 }
+            for (int i = koni; i < koniler.Count; i++) koniler[i].gameObject.SetActive(false);
             GorunenIsaret = k;
             for (int i = k; i < isaretler.Count; i++) isaretler[i].gameObject.SetActive(false);
 

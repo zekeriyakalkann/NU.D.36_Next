@@ -16,6 +16,9 @@ namespace NU36
     /// with their tanks ashore).</item>
     /// </list>
     /// Counts the tanks that reached dry land (<see cref="KaradakiTank"/>).
+    /// Lab 10 (Düşman Hattı): with <see cref="tohumluDuzen"/> the berths, the arrival order and the delays come from a seed
+    /// (<see cref="CikarmaDuzeni"/>): a new one at every start, unless one is asked for (<see cref="SonrakiTohum"/>, the same
+    /// level again) or fixed in the Inspector (<see cref="sabitTohum"/>).
     /// </summary>
     public class CikarmaFilosu : MonoBehaviour
     {
@@ -26,10 +29,19 @@ namespace NU36
         [SerializeField, Min(0f)] float yenilemeGecikmesi = H.YenilemeGecikmesi;
         [Tooltip("Start the fleet in Start (tests switch it off and call Baslat).")]
         [SerializeField] bool otomatikBasla = true;
+        [Header("Tohum (Lab 10)")]
+        [Tooltip("Berths, arrival order and delays from a seed; off: the fixed lanes of Lab 9.")]
+        [SerializeField] bool tohumluDuzen;
+        [Tooltip("0 = a new seed at every start; any other number = always this layout.")]
+        [SerializeField] int sabitTohum;
+        [Tooltip("Parent of the steel beach obstacles; those in front of a berth are cleared away.")]
+        [SerializeField] Transform kumsalEngelleri;
 
         CikarmaGemisi[] seritteki = new CikarmaGemisi[0];
         float[] yeniZamani = new float[0];
-        int[] seritParki = new int[0];
+        int[] seritGemisi = new int[0];
+        int toplanan;
+        static int oncekiTohum;
         readonly List<CikarmaGemisi> gemiler = new List<CikarmaGemisi>();
         readonly List<CikarmaTanki> karadakiler = new List<CikarmaTanki>();
         bool basladi;
@@ -38,6 +50,12 @@ namespace NU36
         public event Action<CikarmaGemisi> GemiDurdu;
         /// <summary>A tank reached dry land; the argument is the new total.</summary>
         public event Action<CikarmaTanki, int> TankKarada;
+
+        /// <summary>Seed for the next start only (restart with the same layout, tests); null = a new one.</summary>
+        public static int? SonrakiTohum { get; set; }
+        /// <summary>The layout of this game (null with the fixed lanes).</summary>
+        public CikarmaDuzeni Duzen { get; private set; }
+        public int Tohum => Duzen != null ? Duzen.Tohum : 0;
 
         public int SeritSayisi => H.SeritZ.Length;
         public int ToplamGemi => toplamGemi;
@@ -79,9 +97,41 @@ namespace NU36
             int n = SeritSayisi;
             seritteki = new CikarmaGemisi[n];
             yeniZamani = new float[n];
-            seritParki = new int[n];
+            seritGemisi = new int[n];
+            if (tohumluDuzen)
+            {
+                int t = SonrakiTohum ?? (sabitTohum != 0 ? sabitTohum : CikarmaDuzeni.YeniTohum(oncekiTohum));
+                SonrakiTohum = null;
+                oncekiTohum = t;
+                Duzen = CikarmaDuzeni.Uret(t);
+                EngelleriAc();
+                Debug.Log($"[CikarmaFilosu] tohum {t}: geliş sırası {Duzen.SiraYazisi()}, yanaşma z {string.Join(" / ", Array.ConvertAll(Duzen.SeritZ, z => z.ToString("F0")))}");
+            }
+            KiyiYolu.Hazirla();
             for (int i = 0; i < n && gemiler.Count < toplamGemi; i++)
-                Gonder(i, ilkUzakliklar[i % ilkUzakliklar.Length]);
+                Gonder(i, Duzen != null ? Duzen.IlkUzaklik[i] : ilkUzakliklar[i % ilkUzakliklar.Length]);
+        }
+
+        /// <summary>Takes away the steel obstacles where a ship of this layout beaches and its tanks roll off.</summary>
+        void EngelleriAc()
+        {
+            if (kumsalEngelleri == null) return;
+            foreach (Transform e in kumsalEngelleri)
+            {
+                bool yolda = false;
+                foreach (float z in Duzen.SeritZ)
+                    if (Mathf.Abs(e.position.z - z) < CikarmaDuzeni.EnCokKayma + 14f) yolda = true;
+                e.gameObject.SetActive(!yolda);
+            }
+        }
+
+        /// <summary>Way out for a ship of a lane: to the gap beside its lane (the next ship comes in along the lane), then
+        /// straight out between the headlands.</summary>
+        Vector3[] CikisYolu(int serit, float z)
+        {
+            float[] s = Duzen != null ? Duzen.SeritZ : H.SeritZ;
+            float ara = serit + 1 < s.Length ? 0.5f * (s[serit] + s[serit + 1]) : s[serit] + 150f;
+            return new[] { new Vector3(H.YanasmaYeri(z).x + 420f, 0f, ara), new Vector3(H.KoyAgziX, 0f, ara) };
         }
 
         void Update()
@@ -101,16 +151,18 @@ namespace NU36
         public CikarmaGemisi Gonder(int serit, float uzaklik)
         {
             if (gemiOn == null || gemiler.Count >= toplamGemi) return null;
-            Vector3 dur = H.YanasmaNoktasi(serit);
+            float z = Duzen != null ? Duzen.GemiZ(serit, seritGemisi[serit]) : H.SeritZ[serit];
+            seritGemisi[serit]++;
+            Vector3 dur = H.YanasmaYeri(z);
             Vector3 bas = dur - H.KiyiyaDogru * uzaklik;
             CikarmaGemisi g = Instantiate(gemiOn, bas, Quaternion.LookRotation(H.KiyiyaDogru), transform);
             g.name = $"Cikarma Gemisi {gemiler.Count + 1} (serit {serit + 1})";
-            int s = serit;
-            g.ParkYeri = _ => H.ParkYeri(s, seritParki[s]++);
+            g.ParkYeri = _ => H.ToplanmaYeri(toplanan++);
+            g.CikisYolu = CikisYolu(serit, z);
             g.TankKarayaCikti += TankCikti;
             g.Durduruldu += Durdu;
             g.Bosaldi += SeritBosaldi;
-            g.Gorevlendir(serit, bas, dur, H.KaraNoktasi(serit));
+            g.Gorevlendir(serit, bas, dur, H.KaraYeri(z));
             seritteki[serit] = g;
             yeniZamani[serit] = -1f;
             gemiler.Add(g);
@@ -134,7 +186,7 @@ namespace NU36
         {
             if (g.Simdiki == CikarmaGemisi.Durum.Ayriliyor) Bosaltan++;
             if (g.Serit >= 0 && g.Serit < yeniZamani.Length && seritteki[g.Serit] == g)
-                yeniZamani[g.Serit] = Time.time + yenilemeGecikmesi;
+                yeniZamani[g.Serit] = Time.time + yenilemeGecikmesi * (Duzen != null ? Duzen.GecikmeCarpani(g.Serit, seritGemisi[g.Serit]) : 1f);
         }
 
         /// <summary>Ships beached or unloading right now.</summary>
