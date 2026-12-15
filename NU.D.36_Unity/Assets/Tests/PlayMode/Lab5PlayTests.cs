@@ -62,6 +62,58 @@ namespace NU36.Tests
             Assert.That(ZeminOlcer.AraziMaskesi, Is.EqualTo(1 << LayerMask.NameToLayer("Arazi")));
         }
 
+        /// <summary>Dial face 0–100 m/s: the needle follows the aircraft over its whole range (30–90 m/s). Writes Logs/lab5/kadran_*.png.</summary>
+        [UnityTest]
+        public IEnumerator HizKadrani_NeedleFollowsTheWholeSpeedRange()
+        {
+            yield return Yukle();
+            HudGosterge kadran = Object.FindObjectsByType<HudGosterge>().Single(g => g.Kaynak == HudKaynak.Hiz);
+            yuk.transform.position += Vector3.up * 300f;
+            foreach (float gaz in new[] { 0f, 1f })
+            {
+                ucus.GazAyarla(gaz);
+                for (float t = 0f; t < 12f && Mathf.Abs(ucus.Hiz - ucus.HizHesapla(gaz)) > 0.5f; t += Time.deltaTime)
+                    yield return null;
+                yield return null;
+                Assert.AreEqual(ucus.HizHesapla(gaz), ucus.Hiz, 1f, "the aircraft reached the speed of this throttle");
+                kadran.Guncelle();
+                Assert.AreEqual(135f - ucus.Hiz * 2.7f, kadran.IbreZ, 0.05f, "2.7 degrees per m/s, 0 at -135");
+                Assert.Greater(kadran.IbreZ, -135f + 1f, "not at the end stop");
+                yield return KadranResmi($"kadran_{ucus.Hiz:F0}ms");
+            }
+        }
+
+        /// <summary>Saves the game view with the HUD at 1920x1080 (the canvas is drawn by the game camera for a few frames).</summary>
+        static IEnumerator KadranResmi(string ad)
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                yield break;
+            Camera cam = Camera.main;
+            var canvas = Object.FindAnyObjectByType<HudGosterge>().GetComponentInParent<Canvas>().rootCanvas;
+            var scaler = canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
+            var rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32);
+            cam.targetTexture = rt;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = cam;
+            canvas.planeDistance = 1f;
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPixelSize;
+            scaler.scaleFactor = 1f;
+            for (int i = 0; i < 3; i++)
+                yield return null;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+            RenderTexture.active = null;
+            Directory.CreateDirectory(LogDir);
+            File.WriteAllBytes(Path.Combine(LogDir, ad + ".png"), tex.EncodeToPNG());
+            cam.targetTexture = null;
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            rt.Release();
+            Object.Destroy(rt);
+            Object.Destroy(tex);
+        }
+
         [UnityTest]
         public IEnumerator Radar_BehindTepe3_IsBlockedYellow_InTheOpen_Sees()
         {

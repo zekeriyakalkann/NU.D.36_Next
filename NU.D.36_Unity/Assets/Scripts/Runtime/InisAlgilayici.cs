@@ -35,6 +35,11 @@ namespace NU36
         [Tooltip("Lab 7: the aircraft starts standing on the ground (wheels down), not in the air.")]
         [SerializeField] bool yerdeBasla;
 
+        [Tooltip("Lab 4 (Rota04Hud): take-off speed (m/s). On the ground below it the aircraft cannot raise its nose or lift off. 0 = no limit (other labs).")]
+        [SerializeField, Min(0f)] float kalkisHizi;
+
+        bool kalkiyor;   // left the surface at take-off speed; not held down again until the wheels touch
+
         /// <summary>Ground height at (x, z). Replaceable, e.g. by tests.</summary>
         public Func<float, float, float> ZeminYuksekligi = (x, z) => AraziUretici.YuzeyYuksekligi(x, z);
 
@@ -50,6 +55,7 @@ namespace NU36
         public float EnFazlaYatis { get => enFazlaYatis; set => enFazlaYatis = value; }
         public float EnFazlaEgim { get => enFazlaEgim; set => enFazlaEgim = value; }
         public float EnFazlaDususHizi { get => enFazlaDususHizi; set => enFazlaDususHizi = Mathf.Max(0f, value); }
+        public float KalkisHizi { get => kalkisHizi; set => kalkisHizi = Mathf.Max(0f, value); }
         /// <summary>Sink rate (m/s, positive = down) at the last touchdown.</summary>
         public float SonDususHizi { get; private set; }
         /// <summary>World position of the last controlled touchdown.</summary>
@@ -114,6 +120,30 @@ namespace NU36
             Cakildi?.Invoke(neden);
         }
 
+        /// <summary>Take-off rule: below <c>kalkisHizi</c> the wheels stay on the surface and the nose cannot be raised.</summary>
+        bool KalkisiTut(Vector3 p, float zemin, float taban)
+        {
+            if (kalkisHizi <= 0f || ucus == null)
+                return false;
+            if (taban <= zemin)
+                kalkiyor = false;
+            if (ucus.Hiz >= kalkisHizi)
+            {
+                if (taban > zemin)
+                    kalkiyor = true;
+                return false;
+            }
+            if (kalkiyor)
+                return false;
+            transform.position = new Vector3(p.x, zemin + tekerOfseti, p.z);
+            if (transform.forward.y > 0f)
+            {
+                Vector3 e = transform.eulerAngles;
+                transform.rotation = Quaternion.Euler(0f, e.y, e.z);
+            }
+            return true;
+        }
+
         void AdimIc()
         {
 
@@ -123,6 +153,8 @@ namespace NU36
 
             if (Yerde)
             {
+                if (KalkisiTut(p, zemin, taban))
+                    return;
                 if (taban > zemin + yenidenSilahlanma)
                     Yerde = false;
                 else if (taban < zemin)
@@ -165,6 +197,7 @@ namespace NU36
             else
             {
                 Yerde = true;
+                kalkiyor = false;
                 transform.position = new Vector3(p.x, zemin + tekerOfseti, p.z);
                 SonInisNoktasi = transform.position;
                 Debug.Log($"[InisAlgilayici] Kontrollü iniş: hız {hiz:F1}, düşüş {SonDususHizi:F1}, yunuslama {pitch:F1}, yatış {yatis:F1}");

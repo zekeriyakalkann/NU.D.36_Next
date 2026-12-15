@@ -10,7 +10,8 @@ namespace NU36
     /// Lab 4: mission state. Counts the required targets, publishes the remaining count, opens the
     /// return phase (enables the base trigger) once all required targets are collected, and
     /// completes the mission once when the base is reached afterwards. Phase 2: owns the countdown and
-    /// the failure state (timeout or crash); success and failure exclude each other. It does not touch the score.
+    /// the failure state (timeout or crash); success and failure exclude each other. It touches the score in one case only:
+    /// with a wallet assigned (Rota04Hud), reaching the base pays the landing points before the mission is reported complete.
     /// </summary>
     public class GorevYoneticisi : MonoBehaviour
     {
@@ -23,6 +24,8 @@ namespace NU36
         [SerializeField] UsGirisi ussu;
         [Tooltip("Optional: crash source. A crash fails the mission.")]
         [SerializeField] InisAlgilayici ucakAlgilayici;
+        [Tooltip("Optional: wallet that receives the landing points when the base is reached. Empty = no landing points (Rota04, Labs 5-9).")]
+        [SerializeField] PuanCuzdani cuzdan;
         [Tooltip("Mission duration in seconds. Zero or less disables the countdown.")]
         [SerializeField] float sure = 150f;
 
@@ -52,6 +55,10 @@ namespace NU36
                     Abone(true);
             }
         }
+
+        public PuanCuzdani Cuzdan { get => cuzdan; set => cuzdan = value; }
+        public IReadOnlyList<KesifHedefi> Hedefler => hedefler ?? Array.Empty<KesifHedefi>();
+        public UsGirisi Ussu => ussu;
 
         public int ZorunluSayisi => zorunlular.Count;
         public int Kalan => zorunlular.Count - toplananlar.Count;
@@ -209,12 +216,20 @@ namespace NU36
             DonusAsamasiBasladi?.Invoke();
         }
 
+        bool UcakHasarsiz()
+        {
+            Saglik s = ucakAlgilayici != null ? ucakAlgilayici.GetComponent<Saglik>() : null;
+            return s == null || s.Can >= s.BaslangicCani;
+        }
+
         /// <summary>Called by the base trigger. Ignored before the return phase and after completion.</summary>
         public void UsseVarildi()
         {
             if (!DonusAsamasi || Tamamlandi || Basarisiz)
                 return;
             Tamamlandi = true;
+            if (cuzdan != null)   // before the event, so that the end screen shows the final total
+                cuzdan.InisOdulu(UcakHasarsiz());
             Debug.Log("[GorevYoneticisi] Görev tamamlandı.");
             GorevTamamlandi?.Invoke();
         }

@@ -346,3 +346,33 @@ Details: `Haftalar_Menusu.md` (D-139 … D-141). Logs: `Logs/haftalar/`.
 | Panel images (`Logs/haftalar/gorsel/`) | 1920×1080, 1280×720, 1440×1080 (4:3): list, GERİ and card inside the screen; checked by eye |
 | Scene bytes | Only `AnaMenu.unity` changed (`sahne_md5_once.txt`) |
 | Build `BuildWindowsOyun` | Succeeded, 0 errors (`build_oyun.log`) → `Builds/Windows_Oyun/NU.D.36.exe`. The player itself was **not run**; mouse/keyboard use of the panel by a person is NOT TESTED |
+
+## 15. Rota04Hud completed from the Hafta 4 worksheet, 2026-12-15
+Details: `Lab4_Hud_Implementation.md` §9 (D-142 … D-145). Logs and images: `Logs/lab4_tamamlama/`.
+| Test | Result |
+|---|---|
+| EditMode, all (`edit_tum.xml`) | **300 passed**, 0 failed, 1 explicit skipped; new `Lab4TamamlamaTests` |
+| PlayMode, all (`play_tum.xml`) | **163 passed**, 0 failed, 7 skipped, 770 s; new `Lab4TamamlamaPlayTests` (3): full sortie 370 points with markers and "+100", damaged aircraft 330, take-off only from 26 m/s |
+| Scene bytes | Only `Rota04Hud.unity` changed (`Logs/lab4_tamamlama_md5_once.txt`) |
+| Images (1920×1080) | start, "+100", return phase, on the ground; checked by eye |
+| `BuildWindowsOyun` | Succeeded, 0 errors. The player was **not run** |
+
+NOT TESTED / USER: flying the sortie with a keyboard.
+
+## 16. Rota05 airspeed dial 0–100 m/s, 2026-12-15
+Details: `Lab5_Implementation.md` §6 (D-146). Logs: `Logs/lab5_kadran/`.
+| Test | Result |
+|---|---|
+| EditMode, all (`edit_tum.xml`) | **300 passed**, 0 failed, 1 explicit skipped |
+| PlayMode, filter Lab5 (`play_lab5.xml`) | **15 passed**, 0 failed; new `HizKadrani_NeedleFollowsTheWholeSpeedRange` (30 and 90 m/s). The other labs' PlayMode tests were not repeated: no runtime script and no other scene changed |
+| Scene bytes | Only `Rota05.unity` changed (`Logs/lab5_kadran_md5_once.txt`) |
+| Images (1920×1080) | `Logs/lab5/kadran_30ms.png`, `kadran_90ms.png`; checked by eye |
+| `BuildWindowsOyun` | Succeeded, 0 errors (`build.log`); the player was **not run** |
+
+## 17. Bölüm 4 "Görev tamam" panel text, 2026-12-16
+`Bolum4Hud.TamamYazisi`: the breakdown by type moved to its own line; the longest line ran over the panel edge. No scene changed. Logs: `Logs/lab8_panel/`.
+| Test | Result |
+|---|---|
+| PlayMode, filter Lab8 (`play_lab8.xml`) | **26 passed**, 0 failed; the full-round test now also checks that the text fits (panel 980 × 470, text 538 × 372) |
+| Image | `Logs/lab8/gorsel/tur_06_gorev_tamam.png`, checked by eye |
+| `BuildWindowsOyun` | Succeeded, 0 errors (`Logs/lab8_panel/build.log`); the player was **not run** |

@@ -78,6 +78,19 @@ def build_night_speed_dial(M):
     band(420, 500, M["red"], "RedBand")
 
 
+LAB5_SPEED_MAX = 100.0   # m/s; Rota05 aircraft flies 30-90 m/s
+
+
+def build_lab5_speed_dial(M):
+    """Lab 5 airspeed dial (512x512, same style as the Lab 4 faces): 0-100 m/s, red from 90 (the aircraft's top speed).
+    Needle pivot is the centre, sweep -135..+135 like the Lab 4 dials."""
+    new_scene(512, 512)
+    dial_face(256, 256, M, LAB5_SPEED_MAX, 20, 5, range(0, 101, 20), lambda v: str(v), "HIZ", "M/S",
+              label_r=114, label_size=38)
+    ring(256, 256, 186, 172, 0.003, M["red"], z0=0.02, t0=SWEEP0 + 90 / LAB5_SPEED_MAX * 270, t1=SWEEP1, bevel=0.0,
+         name="RedBand")
+
+
 def build_needle(M):
     new_scene(512, 512)
     cx = cy = 256
@@ -273,15 +286,16 @@ BUILD = {"dials": ("gosterge-kadranlari", build_dials), "needle": ("gosterge-ibr
          "knob": ("gaz-kolu-topuz", build_knob), "plate": ("gaz-kolu-plakasi", build_plate),
          "compass": ("pusula-seridi", build_compass), "targets": ("hedef-isaretleri", build_targets),
          "buttons": ("dugme-seti", build_buttons), "score": ("puan-tablosu", build_score), "hud": ("hud-cerceve", build_hud),
-         "night_speed": ("gece-hiz-kadrani", build_night_speed_dial)}
+         "night_speed": ("gece-hiz-kadrani", build_night_speed_dial),
+         "lab5_speed": ("hiz-kadrani-100", build_lab5_speed_dial)}
 
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:]
     asset, outdir = argv[0], os.path.abspath(argv[1])
     blend_dir = os.path.abspath(argv[2]) if len(argv) > 2 else None
-    # "all" = the nine Lab 4 sprites; the Lab 7 dial is built on its own (night_speed)
-    names = [k for k in BUILD if k != "night_speed"] if asset == "all" else asset.split(",")
+    # "all" = the nine Lab 4 sprites; the Lab 5 and Lab 7 dials are built on their own (lab5_speed, night_speed)
+    names = [k for k in BUILD if k not in ("night_speed", "lab5_speed")] if asset == "all" else asset.split(",")
     os.makedirs(outdir, exist_ok=True)
     for a in names:
         fname, fn = BUILD[a]

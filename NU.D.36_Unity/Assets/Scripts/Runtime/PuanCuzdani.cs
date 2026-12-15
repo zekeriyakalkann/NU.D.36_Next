@@ -24,6 +24,9 @@ namespace NU36
         /// <summary>Raised with the new total after every change.</summary>
         public event Action<int> PuanDegisti;
 
+        /// <summary>Raised with the gain itself ("+100"). Listeners must not derive it from the total: two gains in one frame would merge.</summary>
+        public event Action<int> PuanEklendi;
+
         /// <summary>Raised once with the aircraft name when the threshold is reached.</summary>
         public event Action<string> UcakKilidiAcildi;
 
@@ -53,6 +56,7 @@ namespace NU36
                 return;
 
             puan += miktar;
+            PuanEklendi?.Invoke(miktar);
             PuanDegisti?.Invoke(puan);
 
             if (!kilitAcildi && puan >= kilitEsigi)

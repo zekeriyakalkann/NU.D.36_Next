@@ -69,7 +69,7 @@ namespace NU36.Tests
             Assert.AreEqual("b307549021f4aecb0fe616ed19c7771a", Md5(Lab8SceneBuilder.ScenePath), "Bölüm 4 unchanged");
             Assert.AreEqual("bbc0599bbc5ebca4ba97d5d3ad41b5a9", Md5("Assets/Scenes/Rota07.unity"), "Rota07 unchanged");
             Assert.AreEqual("2864ebcaf382e90c2ce17ec78a3bb590", Md5("Assets/Scenes/Bolum3_GriKutu.unity"), "Bolum3_GriKutu unchanged");
-            Assert.AreEqual("4680fa01303df2298a168652cb9cdd73", Md5("Assets/Scenes/Rota05.unity"), "Rota05 unchanged");
+            Assert.AreEqual("b1d4844f7c9d7b54d4ae36ae5f6b1d36", Md5("Assets/Scenes/Rota05.unity"), "Rota05 unchanged");
         }
 
         [Test]

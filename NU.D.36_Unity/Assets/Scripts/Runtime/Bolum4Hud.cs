@@ -145,7 +145,7 @@ namespace NU36
         {
             var g = gorevAkisi;
             string sayi = g == null ? "—" :
-                $"{g.Susturulan} / {g.ToplamKaynak}   (tank {g.SusturulanTank}/4 · uçaksavar {g.SusturulanUcaksavar}/4 · uçak {g.SusturulanUcak}/4)";
+                $"{g.Susturulan} / {g.ToplamKaynak}\n(tank {g.SusturulanTank}/4 · uçaksavar {g.SusturulanUcaksavar}/4 · uçak {g.SusturulanUcak}/4)";
             return "GÖREV TAMAM\n\n" +
                    $"Trenin kalan canı:  {(tren != null ? Yuzde(tren.Saglik) : "—")}\n" +
                    $"Susturulan ateş kaynağı:  {sayi}\n" +

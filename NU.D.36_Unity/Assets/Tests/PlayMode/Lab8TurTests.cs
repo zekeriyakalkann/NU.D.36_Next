@@ -180,6 +180,11 @@ namespace NU36.Tests
             Olcum.AppendLine("Görev tamam panel:\n" + hud.TamamYazisiSon);
             Assert.AreEqual(KursunDaglariGorevi.Asama.Tamam, gorev.Simdiki, "Görev tamam at the base");
             Assert.IsTrue(hud.TamamGorunuyor);
+            var metin = Object.FindObjectsByType<UnityEngine.UI.Text>().Single(t => t.text == hud.TamamYazisiSon);
+            Rect panel = ((RectTransform)metin.transform.parent).rect;
+            Olcum.AppendLine($"panel {panel.width:F0} x {panel.height:F0}, text {metin.preferredWidth:F0} x {metin.preferredHeight:F0}");
+            Assert.LessOrEqual(metin.preferredWidth, panel.width - 80f, "every line fits in the panel with a margin");
+            Assert.LessOrEqual(metin.preferredHeight, panel.height - 20f, "the text fits in the height");
             Assert.Greater(tren.Saglik.Can, 0, "the train survived");
             Assert.Less(gorev.Sure, 7f * 60f, "a round fits in a 7-minute video");
             Assert.IsNull(yuklenen, "no restart");

@@ -52,3 +52,16 @@ Menu (cream bold text on the Blender button states): drawn contrast 7.5 (BAŞLA)
 - The compass pointer is a plain red line on top of the red "N": at heading 0 the "N" is partly hidden. A thinner pointer or a different pointer colour is a polish item.
 - Target markers, score table and menu are not in the game scene.
 - No Game-view test of real resolution changes (window resizing); the Expand scaler is Unity's standard component.
+
+## 9. Completion from the worksheet text (2026-12-15, D-142 … D-145)
+The Hafta 4 worksheet text is now available. Added to **Rota04Hud itself** by `NU36 → Lab 4 → Complete Rota04Hud (Worksheet Items)` (`-executeMethod NU36.Editor.Lab4TamamlamaSceneBuilder.Apply`; re-runnable):
+| Item | Component | Behaviour |
+|---|---|---|
+| Landing points | `GorevYoneticisi.cuzdan` → `PuanCuzdani.InisOdulu` | base reached in the return phase: +30, +40 more if the health is full; a full sortie = 370 |
+| Target markers | `HudHedefIsaretleri` | brackets and distance on each remaining target, base marker in the return phase; outside the free part of the screen an arrow at its edge (behind the aircraft: left or right) |
+| "+100" | `HudPuanYazisi` (event `PuanEklendi`) | rises fast then slowly, fades in the second half; simultaneous gains are stacked |
+| Speed strip | `HudHizSeridi` | 25 segments, red line at 26 m/s, take-off message while on the ground |
+| Take-off rule | `InisAlgilayici.kalkisHizi` | below 26 m/s on the ground no lift-off |
+
+Still different from the worksheet: no optional (yan) target in the scene, the end screen shows only the total, crash against obstacles exists from Lab 7 on, the images were made in Blender instead of with the ten prompts, the aircraft starts in the air. Step 05 (measure a sortie, two sentences) is a user task.
+Sections 4 and 8 above describe the state before this change.

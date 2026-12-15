@@ -1521,6 +1521,8 @@ MonoBehaviour:
   ucak: {fileID: 358921201}
   goz: {fileID: 344579313}
   kulak: {fileID: 2105375072}
+  isildaklar: []
+  geceGorusu: 250
   mermiOn: {fileID: 0}
   namlu: {fileID: 843694985}
   mermiHizi: 260
@@ -1531,6 +1533,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   supurme: 1
+  atesTavani: 0
+  taraf: 0
   cokAlcak: 15
   etkiliTavan: 460
   bandDisiSacilma: 6
@@ -1733,6 +1737,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NU36.Runtime::NU36.Saglik
   baslangicCani: 100
+  taraf: 0
+  yalnizPatlama: 0
 --- !u!114 &358921200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1791,6 +1797,74 @@ MonoBehaviour:
   baslangicGazi: 0.6
   gazDegisimHizi: 1.2
   enFazlaAdim: 0.1
+  aerodinamik: 0
+  aero:
+    kutle: 3000
+    kanatAlani: 24
+    kaldirmaEgimi: 5
+    sifirKaldirma: 0.25
+    tutunmaAcisi: 16
+    parazitSurukleme: 0.025
+    induklenmisKatsayi: 0.064
+    tutunmaSuruklemesi: 1.2
+    yanKuvvet: 1
+    motorGucu: 615000
+    statikItki: 12000
+    kontrolHizi: 60
+    yunuslamaKararliligi: 3
+    sapmaKararliligi: 2.5
+    donusYardimi: 1
+    trimAcisi: 2
+    cubukYukselme: 3
+    cubukDonus: 12
+    kumandaUssu: 0.35
+    enBuyukYuk: 4.5
+    enKucukYuk: -1.5
+    tutunmaKorumasi: 1
+    korumaPayi: 1
+    kisaPeriyot: 5
+    yatisOrani: 0.07
+    kanatAcikligi: 12
+    enFazlaYatisHizi: 100
+    yatisZamanSabiti: 0.12
+    kanatDuzeltmeBandi: 8
+    kanatDuzeltme: 0.6
+    yuvarlanmaSurtunmesi: 0.03
+    frenSurtunmesi: 0.45
+    havaFreni: 0.12
+  baslangicHizi: 0
+  kolayUcus: 0
+  yardim:
+    enFazlaYatis: 60
+    yatisKazanci: 2.5
+    enAzYatisHizi: 30
+    donusPayi: 0.85
+    enFazlaTirmanma: 20
+    enFazlaDalis: 45
+    egimKazanci: 1.3
+    guvenliHizOrani: 1.25
+    hizKorumaOrani: 1.3
+    frenAltHizOrani: 1.4
+    kalkisHizOrani: 1.35
+  arkad: 0
+  arkadSecenegi: 0
+  arkadAyar:
+    enAzHiz: 40
+    enCokHiz: 95
+    ivme: 18
+    donusHizi: 60
+    sapmaHizi: 25
+    egimHizi: 40
+    enFazlaTirmanma: 40
+    enFazlaDalis: 50
+    duzelme: 1.6
+    tepki: 7
+    enFazlaYatis: 65
+    yerPayi: 45
+    ileriBakis: 2.5
+    sertTaban: 15
+    sinirYaricapi: 2700
+    haritaMerkezi: {x: 0, y: 0, z: 0}
 --- !u!54 &358921203
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1837,6 +1911,9 @@ MonoBehaviour:
   enFazlaYatis: 27
   enFazlaEgim: 20
   yenidenSilahlanma: 3
+  enFazlaDususHizi: 0
+  yerdeBasla: 0
+  kalkisHizi: 0
 --- !u!114 &358921205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1872,6 +1949,7 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+  birakmaTavani: 0
 --- !u!114 &358921206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3154,6 +3232,8 @@ MonoBehaviour:
   ucak: {fileID: 358921201}
   goz: {fileID: 936593996}
   kulak: {fileID: 2105375072}
+  isildaklar: []
+  geceGorusu: 250
   mermiOn: {fileID: 0}
   namlu: {fileID: 537562927}
   mermiHizi: 260
@@ -3164,6 +3244,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   supurme: 1
+  atesTavani: 0
+  taraf: 0
   cokAlcak: 15
   etkiliTavan: 460
   bandDisiSacilma: 6
@@ -3896,6 +3978,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NU36.Runtime::NU36.Saglik
   baslangicCani: 100
+  taraf: 0
+  yalnizPatlama: 0
 --- !u!65 &1168270397
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4260,6 +4344,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NU36.Runtime::NU36.Saglik
   baslangicCani: 100
+  taraf: 0
+  yalnizPatlama: 0
 --- !u!65 &1278570160
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4930,7 +5016,7 @@ MonoBehaviour:
   ucus: {fileID: 358921201}
   kaynak: 0
   ibre: {fileID: 2071329015}
-  azami: 50
+  azami: 100
 --- !u!114 &1497844881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4951,12 +5037,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 787dafbe6a484a5499bc94eca0cd6b72, type: 3}
+  m_Texture: {fileID: 2800000, guid: 00375ddb8ee46fb408ef8b654398c4da, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.5
+    width: 1
     height: 1
 --- !u!222 &1497844882
 CanvasRenderer:
@@ -5825,6 +5911,8 @@ MonoBehaviour:
   ucak: {fileID: 358921201}
   goz: {fileID: 1625387773}
   kulak: {fileID: 2105375072}
+  isildaklar: []
+  geceGorusu: 250
   mermiOn: {fileID: 0}
   namlu: {fileID: 1047817904}
   mermiHizi: 260
@@ -5835,6 +5923,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 768
   supurme: 1
+  atesTavani: 0
+  taraf: 0
   cokAlcak: 15
   etkiliTavan: 460
   bandDisiSacilma: 6
@@ -6041,6 +6131,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NU36.Runtime::NU36.Saglik
   baslangicCani: 100
+  taraf: 0
+  yalnizPatlama: 0
 --- !u!65 &1667147212
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6221,6 +6313,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NU36.Runtime::NU36.Saglik
   baslangicCani: 100
+  taraf: 0
+  yalnizPatlama: 0
 --- !u!65 &1687111066
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7645,6 +7739,9 @@ MonoBehaviour:
   duymaMenzili: 3000
   sessizlikEsigi: 0.15
   gecmisSuresi: 12
+  duyuyor: 0
+  gecikme: 0
+  sapma: 0
 --- !u!65 &2105375073
 BoxCollider:
   m_ObjectHideFlags: 0

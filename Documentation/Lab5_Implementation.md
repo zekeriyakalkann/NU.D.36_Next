@@ -69,7 +69,7 @@ Base (resupply trigger 120 × 160 × 120 m) at the origin; aircraft starts at (0
 Controls: W/S pitch, A/D roll, Q/E yaw, ↑/↓ throttle (Lab 3), **Space bomb**, **R restart** after the end.
 
 ## 6. Known limitations
-- The airspeed dial face is printed 0–50 m/s (Lab 4 art); the Hurricane flies 30–90 m/s, so the needle stops at 50. A new dial face is a UI asset decision.
+- ~~The airspeed dial face is printed 0–50 m/s.~~ Fixed on 2026-12-15 (user request, D-146): Rota05 has its own face, 0–100 m/s with red from 90 (`Assets/Lab5/UI/hiz-kadrani-100.png`, Blender `build_ui_assets.py lab5_speed`, scene tool `Lab5HizKadrani`); test `HizKadrani_NeedleFollowsTheWholeSpeedRange`, images `Logs/lab5/kadran_30ms.png`, `kadran_90ms.png`. Bolum3_GriKutu (Hafta 6, an earlier copy) still has the 0–50 face.
 - No HUD markers for the dumps (not requested); red 40 m flag poles mark them. Fog (600–1400 m) limits how far they can be seen.
 - The guns aim without lead (lead is a bonus task).
 - End screen is OnGUI, like Lab 4.

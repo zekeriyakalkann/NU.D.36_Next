@@ -206,8 +206,8 @@ namespace NU36.Tests
             Assert.AreEqual("fee5968598add072519e4abffc067647", Md5("Assets/Scenes/Rota02.unity"));
             Assert.AreEqual("8d210ec5e8591cda4b0f48473db09e96", Md5("Assets/Scenes/Rota03.unity"));
             Assert.AreEqual("af087d445491ebe41ba67b8854e84d5b", Md5("Assets/Scenes/Rota04.unity"));
-            Assert.AreEqual("664d5637761682ac6303a6fb31f02c12", Md5("Assets/Scenes/Rota04Hud.unity"));
-            Assert.AreEqual("4680fa01303df2298a168652cb9cdd73", Md5("Assets/Scenes/Rota05.unity"));
+            Assert.AreEqual("a13583317e0e8c804e205564695d91e7", Md5("Assets/Scenes/Rota04Hud.unity"));
+            Assert.AreEqual("b1d4844f7c9d7b54d4ae36ae5f6b1d36", Md5("Assets/Scenes/Rota05.unity"));
             Assert.AreEqual("2864ebcaf382e90c2ce17ec78a3bb590", Md5("Assets/Scenes/Bolum3_GriKutu.unity"));
         }
 
