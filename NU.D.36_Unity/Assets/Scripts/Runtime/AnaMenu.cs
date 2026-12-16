@@ -14,7 +14,7 @@ namespace NU36
     ///   Bolumler   — TÜM HAFTALAR: every week's scene in a list with a detail card (preview, description) that follows the
     ///                highlighted week (a scene that is not in the build is shown disabled); coming back to the menu from a
     ///                week reopens this list on that week;
-    ///   Secenekler — graphics quality, full screen, volume (<see cref="OyunAyarlari"/>);
+    ///   Secenekler — music, effects, master volume, screen shake, graphics, full screen (<see cref="OyunAyarlari.Liste"/>);
     ///   Kontroller — the key table.
     /// Esc (or gamepad B / east) goes back from a sub-panel. The menu also creates the persistent pause menu, so the older
     /// lab scenes started from here can be paused and left with Esc as well.
@@ -99,7 +99,6 @@ namespace NU36
         readonly Dictionary<Panel, RectTransform> paneller = new Dictionary<Panel, RectTransform>();
         readonly Dictionary<Panel, Selectable> ilkSecim = new Dictionary<Panel, Selectable>();
         readonly Dictionary<string, MenuDugmesi> dugmeler = new Dictionary<string, MenuDugmesi>();
-        MenuDugmesi kaliteDugmesi, ekranDugmesi, sesDugmesi;
         Text kartBaslik, kartSahne, kartAciklama, kartResimYok;
         RawImage kartResim;
 
@@ -207,32 +206,10 @@ namespace NU36
             kartResimYok.enabled = b.onizleme == null;
         }
 
-        public void KaliteDegistir()
-        {
-            OyunAyarlari.Kalite = OyunAyarlari.SonrakiKalite(OyunAyarlari.Kalite, QualitySettings.names.Length);
-            OyunAyarlari.Kaydet();
-            SecenekYazilariniYenile();
-        }
-
-        public void EkranDegistir()
-        {
-            OyunAyarlari.TamEkran = !OyunAyarlari.TamEkran;
-            OyunAyarlari.Kaydet();
-            SecenekYazilariniYenile();
-        }
-
-        public void SesDegistir()
-        {
-            OyunAyarlari.Ses = OyunAyarlari.SonrakiSes(OyunAyarlari.Ses);
-            OyunAyarlari.Kaydet();
-            SecenekYazilariniYenile();
-        }
-
         void SecenekYazilariniYenile()
         {
-            if (kaliteDugmesi != null) kaliteDugmesi.Yazi = OyunAyarlari.KaliteYazisi;
-            if (ekranDugmesi != null) ekranDugmesi.Yazi = OyunAyarlari.EkranYazisi;
-            if (sesDugmesi != null) sesDugmesi.Yazi = OyunAyarlari.SesYazisi;
+            foreach (OyunAyarlari.Ayar a in OyunAyarlari.Liste)
+                if (dugmeler.TryGetValue(a.Ad, out MenuDugmesi d)) d.Yazi = a.Yazi();
         }
 
         // ------------------------------------------------------------------ layout
@@ -293,13 +270,14 @@ namespace NU36
 
             // Options.
             RectTransform sp = YeniPanel(kok, Panel.Secenekler, "SEÇENEKLER", 150f, 64);
-            var sb = new Vector2(440f, 116f);
-            kaliteDugmesi = Ekle(sp, Panel.Secenekler, "Kalite", OyunAyarlari.KaliteYazisi, 330f, sb, KaliteDegistir, 32);
-            ekranDugmesi = Ekle(sp, Panel.Secenekler, "Ekran", OyunAyarlari.EkranYazisi, 456f, sb, EkranDegistir, 32);
-            sesDugmesi = Ekle(sp, Panel.Secenekler, "Ses", OyunAyarlari.SesYazisi, 582f, sb, SesDegistir, 32);
-            Ekle(sp, Panel.Secenekler, "Geri_Secenekler", "GERİ", 760f, boyut, () => PanelAc(Panel.Ana));
-            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Not", sp), 0f, SutunX, 870f, new Vector2(620f, 60f)),
-                "Ayarlar kaydedilir ve oyun açılınca uygulanır.", 22, TextAnchor.MiddleCenter, MenuArayuzu.Soluk, false);
+            for (int i = 0; i < OyunAyarlari.Liste.Length; i++)
+            {
+                OyunAyarlari.Ayar a = OyunAyarlari.Liste[i];
+                Ekle(sp, Panel.Secenekler, a.Ad, a.Yazi(), 280f + i * 98f, new Vector2(440f, 92f), () => { a.Degistir(); SecenekYazilariniYenile(); }, 30);
+            }
+            Ekle(sp, Panel.Secenekler, "Geri_Secenekler", "GERİ", 896f, new Vector2(330f, 100f), () => PanelAc(Panel.Ana), 34);
+            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Not", sp), 0f, SutunX, 985f, new Vector2(620f, 60f)),
+                "Ayarlar kaydedilir; oyunda Esc → AYARLAR ile de açılır.", 22, TextAnchor.MiddleCenter, MenuArayuzu.Soluk, false);
 
             // Controls: key table on a dark plate.
             RectTransform kp = YeniPanel(kok, Panel.Kontroller, "KONTROLLER", 150f, 64);

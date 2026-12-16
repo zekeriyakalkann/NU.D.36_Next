@@ -184,6 +184,12 @@ Plan: `Lab9_Plan.md`. State: `Lab9_Implementation.md`.
 - **Main menu:** `-executeMethod NU36.Editor.Lab9Menu.Guncelle` (the Bölüm 5 builder also does it).
 - **Keys in Bölüm 5:** as Bölüm 4 — W/S nose, A/D turn, ↑/↓ throttle, Ctrl or left mouse = machine gun, Space = bomb, T = next target, O = firing assist, M = GPS, K = flight mode, F/B = brake, R = restart after the end, Esc = menu.
 
+## Lab 11: Kokpit (in Bolum5_KartalGecidi)
+Plan: `Lab11_Plan.md`. State: `Lab11_Implementation.md`.
+- **Apply:** menu **NU36 → Lab 11 → Apply Kokpit To Bolum5** or `-executeMethod NU36.Editor.Lab11SceneBuilder.Apply` (re-runnable; after a Lab 9 rebuild run Lab 10's Apply, then this one).
+- **Tests:** EditMode `-testFilter NU36.Tests.Lab11Tests`; PlayMode `-testFilter NU36.Tests.Lab11PlayTests` (about 1 min); images (explicit) `-testFilter NU36.Tests.Lab11GorselKayit` → `Logs/lab11/gorsel/`.
+- **Settings:** Esc → AYARLAR in the game, SEÇENEKLER in the main menu: music, effects, master volume, shake, graphics, screen.
+
 ## Lab 9 submission (Hafta 9)
 - Close Unity, then from the workspace root: `powershell -ExecutionPolicy Bypass -File Tools\Teslim\teslim_h9.ps1 -ZipAdi <ad> -Hedef <klasör>` → `<klasör>\<ad>.zip` (15–25 min; `-BuildYok` skips the check build).
 - Contents: AnaMenu, Bölüm 4 and Bölüm 5 with their dependencies, all scripts, URP settings, input actions, `VARLIKLAR.md`, Packages, ProjectSettings (build list = the three scenes). No video (the Hafta 9 worksheet asks for none). `TeslimKopyasi` takes the scene list with `-teslimSahneler "a.unity;b.unity"` (default: Hafta 8's two scenes).

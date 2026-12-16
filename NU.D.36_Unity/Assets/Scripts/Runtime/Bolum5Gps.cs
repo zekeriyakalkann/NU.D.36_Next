@@ -9,9 +9,11 @@ namespace NU36
     /// <summary>
     /// Lab 9 (Bölüm 5): a north-up map in the bottom-right corner (M shows/hides it), as in Bölüm 4. Drawn once at the start
     /// from the terrain: sea in blue, beach in sand colour, land in height colours with hill shading. Markers: the aircraft
-    /// (arrow), the ships (orange; red while unloading; grey when stopped), the guard fighters (magenta), the tanks ashore
-    /// (dark red), the selected target (yellow) with a line to it. Lab 10: each fighter's vision cone and the assembly area of
+    /// (arrow), the ships, the guard fighters, the tanks ashore, the selected target (yellow) with a line to it. Lab 10: each fighter's vision cone and the assembly area of
     /// the tanks. No image assets.
+    /// Lab 11 (Kokpit): friend and enemy differ in shape, not only in colour — the aircraft is a copper triangle, every enemy a
+    /// grey hexagon (<see cref="HudSekil"/>; ship, fighter and tank in falling size, a landing ship pulses, a stopped or
+    /// leaving one is faded) — with a legend under the map.
     /// </summary>
     public class Bolum5Gps : MonoBehaviour
     {
@@ -32,7 +34,6 @@ namespace NU36
         [SerializeField] InputAction tus = new InputAction("Gps", InputActionType.Button, "<Keyboard>/m");
 
         Texture2D doku;
-        Sprite daire, ok;
         Image ucakIsareti, hedefIsareti, rota;
         readonly List<Image> isaretler = new List<Image>();
         readonly List<Image> koniler = new List<Image>();
@@ -57,24 +58,49 @@ namespace NU36
 
         void Start()
         {
-            daire = Sprite.Create(Sekil(32, (x, y) => x * x + y * y <= 1f), new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f));
-            ok = Sprite.Create(Sekil(32, (x, y) => y > -0.8f && Mathf.Abs(x) < (1f - y) * 0.5f && y < 1f), new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f));
             doku = HaritaCiz();
             if (harita != null) harita.texture = doku;
             Image toplanma = Isaret("Toplanma Noktasi", null, new Color(0.75f, 0.1f, 0.1f, 0.55f), 9f);
             toplanma.rectTransform.anchoredPosition = Harita(H.ToplanmaMerkezi);
             rota = Isaret("Rota", null, new Color(1f, 0.92f, 0.3f, 0.8f), 2f);
-            hedefIsareti = Isaret("Hedef", daire, new Color(1f, 0.92f, 0.3f, 0.9f), 18f);
-            ucakIsareti = Isaret("Ucak", ok, new Color(0.3f, 0.95f, 1f), 16f);
+            hedefIsareti = Isaret("Hedef", HudSekil.AltigenCizgi, HudSekil.SecimRengi, 26f);
+            ucakIsareti = Isaret("Ucak", HudSekil.Ucgen, HudSekil.DostRengi, 20f);
             if (bilgi != null)
             {
                 bilgi.horizontalOverflow = HorizontalWrapMode.Wrap;
                 bilgi.verticalOverflow = VerticalWrapMode.Truncate;
                 bilgi.fontSize = 15;
                 bilgi.rectTransform.sizeDelta = new Vector2(336f, 44f);
-                bilgi.rectTransform.anchoredPosition = new Vector2(0f, -30f);
+                bilgi.rectTransform.anchoredPosition = new Vector2(0f, -7f);   // both lines above the map
             }
+            AciklamaKur();
             Acik = acik;
+        }
+
+        /// <summary>The legend under the map: copper triangle = friend, grey hexagon = enemy. The panel grows by one line.</summary>
+        void AciklamaKur()
+        {
+            if (panel == null || harita == null || bilgi == null) return;
+            const float satir = 28f;
+            panel.sizeDelta += new Vector2(0f, satir);
+            harita.rectTransform.anchoredPosition += new Vector2(0f, satir);
+            void Ekle(string ad, Sprite s, Color renk, float x)
+            {
+                Image im = Isaret("Aciklama " + ad, s, renk, 20f);
+                im.rectTransform.SetParent(panel, false);
+                im.rectTransform.anchorMin = im.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+                im.rectTransform.anchoredPosition = new Vector2(x, 22f);
+                Text t = Instantiate(bilgi, panel);
+                t.name = "Aciklama Yazisi " + ad;
+                t.text = ad;
+                t.alignment = TextAnchor.MiddleLeft;
+                t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+                t.rectTransform.pivot = new Vector2(0f, 0.5f);
+                t.rectTransform.sizeDelta = new Vector2(90f, 24f);
+                t.rectTransform.anchoredPosition = new Vector2(x + 16f, 22f);
+            }
+            Ekle("DOST", HudSekil.Ucgen, HudSekil.DostRengi, -110f);
+            Ekle("DÜŞMAN", HudSekil.Altigen, HudSekil.DusmanRengi, 30f);
         }
 
         static Texture2D Sekil(int n, System.Func<float, float, bool> icinde)
@@ -149,7 +175,7 @@ namespace NU36
 
         Image Sonraki(ref int k)
         {
-            if (k == isaretler.Count) isaretler.Add(Isaret("Isaret", daire, Color.red, 8f));
+            if (k == isaretler.Count) isaretler.Add(Isaret("Isaret", HudSekil.Altigen, HudSekil.DusmanRengi, 8f));
             Image im = isaretler[k++];
             im.gameObject.SetActive(true);
             return im;
@@ -199,18 +225,19 @@ namespace NU36
                 {
                     if (g == null || !g.gameObject.activeInHierarchy) continue;
                     Image im = Sonraki(ref k);
-                    im.rectTransform.sizeDelta = new Vector2(11f, 11f);
-                    im.color = g.Simdiki == CikarmaGemisi.Durum.Durdu ? new Color(0.55f, 0.55f, 0.55f)
-                        : g.Simdiki == CikarmaGemisi.Durum.Yanasti || g.Simdiki == CikarmaGemisi.Durum.Indiriyor ? new Color(1f, 0.1f, 0.1f)
-                        : g.Tehdit ? new Color(1f, 0.55f, 0.15f) : new Color(0.7f, 0.6f, 0.5f);
+                    float boy = g.KiyidaMi ? 17f + 4f * Mathf.Sin(Time.time * 6f) : 17f;
+                    im.rectTransform.sizeDelta = new Vector2(boy, boy);
+                    Color c = HudSekil.DusmanRengi;
+                    c.a = g.Tehdit ? 1f : 0.45f;
+                    im.color = c;
                     im.rectTransform.anchoredPosition = Harita(g.transform.position);
                 }
                 foreach (CikarmaTanki t in filo.Karadakiler)
                 {
                     if (t == null) continue;
                     Image im = Sonraki(ref k);
-                    im.rectTransform.sizeDelta = new Vector2(5f, 5f);
-                    im.color = new Color(0.55f, 0.05f, 0.05f);
+                    im.rectTransform.sizeDelta = new Vector2(8f, 8f);
+                    im.color = HudSekil.DusmanRengi;
                     im.rectTransform.anchoredPosition = Harita(t.transform.position);
                 }
             }
@@ -219,8 +246,8 @@ namespace NU36
                 {
                     if (u == null || !u.gameObject.activeInHierarchy || !u.Aktif) continue;
                     Image im = Sonraki(ref k);
-                    im.rectTransform.sizeDelta = new Vector2(8f, 8f);
-                    im.color = new Color(1f, 0.3f, 0.9f);
+                    im.rectTransform.sizeDelta = new Vector2(13f, 13f);
+                    im.color = HudSekil.DusmanRengi;
                     im.rectTransform.anchoredPosition = Harita(u.transform.position);
                     if (u.Akil != null) KoniCiz(koni++, u);
                 }

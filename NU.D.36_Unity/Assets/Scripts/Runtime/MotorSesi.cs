@@ -55,7 +55,7 @@ namespace NU36
             float hizOrani = ucus != null ? Mathf.InverseLerp(30f, 100f, ucus.Hiz) : 0f;
             var (f, s) = Degerler(ucus != null ? ucus.GazOrani : 0f, hizOrani, frekans, ses);
             hedefFrekans = f;
-            hedefSes = calisiyor ? s : 0f;
+            hedefSes = calisiyor ? s * OyunAyarlari.EfektSesi : 0f;   // Lab 11: effects volume
         }
 
         float Rastgele()

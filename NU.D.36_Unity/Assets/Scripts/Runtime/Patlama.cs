@@ -31,6 +31,9 @@ namespace NU36
         /// <summary>Time.time of the latest explosion (negative before the first).</summary>
         public static float SonZaman { get; private set; } = -1000f;
 
+        /// <summary>Lab 11: how many the latest explosion really damaged (0 = a miss).</summary>
+        public static int SonHasar { get; private set; }
+
         /// <summary>Damages every Saglik in range once and spawns the visual. Returns how many were in range.
         /// Lab 8: <paramref name="kaynak"/> = side of the bomb's owner (a health of the same side is not hurt).</summary>
         public static int Yarat(Vector3 nokta, float yaricap, int hasar, LayerMask etkilenen, Patlama gorsel = null, Taraf kaynak = Taraf.Notr)
@@ -39,12 +42,14 @@ namespace NU36
             SonZaman = Time.time;
             int n = Physics.OverlapSphereNonAlloc(nokta, yaricap, Tampon, etkilenen, QueryTriggerInteraction.Collide);
             Vurulanlar.Clear();
+            int hasarli = 0;
             for (int i = 0; i < n; i++)
             {
                 var s = Tampon[i].GetComponentInParent<Saglik>();
-                if (s != null && Vurulanlar.Add(s))
-                    s.Vur(hasar, HasarTuru.Patlama, kaynak);
+                if (s != null && Vurulanlar.Add(s) && s.Vur(hasar, HasarTuru.Patlama, kaynak))
+                    hasarli++;
             }
+            SonHasar = hasarli;
             int sayi = Vurulanlar.Count;
             Vurulanlar.Clear();
 

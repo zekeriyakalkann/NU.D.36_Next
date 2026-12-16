@@ -8,7 +8,8 @@ namespace NU36
 {
     /// <summary>
     /// Pause menu: Esc stops the game (Time.timeScale 0, audio paused) and shows DEVAM, YENİDEN BAŞLA, ANA MENÜ and ÇIKIŞ;
-    /// Esc again or DEVAM resumes. The UI is built in code on first use from the Lab 4 button sheet.
+    /// Esc again or DEVAM resumes. Lab 11: AYARLAR opens the settings page (<see cref="OyunAyarlari.Liste"/>); GERİ or Esc
+    /// goes back to the pause menu. The UI is built in code on first use from the Lab 4 button sheet.
     /// Two ways to exist:
     ///   in a scene (Rota07)  — the scene's own pause menu;
     ///   persistent           — created once by the main menu (DontDestroyOnLoad), so the older lab scenes, which have
@@ -37,7 +38,10 @@ namespace NU36
         bool kalici;
         float oncekiOlcek = 1f;
         Canvas tuval;
-        MenuDugmesi devam, yeniden, anaMenu, cikis;
+        MenuDugmesi devam, yeniden, ayarlar, anaMenu, cikis, geri;
+        GameObject anaSayfa, ayarSayfasi;
+        Text baslik, ipucu;
+        readonly System.Collections.Generic.Dictionary<string, MenuDugmesi> ayarDugmeleri = new System.Collections.Generic.Dictionary<string, MenuDugmesi>();
 
         public bool Acik { get; private set; }
         public bool KaliciMi => kalici;
@@ -45,6 +49,12 @@ namespace NU36
         public Texture DugmeSeti => dugmeSeti;
         public MenuDugmesi DevamDugmesi => devam;
         public MenuDugmesi YenidenDugmesi => yeniden;
+        public MenuDugmesi AyarlarDugmesi => ayarlar;
+        public MenuDugmesi GeriDugmesi => geri;
+        /// <summary>True while the settings page of the open pause menu is shown.</summary>
+        public bool AyarlarAcik => Acik && ayarSayfasi != null && ayarSayfasi.activeSelf;
+        /// <summary>Settings button by its name in <see cref="OyunAyarlari.Liste"/>; for tests.</summary>
+        public MenuDugmesi AyarDugmesi(string ad) => ayarDugmeleri.TryGetValue(ad, out MenuDugmesi d) ? d : null;
         public MenuDugmesi AnaMenuDugmesi => anaMenu;
         public MenuDugmesi CikisDugmesi => cikis;
 
@@ -96,10 +106,33 @@ namespace NU36
         void Update()
         {
             if (tus.WasPressedThisFrame() && Gorevde)
-            {
-                if (Acik) Devam();
-                else Ac();
-            }
+                EscBasildi();
+        }
+
+        /// <summary>Esc: settings page → pause menu → game; from the game it pauses.</summary>
+        public void EscBasildi()
+        {
+            if (AyarlarAcik) SayfaAc(false);
+            else if (Acik) Devam();
+            else Ac();
+        }
+
+        /// <summary>Shows the settings page or the pause menu's own buttons.</summary>
+        void SayfaAc(bool ayarSayfa)
+        {
+            bool geriDonus = !ayarSayfa && ayarSayfasi.activeSelf;
+            anaSayfa.SetActive(!ayarSayfa);
+            ayarSayfasi.SetActive(ayarSayfa);
+            baslik.text = ayarSayfa ? "AYARLAR" : "DURAKLATILDI";
+            ipucu.text = ayarSayfa ? "Esc: geri" : "Esc: devam";
+            AyarYazilariniYenile();
+            MenuArayuzu.Sec(ayarSayfa ? ayarDugmeleri[OyunAyarlari.Liste[0].Ad] : geriDonus ? ayarlar : devam);
+        }
+
+        void AyarYazilariniYenile()
+        {
+            foreach (OyunAyarlari.Ayar a in OyunAyarlari.Liste)
+                ayarDugmeleri[a.Ad].Yazi = a.Yazi();
         }
 
         public void Ac()
@@ -112,7 +145,8 @@ namespace NU36
             Acik = Duraklatildi = true;
             tuval.gameObject.SetActive(true);
             anaMenu.interactable = MenuArayuzu.SahneVar(anaMenuSahnesi) && SceneManager.GetActiveScene().name != anaMenuSahnesi;
-            MenuArayuzu.Sec(devam);
+            SayfaAc(false);
+            MenuArayuzu.Sec(devam);   // also when it was left from the settings page
         }
 
         public void Devam()
@@ -152,15 +186,29 @@ namespace NU36
             cizgi.effectColor = new Color(0.74f, 0.55f, 0.25f, 0.9f);
             cizgi.effectDistance = new Vector2(3f, -3f);
 
-            Text baslik = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Baslik", kok), 0.5f, 0f, 240f, new Vector2(540f, 90f)),
+            baslik = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Baslik", kok), 0.5f, 0f, 240f, new Vector2(540f, 90f)),
                 "DURAKLATILDI", 60, TextAnchor.MiddleCenter, MenuArayuzu.Krem);
             baslik.GetComponent<Outline>().effectDistance = new Vector2(3f, -3f);
-            var boyut = new Vector2(372f, 116f);
-            devam = MenuArayuzu.Dugme(kok, "Devam", "DEVAM", dugmeSeti, 0.5f, 0f, 360f, boyut, Devam);
-            yeniden = MenuArayuzu.Dugme(kok, "Yeniden", "YENİDEN BAŞLA", dugmeSeti, 0.5f, 0f, 486f, boyut, YenidenBaslat);
-            anaMenu = MenuArayuzu.Dugme(kok, "AnaMenu", "ANA MENÜ", dugmeSeti, 0.5f, 0f, 612f, boyut, AnaMenuyeDon);
-            cikis = MenuArayuzu.Dugme(kok, "Cikis", "ÇIKIŞ", dugmeSeti, 0.5f, 0f, 738f, boyut, () => Cikis());
-            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Ipucu", kok), 0.5f, 0f, 860f, new Vector2(540f, 40f)),
+            RectTransform ana = MenuArayuzu.Rt("Ana Sayfa", kok), ayar = MenuArayuzu.Rt("Ayarlar Sayfasi", kok);
+            MenuArayuzu.Doldur(ana);
+            MenuArayuzu.Doldur(ayar);
+            anaSayfa = ana.gameObject;
+            ayarSayfasi = ayar.gameObject;
+            var boyut = new Vector2(372f, 104f);
+            devam = MenuArayuzu.Dugme(ana, "Devam", "DEVAM", dugmeSeti, 0.5f, 0f, 350f, boyut, Devam);
+            yeniden = MenuArayuzu.Dugme(ana, "Yeniden", "YENİDEN BAŞLA", dugmeSeti, 0.5f, 0f, 460f, boyut, YenidenBaslat);
+            ayarlar = MenuArayuzu.Dugme(ana, "Ayarlar", "AYARLAR", dugmeSeti, 0.5f, 0f, 570f, boyut, () => SayfaAc(true));
+            anaMenu = MenuArayuzu.Dugme(ana, "AnaMenu", "ANA MENÜ", dugmeSeti, 0.5f, 0f, 680f, boyut, AnaMenuyeDon);
+            cikis = MenuArayuzu.Dugme(ana, "Cikis", "ÇIKIŞ", dugmeSeti, 0.5f, 0f, 790f, boyut, () => Cikis());
+            for (int i = 0; i < OyunAyarlari.Liste.Length; i++)
+            {
+                OyunAyarlari.Ayar a = OyunAyarlari.Liste[i];
+                ayarDugmeleri[a.Ad] = MenuArayuzu.Dugme(ayar, a.Ad, a.Yazi(), dugmeSeti, 0.5f, 0f, 325f + i * 83f, new Vector2(440f, 80f),
+                    () => { a.Degistir(); AyarYazilariniYenile(); }, 28);
+            }
+            geri = MenuArayuzu.Dugme(ayar, "Geri", "GERİ", dugmeSeti, 0.5f, 0f, 830f, new Vector2(300f, 84f), () => SayfaAc(false), 30);
+            ayarSayfasi.SetActive(false);
+            ipucu = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Ipucu", kok), 0.5f, 0f, 896f, new Vector2(540f, 40f)),
                 "Esc: devam", 24, TextAnchor.MiddleCenter, MenuArayuzu.Soluk, false);
             tuval.gameObject.SetActive(false);
         }

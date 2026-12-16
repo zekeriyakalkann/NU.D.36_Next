@@ -10,7 +10,8 @@ namespace NU36
     public static class SesBankasi
     {
         const int Hz = 44100;
-        static AudioClip mermi, top, patlama;
+        static AudioClip mermi, top, patlama, uyari;
+        static AudioSource onizleme;
 
         public static AudioClip Mermi => mermi ??= Uret("Mermi", 0.12f, 1, (t, r) =>
             (r() * 2f - 1f) * Mathf.Exp(-t / 0.018f) * 0.9f + Mathf.Sin(2f * Mathf.PI * 150f * t) * Mathf.Exp(-t / 0.03f) * 0.6f);
@@ -20,6 +21,28 @@ namespace NU36
 
         public static AudioClip Patlama => patlama ??= Uret("Patlama", 2.2f, 3, (t, r) =>
             (r() * 2f - 1f) * Mathf.Exp(-t / 0.45f) * (t < 0.02f ? t / 0.02f : 1f) + Mathf.Sin(2f * Mathf.PI * 38f * t) * Mathf.Exp(-t / 0.35f) * 0.8f);
+
+        /// <summary>Lab 11: warning horn, two short tones (880 and 660 Hz) with soft edges.</summary>
+        public static AudioClip Uyari => uyari ??= Uret("Uyari", 0.34f, 4, (t, r) =>
+        {
+            float yerel = t % 0.17f, f = t < 0.17f ? 880f : 660f;
+            float zarf = Mathf.Clamp01(yerel / 0.008f) * Mathf.Clamp01((0.15f - yerel) / 0.02f);
+            float w = 2f * Mathf.PI * f * t;
+            return (Mathf.Sin(w) + 0.35f * Mathf.Sin(3f * w) + 0.15f * Mathf.Sin(5f * w)) * zarf;
+        });
+
+        /// <summary>Lab 11: one warning tone at the effects volume, also while the game is paused (settings page).</summary>
+        public static void Onizle()
+        {
+            if (!Application.isPlaying) return;
+            if (onizleme == null)
+            {
+                onizleme = new GameObject("Ses Onizleme").AddComponent<AudioSource>();
+                onizleme.ignoreListenerPause = true;
+                onizleme.spatialBlend = 0f;
+            }
+            onizleme.PlayOneShot(Uyari, 0.7f * OyunAyarlari.EfektSesi);
+        }
 
         /// <summary>Builds a mono clip: <paramref name="f"/>(t, random) per sample, then a one-pole low-pass for weight.</summary>
         static AudioClip Uret(string ad, float sure, int tohum, System.Func<float, System.Func<float>, float> f)
@@ -32,7 +55,7 @@ namespace NU36
             for (int i = 0; i < n; i++)
             {
                 float x = f(i / (float)Hz, r);
-                onceki += (x - onceki) * (ad == "Mermi" ? 0.55f : 0.22f);
+                onceki += (x - onceki) * (ad == "Mermi" || ad == "Uyari" ? 0.55f : 0.22f);
                 veri[i] = onceki;
                 enCok = Mathf.Max(enCok, Mathf.Abs(onceki));
             }
@@ -49,7 +72,7 @@ namespace NU36
             go.transform.position = nokta;
             var a = go.AddComponent<AudioSource>();
             a.clip = klip;
-            a.volume = ses;
+            a.volume = ses * OyunAyarlari.EfektSesi;
             a.pitch = perde;
             a.spatialBlend = 1f;
             a.rolloffMode = AudioRolloffMode.Logarithmic;

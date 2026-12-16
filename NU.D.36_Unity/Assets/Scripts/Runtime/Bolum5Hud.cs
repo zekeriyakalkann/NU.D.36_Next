@@ -12,7 +12,11 @@ namespace NU36
     /// ring of the machine-gun assist, an edge arrow to the nearest ship; the end panel ("BÖLÜM TAMAM" / "KIYI DÜŞTÜ").
     /// Lab 10 (Düşman Hattı): every ship's and fighter's state on its marker and in the enemy lines (<see cref="DusmanYazisi"/>),
     /// with the seed of the landing.
+    /// Lab 11 (Kokpit): everything sits at the corners and edges, only the gun sight (<see cref="nisangah"/>: where the rounds
+    /// go) is in the middle of the view; enemy markers are grey hexagons (<see cref="HudSekil"/>), their text tells the state.
+    /// Runs after the camera's follow and shake.
     /// </summary>
+    [DefaultExecutionOrder(20)]
     public class Bolum5Hud : MonoBehaviour
     {
         [SerializeField] UcusKontrol ucus;
@@ -35,14 +39,25 @@ namespace NU36
         [SerializeField] Text dusmanMetni;
         [SerializeField] RectTransform isaretKoku;
         [SerializeField] Text oncuHalka;
+        [Tooltip("Lab 11: gun sight, kept on the point the guns aim at.")]
+        [SerializeField] Image nisangah;
+        [SerializeField, Min(50f)] float nisangahMesafesi = 600f;
         [SerializeField] GameObject sonPaneli;
         [SerializeField] Text sonMetni;
         [SerializeField] Font font;
 
         string gorev, bildirim;
         float bildirimBitis, cokYuksekZamani = -100f;
-        readonly List<Text> isaretler = new List<Text>();
-        Text gemiOku, hedefOku;
+        /// <summary>A marker: hexagon, the ring round it when selected, text below (children of the moving root).</summary>
+        sealed class Isaretci
+        {
+            public RectTransform Kok;
+            public Image Sekil, Secim;
+            public Text Yazi;
+        }
+
+        readonly List<Isaretci> isaretler = new List<Isaretci>();
+        Isaretci gemiOku, hedefOku;
 
         public string Gorev { get => gorev ?? GorevKaynagi?.Invoke() ?? ""; set => gorev = value; }
         public System.Func<string> GorevKaynagi { get; set; }
@@ -53,11 +68,14 @@ namespace NU36
         public int GorunenIsaret { get; private set; }
         public bool SonPaneliGorunuyor => sonPaneli != null && sonPaneli.activeSelf;
         public string SonPaneliYazisi { get; private set; } = "";
-        public bool GemiOkuGorunuyor => gemiOku != null && gemiOku.gameObject.activeSelf;
+        public bool GemiOkuGorunuyor => gemiOku != null && gemiOku.Kok.gameObject.activeSelf;
+        public bool NisangahGorunuyor => nisangah != null && nisangah.gameObject.activeSelf;
+        public Image Nisangah => nisangah;
 
         void Awake()
         {
             if (sonPaneli != null) sonPaneli.SetActive(false);
+            if (nisangah != null) nisangah.sprite = HudSekil.Nisangah;
         }
 
         void OnEnable() { if (yuk != null) yuk.CokYuksekteReddedildi += CokYuksek; }
@@ -82,7 +100,7 @@ namespace NU36
             string mermi = makineli == null ? "—" : kalan > 0 ? kalan.ToString() : "YOK";
             string bomba = yuk != null ? yuk.Kalan.ToString() : "—";
             string gemi = filo == null ? "—" : $"{filo.Gelen} / {filo.ToplamGemi} geldi  ·  {filo.Durdurulan} durduruldu";
-            return $"UÇAK  {Bolum4Hud.Yuzde(ucakSagligi)}\n" +
+            return $"CAN  {Bolum4Hud.Yuzde(ucakSagligi)}\n" +
                    $"{TankSatiri()}\n" +
                    $"GEMİ  {gemi}\n" +
                    $"MERMİ {mermi}  ·  BOMBA {bomba}\n" +
@@ -133,7 +151,7 @@ namespace NU36
             if (yuk != null && yuk.Kalan > 0 && (Time.time - cokYuksekZamani < 2.5f || (nisan != null && nisan.Secili != null && nisan.Secili.Bomba && nisan.Kilitli && yuk.CokYuksek)))
                 u.Add($"ÇOK YÜKSEK — {KartalGecidiHaritasi.BombaTavani:F0} m altında bomba bırakılır");
             if (makineli != null && makineli.Bos) u.Add("MERMİ YOK");
-            return string.Join("   ·   ", u);
+            return string.Join("\n", u);   // one below the other: the bottom edge is free only between the gauges and the GPS
         }
 
         public string SonYazisi()
@@ -179,11 +197,32 @@ namespace NU36
             IsaretleriGuncelle(gorevAkisi != null && gorevAkisi.Bitti);
         }
 
-        Text Isaret()
+        Isaretci Isaret()
         {
-            var go = new GameObject("Isaret", typeof(RectTransform), typeof(Text), typeof(Outline));
+            var m = new Isaretci { Kok = new GameObject("Isaret", typeof(RectTransform)).GetComponent<RectTransform>() };
+            m.Kok.SetParent(isaretKoku, false);
+            m.Secim = Sekil(m.Kok, "Secim", HudSekil.AltigenCizgi, HudSekil.SecimRengi, 44f);
+            m.Sekil = Sekil(m.Kok, "Dusman", HudSekil.Altigen, HudSekil.DusmanRengi, 26f);
+            m.Yazi = IsaretYazisi(m.Kok);
+            return m;
+        }
+
+        static Image Sekil(RectTransform ust, string ad, Sprite s, Color renk, float boy)
+        {
+            var im = new GameObject(ad, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            im.transform.SetParent(ust, false);
+            im.rectTransform.sizeDelta = new Vector2(boy, boy);
+            im.sprite = s;
+            im.color = renk;
+            im.raycastTarget = false;
+            return im;
+        }
+
+        Text IsaretYazisi(RectTransform ust)
+        {
+            var go = new GameObject("Yazi", typeof(RectTransform), typeof(Text), typeof(Outline));
             var rt = (RectTransform)go.transform;
-            rt.SetParent(isaretKoku, false);
+            rt.SetParent(ust, false);
             rt.sizeDelta = new Vector2(260f, 60f);
             var t = go.GetComponent<Text>();
             t.font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -205,7 +244,7 @@ namespace NU36
         }
 
         /// <summary>Marker over a world point, or at the screen edge with an arrow when it is off screen. True when on screen.</summary>
-        bool KenarIsaret(Camera cam, Text t, Vector3 dunya, string metin, Color renk)
+        bool KenarIsaret(Camera cam, Isaretci m, Vector3 dunya, string metin, Color renk, bool secili)
         {
             Vector3 v = cam.WorldToViewportPoint(dunya);
             bool arkada = v.z < 0f;
@@ -216,10 +255,14 @@ namespace NU36
             float olcek = Mathf.Max(Mathf.Abs(p.x) / 0.44f, Mathf.Abs(p.y) / 0.40f, 1e-3f);
             p /= olcek;
             bool yatay = Mathf.Abs(p.x) / 0.44f > Mathf.Abs(p.y) / 0.40f;
+            Text t = m.Yazi;
             t.text = yatay ? (p.x > 0f ? metin + "  >>" : "<<  " + metin) : (p.y > 0f ? "^^\n" + metin : metin + "\nvv");
             Vector2 boy = isaretKoku.rect.size;
-            t.rectTransform.anchoredPosition = new Vector2(p.x * boy.x, p.y * boy.y);
+            m.Kok.anchoredPosition = new Vector2(p.x * boy.x, p.y * boy.y);
             t.color = renk;
+            t.rectTransform.anchoredPosition = Vector2.zero;
+            m.Sekil.rectTransform.anchoredPosition = m.Secim.rectTransform.anchoredPosition = new Vector2(0f, yatay ? 28f : p.y > 0f ? -40f : 40f);   // on the side of the screen's middle
+            m.Secim.enabled = secili;
             return false;
         }
 
@@ -235,14 +278,19 @@ namespace NU36
         };
 
         /// <summary>The next free marker at a place on the screen.</summary>
-        void YeniIsaret(ref int k, Vector2 p, string metin, Color renk)
+        void YeniIsaret(ref int k, Vector2 p, string metin, Color renk, bool secili, float gorunurluk = 1f)
         {
             if (k == isaretler.Count) isaretler.Add(Isaret());
-            Text t = isaretler[k++];
-            t.gameObject.SetActive(true);
-            t.rectTransform.anchoredPosition = p;
-            t.text = metin;
-            t.color = renk;
+            Isaretci m = isaretler[k++];
+            m.Kok.gameObject.SetActive(true);
+            m.Kok.anchoredPosition = p;
+            m.Secim.enabled = secili;
+            Color c = HudSekil.DusmanRengi;
+            c.a = gorunurluk;
+            m.Sekil.color = c;
+            m.Yazi.rectTransform.anchoredPosition = new Vector2(0f, -28f);
+            m.Yazi.text = metin;
+            m.Yazi.color = renk;
         }
 
         void IsaretleriGuncelle(bool gizle)
@@ -268,17 +316,17 @@ namespace NU36
                     AvciAkli akil = !gemiMi && s.TryGetComponent(out DusmanUcagi avci) ? avci.Akil : null;
                     string durum = gemiMi ? CikarmaGemisi.HalAdi(g.SimdikiHal) : akil != null ? AvciAkli.Ad(akil.Simdiki) : "";
                     string satir = $"{(gemiMi ? "GEMİ" : "AVCI")} {d / 1000f:F1} km{(durum.Length > 0 ? " · " + durum : "")}";
-                    YeniIsaret(ref k, p, sec ? $">[ ]<\n{satir}" : $"[ ]\n{satir}",
-                        sec ? new Color(1f, 0.9f, 0.3f) : gemiMi ? (g.KiyidaMi ? KiyidaRengi : GemiRengi) : AvciRengi(akil));
+                    YeniIsaret(ref k, p, satir,
+                        sec ? HudSekil.SecimRengi : gemiMi ? (g.KiyidaMi ? KiyidaRengi : GemiRengi) : AvciRengi(akil), sec);
                 }
                 // Unloaded ships on their way out: no target any more, only their state.
                 if (filo != null)
                     foreach (CikarmaGemisi g in filo.Gemiler)
                         if (g != null && g.Simdiki == CikarmaGemisi.Durum.Ayriliyor && Ekranda(cam, g.transform.position + Vector3.up * 12f, out Vector2 q))
-                            YeniIsaret(ref k, q, $"GEMİ {Vector3.Distance(benim, g.transform.position) / 1000f:F1} km · {CikarmaGemisi.HalAdi(g.SimdikiHal)}", CekilenRengi);
+                            YeniIsaret(ref k, q, $"GEMİ {Vector3.Distance(benim, g.transform.position) / 1000f:F1} km · {CikarmaGemisi.HalAdi(g.SimdikiHal)}", CekilenRengi, false, 0.55f);
             }
             GorunenIsaret = k;
-            for (int i = k; i < isaretler.Count; i++) isaretler[i].gameObject.SetActive(false);
+            for (int i = k; i < isaretler.Count; i++) isaretler[i].Kok.gameObject.SetActive(false);
 
             if (isaretKoku != null && cam != null)
             {
@@ -286,12 +334,26 @@ namespace NU36
                 if (hedefOku == null) hedefOku = Isaret();
                 // The nearest ship heading for the beach: an arrow at the screen edge when it is off screen.
                 bool gemiGoster = !gizle && enYakin != null &&
-                                  !KenarIsaret(cam, gemiOku, enYakin.transform.position + Vector3.up * 12f, $"GEMİ {enYakinD / 1000f:F1} km", new Color(1f, 0.5f, 0.3f));
-                gemiOku.gameObject.SetActive(gemiGoster);
+                                  !KenarIsaret(cam, gemiOku, enYakin.transform.position + Vector3.up * 12f, $"GEMİ {enYakinD / 1000f:F1} km", GemiRengi,
+                                      nisan != null && nisan.Secili != null && nisan.Secili.Kaynak == enYakin.GetComponent<Susturulabilir>());
+                gemiOku.Kok.gameObject.SetActive(gemiGoster);
                 var sec = nisan != null ? nisan.Secili : null;
                 bool okGoster = !gizle && sec != null && sec.Canli && sec.Kaynak != (enYakin != null ? enYakin.GetComponent<Susturulabilir>() : null) &&
-                                !KenarIsaret(cam, hedefOku, sec.Nokta + Vector3.up * 4f, $"HEDEF: {sec.Ad}", new Color(1f, 0.9f, 0.3f));
-                hedefOku.gameObject.SetActive(okGoster);
+                                !KenarIsaret(cam, hedefOku, sec.Nokta + Vector3.up * 4f, $"HEDEF: {sec.Ad}", HudSekil.SecimRengi, true);
+                hedefOku.Kok.gameObject.SetActive(okGoster);
+            }
+
+            if (nisangah != null)
+            {
+                Vector2 p = Vector2.zero;
+                bool goster = !gizle && cam != null && ucus != null && ucus.enabled &&
+                              Ekranda(cam, ucus.transform.position + ucus.transform.forward * nisangahMesafesi, out p);
+                if (nisangah.gameObject.activeSelf != goster) nisangah.gameObject.SetActive(goster);
+                if (goster)
+                {
+                    nisangah.rectTransform.anchoredPosition = p;
+                    nisangah.color = nisan != null && nisan.KonideHedef ? new Color(0.35f, 1f, 0.4f) : Color.white;
+                }
             }
 
             if (oncuHalka != null)

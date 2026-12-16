@@ -95,7 +95,7 @@ namespace NU36.Tests
                 menu.Dugme("Ses").onClick.Invoke();
                 Assert.AreEqual(beklenen, OyunAyarlari.Ses, 1e-4f);
                 Assert.AreEqual(beklenen, AudioListener.volume, 1e-4f);
-                Assert.AreEqual($"SES: %{Mathf.RoundToInt(beklenen * 100f)}", menu.Dugme("Ses").Yazi);
+                Assert.AreEqual(beklenen > 0f ? $"GENEL SES: %{Mathf.RoundToInt(beklenen * 100f)}" : "GENEL SES: KAPALI", menu.Dugme("Ses").Yazi);
                 StringAssert.StartsWith("GRAFİK: ", menu.Dugme("Kalite").Yazi);
                 StringAssert.StartsWith("EKRAN: ", menu.Dugme("Ekran").Yazi);
             }

@@ -24,11 +24,12 @@ Hafta 8 föyü, adım 01: Bölüm 4'te kullanılan her hazır varlık (asset) i�
 
 # VARLIKLAR — Bölüm 5 · Kartal Geçidi (Hafta 9)
 
-Bölüm 5'te kullanılan hazır varlıklar. Yeni indirilen yalnız kum dokusu; geri kalanı Bölüm 4'teki varlıkların yeniden kullanımı. İndirme tarihi: 24.11.2026.
+Bölüm 5'te kullanılan hazır varlıklar. Yeni indirilenler: kum dokusu (24.11.2026) ve Hafta 11'de müzik (16.12.2026); geri kalanı Bölüm 4'teki varlıkların yeniden kullanımı.
 
 | Varlık | Proje içindeki yeri | Kaynak bağlantısı | Lisans | Değiştirildi mi |
 |---|---|---|---|---|
 | Kum dokusu: `coast_sand_01` (kumsal ve sığ deniz dibi); 2K, Diffuse ve Normal (GL) | `Bolum5/Dokular` | Poly Haven: https://polyhaven.com/a/coast_sand_01 | CC0 | Hayır: dosyalar aynen; arazi katmanında hafif renk tonu verildi |
+| Müzik (Hafta 11): "Determined Pursuit (epic orchestra loop)", 108 s, döngülü | `Bolum5/Sesler/determined_pursuit_loop.ogg` | OpenGameArt, yazar **Emma_MA**: https://opengameart.org/content/determined-pursuit-epic-orchestra-loop | CC0 | Evet: WAV dosyası OGG biçimine çevrildi; beste ve süre aynı |
 | Tank (gemiden inen araç) | `Bolum4/Modeller/Tank` (Bölüm 4'teki dosya) | Quaternius, "Animated Tanks": https://quaternius.com/packs/animatedtanks.html | CC0 1.0 | Evet: 7 m gövde olacak biçimde ölçeklendi; silahsız `CikarmaTanki` prefab'ı (`Bolum5/Prefablar`). Geometri değişmedi |
 | Düşman (koruma) uçağı: "Aeroplane" | `Bolum4/Modeller/DusmanUcagi` (Bölüm 4'teki prefab) | Poly Pizza, yazar **Gilang Romadhan**: https://poly.pizza/m/9VeIc0cybp4 | CC BY 3.0. Yazar: Gilang Romadhan | Evet: Bölüm 4'teki değişiklikler (ek değişiklik yok) |
 | Çam ağaçları ve kayalar | `Bolum4/Modeller/Doga` | Quaternius, "Ultimate Nature Pack": https://quaternius.com/packs/ultimatenature.html | CC0 1.0 | Evet: Bölüm 4'teki değişiklikler (ek değişiklik yok) |
@@ -38,6 +39,7 @@ Bölüm 5'te kullanılan hazır varlıklar. Yeni indirilen yalnız kum dokusu; g
 - **Çıkarma gemisi:** Unity'nin temel şekillerinden (küp, silindir) kodla kurulur (`Scripts/Editor/Lab9Varliklar.cs`): gövde, açık güverte, kıç köşkü, köprü üstü, direk, baca ve menteşeli pruva rampası. İçinde ve üstünde insan figürü yok; bayrak, arma ya da numara yok.
 - **Arazinin biçimi:** Vadi, sırt, Kartal Geçidi, kıyı ovası, kumsal ve koyun dibi kodla üretilir (`Scripts/Runtime/KartalGecidiHaritasi.cs`, `Scripts/Editor/Lab9Arazi.cs`).
 - **Deniz:** Kodla üretilmiş dalga normal haritası (`Bolum5/Uretilen/DalgaNormal.asset`) ve kaydırılan malzeme.
+- **Uyarı sesi, nişangâh, dost / düşman işaretleri (Hafta 11):** Hazır dosya değil, kodla üretilir (`Scripts/Runtime/SesBankasi.cs`, `HudSekil.cs`).
 - **Kumsal engelleri:** Üç çapraz çelik kirişten oluşur; temel şekillerle kurulur.
 
 ## Denetim (Bölüm 5)

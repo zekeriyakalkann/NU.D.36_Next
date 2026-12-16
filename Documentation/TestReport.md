@@ -383,9 +383,22 @@ Details: `Lab10_Implementation.md` (D-147 … D-153). Logs, measurements and ima
 |---|---|
 | EditMode, all (`edit_tum.xml`) | **304 passed**, 0 failed, 1 explicit skipped; new `Lab10Tests` (4) |
 | PlayMode, Lab 10 and Lab 9 (`play3.xml`, `play4.xml`) | 16 tests: **14 passed** in the first run; the other 2 (Lab 9) **passed** in a second run after the fixes (`SonHedef` kept after a lost track, tank count read earlier, D-153). Measurements: `oyun_olcumu.txt` |
-| PlayMode, all | **NOT COMPLETED**: stopped on 2026-12-16 because the computer ran low on memory. The Bölüm 4 tests were not repeated although `DusmanUcagi` (shared) changed |
+| PlayMode, all except the explicit image tests (`play_tum_a.xml`, `play_tum_b.xml`) | **171 passed**, 0 failed: Hafta 2–7 124 (470 s), Hafta 8–10 and menu 47 (621 s). Run in two parts on 2026-12-16 after a first run was stopped by low memory; lowest free commit 4.0 GB |
 | Scene bytes | Only `Bolum5_KartalGecidi.unity` changed (`Logs/lab10_md5_once.txt`) |
 | Images (1920×1080) | `gorsel/01` … `08`; checked by eye |
-| `BuildWindowsOyun` | **NOT DONE**: `Builds/Windows_Oyun/` is still the build without Lab 10 |
+| `BuildWindowsOyun` | Succeeded, 0 errors, 31 warnings (`build_oyun.log`); `NU36.Runtime.dll` in the player contains the Lab 10 code. The player was **not run** |
 
 NOT TESTED / USER: keyboard play; hiding behind a rock stack in the bay (the mountain case is tested).
+
+## 19. Lab 11 "Kokpit" in Bölüm 5, 2026-12-16
+Details: `Lab11_Implementation.md` (D-154 … D-160). Logs, measurements and images: `Logs/lab11/`.
+| Test | Result |
+|---|---|
+| EditMode, all (`edit_tum.xml`) | **309 passed**, 0 failed, 1 explicit skipped. In the first run one new test failed: its "middle of the screen" rectangle touched the coast camera panel in the corner; the rectangle was made narrower (50 % → 44 % of the width) |
+| PlayMode, Lab 11 (`play2.xml`) | 5 passed. Measurements: `oyun_olcumu.txt`. The half-shake check now compares the strength, not the random tremble |
+| PlayMode, all except the explicit image tests (`play_tum_a.xml`, `play_tum_b.xml`) | **176 passed**, 0 failed: Hafta 2–7 124 (425 s), Hafta 8–11 and menu 52 (679 s); lowest free commit 2.6 GB |
+| Scene bytes | Only `Bolum5_KartalGecidi.unity` changed (`Logs/lab11_md5_once.txt`) |
+| Images (1920×1080, one 1440×1080) | `gorsel/01` … `06`, main menu settings in `Logs/lab7_menu/gorsel/`; checked by eye. Found and fixed: target text over the GPS map, ship marker over the warning text |
+| `BuildWindowsOyun` | Succeeded, 0 errors, 31 warnings (`build_oyun.log`); `NU36.Runtime.dll` in the player contains the Lab 11 code. The player was **not run** |
+
+NOT TESTED / USER: keyboard play; how the music, the warning tone and the shake feel.
