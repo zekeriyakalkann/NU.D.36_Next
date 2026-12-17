@@ -197,6 +197,13 @@ Plan: `Lab12_Plan.md`. State: `Lab12_Implementation.md`. Balance note: `Lab12_De
 - **Frame time:** `Builds\Windows_Oyun\NU.D.36.exe -nu36-olcum <full path.txt> [-nu36-sure 30] [-nu36-havuzsuz] [-nu36-kalite 0]`; `-force-device-index 1` uses the Intel chip. The game closes itself.
 - **Profiler:** `BuildCommands.BuildWindowsProfil` → `Builds/Windows_Profil/`; add `-nu36-profil <file.raw> -nu36-sure 5`. Report: `-executeMethod NU36.Editor.Lab12Profil.Rapor -nu36Raw <file.raw> -nu36Cikti <file.txt>` (batch); window: `Lab12Profil.PencereAc -nu36Raw <file.raw>` (visible editor).
 
+## Lab 13: Sortie Tamam (release)
+Plan: `Lab13_Plan.md`. State: `Lab13_Implementation.md`.
+- **Release:** set `bundleVersion`, write `SURUM_NOTU.md`, then `-executeMethod NU36.Editor.BuildCommands.BuildYayin` and `powershell -ExecutionPolicy Bypass -File Tools\Teslim\yayin_paketi.ps1` (`-Yenile` replaces an existing zip) → `Builds/Yayin/NU.D.36_<version>_Windows.zip`.
+- **Check the build:** `NU.D.36.exe -nu36-yayin <full path.txt>`; the game opens every chapter and closes itself (about 1 min); pictures go next to the report.
+- **Tests:** EditMode `-testFilter NU36.Tests.Lab13Tests` (version, credits, ethics check); PlayMode `-testFilter NU36.Tests.Lab13PlayTests`; images (explicit) `-testFilter NU36.Tests.Lab13PlayTests.Goruntuler`.
+- **Video:** `Lab13_Video_Yonergesi.md`, `Tools\Teslim\video_hazirla.ps1`.
+
 ## Lab 9 submission (Hafta 9)
 - Close Unity, then from the workspace root: `powershell -ExecutionPolicy Bypass -File Tools\Teslim\teslim_h9.ps1 -ZipAdi <ad> -Hedef <klasör>` → `<klasör>\<ad>.zip` (15–25 min; `-BuildYok` skips the check build).
 - Contents: AnaMenu, Bölüm 4 and Bölüm 5 with their dependencies, all scripts, URP settings, input actions, `VARLIKLAR.md`, Packages, ProjectSettings (build list = the three scenes). No video (the Hafta 9 worksheet asks for none). `TeslimKopyasi` takes the scene list with `-teslimSahneler "a.unity;b.unity"` (default: Hafta 8's two scenes).

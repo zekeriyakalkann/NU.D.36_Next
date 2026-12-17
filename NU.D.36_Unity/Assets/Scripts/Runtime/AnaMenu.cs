@@ -10,13 +10,16 @@ namespace NU36
     /// <summary>
     /// Main menu (scene AnaMenu). Built in code at start from the Lab 4 Blender art (menu-arkaplan.png background,
     /// dugme-seti.png buttons) in the background's dark left third. Panels:
-    ///   Ana        — GÖREVE BAŞLA (the latest mission), SEFER, TÜM HAFTALAR, SEÇENEKLER, KONTROLLER, ÇIKIŞ;
+    ///   Ana        — GÖREVE BAŞLA (the latest mission), SEFER, TÜM HAFTALAR, SEÇENEKLER, KONTROLLER,
+    ///                KÜNYE, ÇIKIŞ;
     ///   Sefer      — Lab 12: the five chapters, opened by reputation (<see cref="Sefer"/>, <see cref="Ilerleme"/>);
     ///   Bolumler   — TÜM HAFTALAR: every week's scene in a list with a detail card (preview, description) that follows the
     ///                highlighted week (a scene that is not in the build is shown disabled); coming back to the menu from a
     ///                week reopens this list on that week;
     ///   Secenekler — music, effects, master volume, screen shake, graphics, full screen (<see cref="OyunAyarlari.Liste"/>);
-    ///   Kontroller — the key table.
+    ///   Kontroller — the key table;
+    ///   Kunye      — Lab 13: the ready-made assets with maker and licence (<see cref="NU36.Kunye"/>).
+    /// Lab 13: the version number stands under the title; SERBEST UÇUŞ on the SEFER page opens all five chapters.
     /// Lab 12: before the first flight a plate says what the flight log contains and asks (<see cref="OlayKaydi.Izin"/>).
     /// Esc (or gamepad B / east) goes back from a sub-panel. The menu also creates the persistent pause menu, so the older
     /// lab scenes started from here can be paused and left with Esc as well.
@@ -66,7 +69,7 @@ namespace NU36
                 "Karaya 12 tank çıkarsa kıyı düşer."),
         };
 
-        public enum Panel { Ana, Bolumler, Secenekler, Kontroller, Sefer }
+        public enum Panel { Ana, Bolumler, Secenekler, Kontroller, Sefer, Kunye }
 
         public static readonly string[] KontrolSatirlari =
         {
@@ -115,6 +118,10 @@ namespace NU36
         Text seferItibar, seferOturum;
         readonly Text[] seferDurum = new Text[NU36.Sefer.Bolumler.Length];
         bool silmeOnayi;
+
+        /// <summary>Lab 13: all five chapters can be opened without the reputation. Until the game is closed, or a new player.</summary>
+        public static bool SerbestUcus { get; set; }
+        public string SurumYazisi { get; private set; } = "";
 
         /// <summary>True while the question about the flight log is open.</summary>
         public bool IzinSoruluyor => izinSayfasi != null && izinSayfasi.activeSelf;
@@ -190,7 +197,7 @@ namespace NU36
         public void SeferAc(int no)
         {
             string sahne = NU36.Sefer.Bolumler[no - 1].Sahne;
-            if (!Ilerleme.AcikMi(no) || !MenuArayuzu.SahneVar(sahne)) return;
+            if (!(SerbestUcus || Ilerleme.AcikMi(no)) || !MenuArayuzu.SahneVar(sahne)) return;
             DonusuUnut();
             donusSefer = true;
             SahneYukle(sahne);
@@ -206,6 +213,7 @@ namespace NU36
                 dugmeler["YeniOyuncu"].Yazi = "EMİN MİSİN? (SIFIRLAR)";
                 return;
             }
+            SerbestUcus = false;
             Ilerleme.Sifirla();
             OlayKaydi.YeniOyuncu();
             SeferiYenile();
@@ -232,16 +240,17 @@ namespace NU36
         {
             silmeOnayi = false;
             dugmeler["YeniOyuncu"].Yazi = "YENİ OYUNCU";
+            dugmeler["SerbestUcus"].Yazi = SerbestUcus ? "SERBEST UÇUŞ: AÇIK" : "SERBEST UÇUŞ: KAPALI";
             seferItibar.text = $"İTİBAR  {Ilerleme.Itibar}";
             seferOturum.text = OlayKaydi.Aciksa ? $"Oyun kaydı açık · oturum no: {OlayKaydi.Oturum}" : "Oyun kaydı kapalı";
             foreach (NU36.Sefer.SeferBolumu b in NU36.Sefer.Bolumler)
             {
                 bool acik = Ilerleme.AcikMi(b.No);
                 MenuDugmesi d = dugmeler["Sefer_" + b.No];
-                d.interactable = acik && MenuArayuzu.SahneVar(b.Sahne);
-                d.Yazi = acik ? $"{b.No} · {MenuArayuzu.Buyuk(b.Ad)}" : $"{b.No} · KİLİTLİ";
+                d.interactable = (acik || SerbestUcus) && MenuArayuzu.SahneVar(b.Sahne);
+                d.Yazi = acik || SerbestUcus ? $"{b.No} · {MenuArayuzu.Buyuk(b.Ad)}" : $"{b.No} · KİLİTLİ";
                 int enCok = NU36.Sefer.TamamItibari + NU36.Sefer.EnCokCanItibari;
-                seferDurum[b.No - 1].text = !acik ? $"Kilitli: {NU36.Sefer.Esik(b.No)} itibar gerekir"
+                seferDurum[b.No - 1].text = !acik ? SerbestUcus ? "Serbest uçuşla açık" : $"Kilitli: {NU36.Sefer.Esik(b.No)} itibar gerekir"
                     : Ilerleme.TamamMi(b.No) ? $"Tamamlandı · en iyi {Ilerleme.EnIyi(b.No)} / {enCok} itibar"
                     : Ilerleme.EnIyi(b.No) > 0 ? $"Tamamlanmadı · en iyi {Ilerleme.EnIyi(b.No)} itibar" : "Açık · henüz oynanmadı";
             }
@@ -324,13 +333,18 @@ namespace NU36
             Text alt = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("AltBaslik", ana), 0f, SutunX, 236f, new Vector2(620f, 50f)),
                 altBaslik, 34, TextAnchor.MiddleCenter, MenuArayuzu.Krem, false);
             alt.fontStyle = FontStyle.Italic;
+            SurumYazisi = "Sürüm " + Application.version;
+            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Surum", ana), 0f, SutunX, 982f, new Vector2(620f, 34f)),
+                SurumYazisi, 26, TextAnchor.MiddleCenter, MenuArayuzu.Krem);
             var boyut = new Vector2(372f, 104f);
-            Ekle(ana, Panel.Ana, "Basla", "GÖREVE BAŞLA", 340f, boyut, GoreveBasla);
-            Ekle(ana, Panel.Ana, "Sefer", "SEFER", 450f, boyut, () => PanelAc(Panel.Sefer));
-            Ekle(ana, Panel.Ana, "Bolumler", "TÜM HAFTALAR", 560f, boyut, () => PanelAc(Panel.Bolumler));
-            Ekle(ana, Panel.Ana, "Secenekler", "SEÇENEKLER", 670f, boyut, () => PanelAc(Panel.Secenekler));
-            Ekle(ana, Panel.Ana, "Kontroller", "KONTROLLER", 780f, boyut, () => PanelAc(Panel.Kontroller));
-            Ekle(ana, Panel.Ana, "Cikis", "ÇIKIŞ", 890f, boyut, () => Cikis());
+            var sira7 = new Vector2(360f, 90f);   // seven buttons
+            Ekle(ana, Panel.Ana, "Basla", "GÖREVE BAŞLA", 325f, sira7, GoreveBasla);
+            Ekle(ana, Panel.Ana, "Sefer", "SEFER", 421f, sira7, () => PanelAc(Panel.Sefer));
+            Ekle(ana, Panel.Ana, "Bolumler", "TÜM HAFTALAR", 517f, sira7, () => PanelAc(Panel.Bolumler));
+            Ekle(ana, Panel.Ana, "Secenekler", "SEÇENEKLER", 613f, sira7, () => PanelAc(Panel.Secenekler));
+            Ekle(ana, Panel.Ana, "Kontroller", "KONTROLLER", 709f, sira7, () => PanelAc(Panel.Kontroller));
+            Ekle(ana, Panel.Ana, "Kunye", "KÜNYE", 805f, sira7, () => PanelAc(Panel.Kunye));
+            Ekle(ana, Panel.Ana, "Cikis", "ÇIKIŞ", 901f, sira7, () => Cikis());
             MenuDugmesi basla = Dugme("Basla");
             if (basla != null) basla.interactable = MenuArayuzu.SahneVar(gorevSahnesi);
             MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Ipucu", ana), 0f, SutunX, 1030f, new Vector2(620f, 30f)),
@@ -388,6 +402,7 @@ namespace NU36
             Ekle(kp, Panel.Kontroller, "Geri_Kontroller", "GERİ", 870f, boyut, () => PanelAc(Panel.Ana));
 
             SeferKur(kok);
+            KunyeKur(kok);
             IzinKur(tum);
         }
 
@@ -401,7 +416,7 @@ namespace NU36
             foreach (NU36.Sefer.SeferBolumu b in NU36.Sefer.Bolumler)
             {
                 int no = b.No;
-                Ekle(p, Panel.Sefer, "Sefer_" + no, "", 220f + (no - 1) * 100f, new Vector2(400f, 92f), () => SeferAc(no), 28);
+                Ekle(p, Panel.Sefer, "Sefer_" + no, "", 205f + (no - 1) * 92f, new Vector2(400f, 86f), () => SeferAc(no), 28);
                 float y = 150f + (no - 1) * 88f;
                 MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Ad" + no, levha), 0.5f, 0f, y, new Vector2(700f, 36f)),
                     $"Bölüm {no} · {b.Ad}", 28, TextAnchor.MiddleLeft, MenuArayuzu.Krem);
@@ -409,11 +424,45 @@ namespace NU36
                     "", 24, TextAnchor.MiddleLeft, MenuArayuzu.Soluk, false);
             }
             MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Kural", levha), 0.5f, 0f, 620f, new Vector2(700f, 70f)),
-                "Bölüm bitince itibar kazanırsın: az hasar, çok itibar.\nHer bölümün en iyi uçuşu sayılır.", 24, TextAnchor.MiddleLeft, MenuArayuzu.Krem, false);
+                "Bölüm bitince itibar kazanırsın: az hasar, çok itibar.\nSerbest uçuş beş bölümü de kilitsiz açar.", 24, TextAnchor.MiddleLeft, MenuArayuzu.Krem, false);
             seferOturum = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Oturum", levha), 0.5f, 0f, 684f, new Vector2(700f, 32f)),
                 "", 22, TextAnchor.MiddleLeft, MenuArayuzu.Soluk, false);
-            Ekle(p, Panel.Sefer, "YeniOyuncu", "YENİ OYUNCU", 760f, new Vector2(400f, 84f), YeniOyuncu, 28);
-            Ekle(p, Panel.Sefer, "Geri_Sefer", "GERİ", 890f, new Vector2(330f, 100f), () => PanelAc(Panel.Ana), 34);
+            Ekle(p, Panel.Sefer, "SerbestUcus", "", 690f, new Vector2(400f, 84f), () => { SerbestUcus = !SerbestUcus; SeferiYenile(); }, 28);
+            Ekle(p, Panel.Sefer, "YeniOyuncu", "YENİ OYUNCU", 782f, new Vector2(400f, 84f), YeniOyuncu, 28);
+            Ekle(p, Panel.Sefer, "Geri_Sefer", "GERİ", 900f, new Vector2(330f, 100f), () => PanelAc(Panel.Ana), 34);
+        }
+
+        /// <summary>Lab 13: the credits: ready-made assets on the plate, our own work in the column.</summary>
+        void KunyeKur(RectTransform kok)
+        {
+            RectTransform p = YeniPanel(kok, Panel.Kunye, "KÜNYE", 105f, 60);
+            RectTransform sol = Levha("Levha Kendi", p, 0f, SutunX, 385f, new Vector2(570f, 390f));
+            Text kendi = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Kendi", sol), 0.5f, 0f, 198f, new Vector2(500f, 330f)),
+                NU36.Kunye.Kendi, 26, TextAnchor.UpperLeft, MenuArayuzu.Krem, false);
+            kendi.horizontalOverflow = HorizontalWrapMode.Wrap;
+            RectTransform levha = Levha("Levha", p, 0f, 1045f, 540f, new Vector2(780f, 920f));
+            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Baslik2", levha), 0.5f, 0f, 55f, new Vector2(710f, 50f)),
+                "Hazır asset'ler", 38, TextAnchor.MiddleLeft, MenuArayuzu.Krem);
+            for (int i = 0; i < NU36.Kunye.Hazirlar.Length; i++)
+            {
+                NU36.Kunye.Varlik v = NU36.Kunye.Hazirlar[i];
+                float y = 125f + i * 88f;
+                SigdirMetin(MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Varlik" + i, levha), 0.5f, 0f, y, new Vector2(710f, 36f)),
+                    v.Baslik, 25, TextAnchor.MiddleLeft, MenuArayuzu.Krem));
+                SigdirMetin(MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Yapimci" + i, levha), 0.5f, 0f, y + 33f, new Vector2(710f, 34f)),
+                    v.Alt, 23, TextAnchor.MiddleLeft, MenuArayuzu.Soluk, false));
+            }
+            Ekle(p, Panel.Kunye, "Geri_Kunye", "GERİ", 900f, new Vector2(330f, 100f), () => PanelAc(Panel.Ana), 34);
+        }
+
+        /// <summary>One line that shrinks instead of running over the plate.</summary>
+        static void SigdirMetin(Text t)
+        {
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 16;
+            t.resizeTextMaxSize = t.fontSize;
         }
 
         static RectTransform Levha(string ad, RectTransform ust, float capaX, float x, float y, Vector2 boyut)

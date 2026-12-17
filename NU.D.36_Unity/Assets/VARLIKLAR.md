@@ -45,3 +45,10 @@ Bölüm 5'te kullanılan hazır varlıklar. Yeni indirilenler: kum dokusu (24.11
 ## Denetim (Bölüm 5)
 - **İnsan figürü:** Gemi prefab'ında tanklar dışındaki her parça temel şekildir. Sahnede adı insanı çağrıştıran nesne yoktur; bu denetimi `Lab9Tests` yapar (`Logs/lab9/harita_olcumu.txt`). Gemiden yalnız tank iner. Görüntüler: `Logs/lab9/gorsel/`.
 - **Arma, bayrak:** Gemi düz gri; tank ve uçak Bölüm 4'teki gibi işaretsiz.
+
+# Yapımcılar ve yazı tipleri (Hafta 13)
+Poly Haven dokularının yapımcıları, sitenin kendi kaydından (17.12.2026): `cliff_side`: James Ray Cock, Dario Barresi (fotoğraf), Jenelle van Heerden (işleme); `aerial_rocks_02`, `aerial_grass_rock`, `coast_sand_01`: Rob Tuytel; `gravel_road`: Amal Kumar.
+
+- **Inter:** Kadranlardaki yazılar (resmin içinde); Blender ile gelir. The Inter Project Authors, SIL OFL 1.1: https://github.com/rsms/inter
+- **Arial:** Menü ve HUD yazıları. Unity'nin yerleşik yazı tipi (LegacyRuntime) bilgisayardaki Arial'ı kullanır; oyunla birlikte dağıtılmaz.
+- **Aeroplane** (Gilang Romadhan) lisansı, CC BY 3.0: https://creativecommons.org/licenses/by/3.0/

@@ -417,3 +417,12 @@ Details: `Lab12_Implementation.md` (D-161 … D-168), numbers: `Lab12_Denge_Notu
 | `BuildWindowsOyun`, 2026-12-17 | Succeeded, 0 errors, 31 warnings (`build_oyun.log`), from the final code. This player ran by itself for a measurement (`olcum_son_derleme.txt`); nobody has played it |
 
 BLOCKED / USER: play test with three people (hit map, threshold, fighter tuning, play-test bug).
+
+## 21. Lab 13 "Sortie Tamam", 2026-12-17
+- **EditMode:** 320 test, 319 geçti / passed, 0 hata / failed, 1 explicit atlandı / skipped.
+- **PlayMode (bütün haftalar / all weeks):** 186 test (124 + 62), 186 geçti / passed.
+- **Derleme / build:** `BuildYayin` ve / and `BuildWindowsOyun`: 0 errors, 31 warnings.
+- **Sahneler / scenes:** MD5 önce = sonra / unchanged (`Logs/lab13/md5_once.txt`).
+- **Built player (`-nu36-yayin`, RTX 3050, 1920×1080):** cover first with "Sürüm 1.0.0", credits open, five chapters opened from the cover and ran 8 s each (longest frame 10.4–15.8 ms), Esc as a key press paused, ANA MENÜ returned to the cover, ÇIKIŞ closed the game with exit code 0, 0 error messages. Report and pictures: `Logs/lab13/yayin/`.
+- **Pictures looked at:** cover, KÜNYE (1440×1080), SEFER (1920×1080) and all five chapters from the build. Seen: the GPS title of the night mission runs slightly over its frame (known bug in the release note).
+- **NOT TESTED:** a chapter played with the keyboard in the build; the gameplay video.

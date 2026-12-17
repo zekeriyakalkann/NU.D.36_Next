@@ -45,6 +45,10 @@ namespace NU36.Editor
         // Lab 12: development build of the game for the Profiler recording (KareOlcumu -nu36-profil).
         public static void BuildWindowsProfil() => Build("../Builds/Windows_Profil/NU.D.36.exe", MenuSceneBuilder.ScenePath, BuildOptions.Development);
 
+        // Lab 13: the release. Tools/Teslim/yayin_paketi.ps1 adds the release note and the credits and makes the zip.
+        public static void BuildYayin() =>
+            Build($"../Builds/Yayin/NU.D.36_{PlayerSettings.bundleVersion}_Windows/NU.D.36.exe", MenuSceneBuilder.ScenePath);
+
         static void Build(string outputPath, string firstScene, BuildOptions secenek = BuildOptions.None)
         {
             string[] scenes = EditorBuildSettings.scenes
