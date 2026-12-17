@@ -42,7 +42,10 @@ namespace NU36.Editor
         // Lab 9: player that starts straight in Bölüm 5 (video / quick test); Esc → menu still reaches the other levels.
         public static void BuildWindowsBolum5() => Build("../Builds/Windows_Bolum5/NU.D.36.exe", Lab9SceneBuilder.ScenePath);
 
-        static void Build(string outputPath, string firstScene)
+        // Lab 12: development build of the game for the Profiler recording (KareOlcumu -nu36-profil).
+        public static void BuildWindowsProfil() => Build("../Builds/Windows_Profil/NU.D.36.exe", MenuSceneBuilder.ScenePath, BuildOptions.Development);
+
+        static void Build(string outputPath, string firstScene, BuildOptions secenek = BuildOptions.None)
         {
             string[] scenes = EditorBuildSettings.scenes
                 .Where(s => s.enabled)
@@ -55,7 +58,7 @@ namespace NU36.Editor
                 scenes = scenes,
                 locationPathName = outputPath,
                 target = BuildTarget.StandaloneWindows64,
-                options = BuildOptions.None,
+                options = secenek,
             };
 
             BuildReport report = BuildPipeline.BuildPlayer(options);

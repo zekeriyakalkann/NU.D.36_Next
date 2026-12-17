@@ -184,7 +184,8 @@ namespace NU36.Tests
             Assert.IsTrue(kule.Isildak.Sondu, "searchlight out");
             Assert.AreEqual(1, gorev.YikilanHedef);
             Assert.Greater(gorev.Puan, 0);
-            Assert.IsTrue(Object.FindObjectsByType<ParticleSystem>(FindObjectsInactive.Exclude).Any(p => p.transform.root.name.StartsWith("PatlamaEfekti")), "blast smoke");
+            Assert.IsTrue(Object.FindObjectsByType<ParticleSystem>(FindObjectsInactive.Exclude)
+                .Any(p => p.GetComponentsInParent<Transform>().Any(t => t.name.StartsWith("PatlamaEfekti"))), "blast smoke");   // Lab 12: under the pool
             Assert.Greater(kule.GetComponentsInChildren<ParticleSystem>().Count(p => p.name == "Duman"), 0, "the wreck smokes");
             yield return Bekle(7f);
             float egim = Vector3.Angle(govde.up, Vector3.up);

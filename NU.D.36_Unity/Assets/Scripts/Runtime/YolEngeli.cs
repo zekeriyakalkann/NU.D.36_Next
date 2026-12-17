@@ -34,21 +34,31 @@ namespace NU36
         void OnDisable() { hepsi.Remove(this); Surum++; }
 
         /// <summary>Plan distance from (x, z) to the obstacle's edge; negative inside.</summary>
-        public float Uzaklik(float x, float z)
+        public float Uzaklik(float x, float z) => Al().Uzaklik(x, z);
+
+        /// <summary>Where the obstacle lies now, as plain numbers: for many distance questions in a row (Lab 12).</summary>
+        public Iz Al()
         {
             Vector3 m = transform.position, f = transform.forward;
-            float dx = x - m.x, dz = z - m.z;
-            if (uzunluk > 0f)
+            float b = new Vector2(f.x, f.z).magnitude;
+            return new Iz { X = m.x, Z = m.z, Fx = b > 1e-3f ? f.x / b : 0f, Fz = b > 1e-3f ? f.z / b : 0f, Yarim = b > 1e-3f ? 0.5f * uzunluk : 0f, Yaricap = yaricap };
+        }
+
+        public struct Iz
+        {
+            public float X, Z, Fx, Fz, Yarim, Yaricap;
+
+            public float Uzaklik(float x, float z)
             {
-                float b = new Vector2(f.x, f.z).magnitude;
-                if (b > 1e-3f)
+                float dx = x - X, dz = z - Z;
+                if (Yarim > 0f)
                 {
-                    float t = Mathf.Clamp((dx * f.x + dz * f.z) / b, -0.5f * uzunluk, 0.5f * uzunluk);
-                    dx -= f.x / b * t;
-                    dz -= f.z / b * t;
+                    float t = Mathf.Clamp(dx * Fx + dz * Fz, -Yarim, Yarim);
+                    dx -= Fx * t;
+                    dz -= Fz * t;
                 }
+                return Mathf.Sqrt(dx * dx + dz * dz) - Yaricap;
             }
-            return Mathf.Sqrt(dx * dx + dz * dz) - yaricap;
         }
 
         void OnDrawGizmosSelected()

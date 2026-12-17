@@ -402,3 +402,18 @@ Details: `Lab11_Implementation.md` (D-154 … D-160). Logs, measurements and ima
 | `BuildWindowsOyun` | Succeeded, 0 errors, 31 warnings (`build_oyun.log`); `NU36.Runtime.dll` in the player contains the Lab 11 code. The player was **not run** |
 
 NOT TESTED / USER: keyboard play; how the music, the warning tone and the shake feel.
+
+## 20. Lab 12 "Denge", 2026-12-16
+Details: `Lab12_Implementation.md` (D-161 … D-168), numbers: `Lab12_Denge_Notu.md`. Logs, measurements and images: `Logs/lab12/`.
+| Test | Result |
+|---|---|
+| EditMode, all (`edit_tum.xml`) | **316 passed**, 0 failed, 1 explicit skipped (317); new `Lab12Tests` (7) |
+| PlayMode, Lab 12 with the menu (`play1.xml`), Lab 12 with Lab 10 (`play2.xml`) | **10** and **14 passed**, 0 failed. Measurements: `oyun_olcumu.txt` |
+| PlayMode, all except the explicit image tests (`play_tum_a.xml`, `play_tum_b.xml`), 2026-12-17 | 183 tests: **182 passed, 1 failed** (Hafta 2–7 123 of 124, 416 s; Hafta 8–12 and menu 59 of 59, 686 s). The failed one, `Lab7PlayTests.Bomb_ToppleTower_LightOut_SmokeAndFire`, looked for the blast smoke by the name of the top object; pooled effects now lie under "Nesne Havuzu". Only the test was corrected; all 15 `Lab7PlayTests` **passed** in a second run (`play_lab7.xml`). A first run on 2026-12-16 was stopped by low memory |
+| Frame time in the built player | RTX 3050: 3 runs of 30 s, longest frame 14.4 ms. Intel UHD: 68.5 ms on average at high graphics, 24.4 ms at low (longest 28.9 ms). `olcum_*.txt` |
+| Log analysis | Tried with artificial data only (`arac_denemesi/`, files named YAPAY) |
+| Images (1920×1080, 1440×1080) | `gorsel/`; checked by eye. Found and fixed: reputation message over the task line at 4:3 and carried into the next flight |
+| Scene bytes | No scene changed (`md5_once.txt`) |
+| `BuildWindowsOyun`, 2026-12-17 | Succeeded, 0 errors, 31 warnings (`build_oyun.log`), from the final code. This player ran by itself for a measurement (`olcum_son_derleme.txt`); nobody has played it |
+
+BLOCKED / USER: play test with three people (hit map, threshold, fighter tuning, play-test bug).

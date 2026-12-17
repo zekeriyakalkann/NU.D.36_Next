@@ -36,6 +36,9 @@ namespace NU36
         /// <summary>Raised when a hit did no damage because of <see cref="YalnizPatlama"/> (e.g. sparks on armour).</summary>
         public event Action<HasarTuru> Sekti;
 
+        /// <summary>Lab 12: who did the latest damage, for the flight log ("avci", "ucaksavar", "tank"; null = something else).</summary>
+        public string SonVuran { get; private set; }
+
         public int Can => can;
         public int BaslangicCani => baslangicCani;
         public bool OlduMu => can <= 0;
@@ -52,11 +55,14 @@ namespace NU36
         }
 
         /// <summary>Applies damage. Ignored for non-positive amounts and after death; health never goes below zero.</summary>
-        public void Vur(int miktar)
+        public void Vur(int miktar) => Vur(miktar, (string)null);
+
+        void Vur(int miktar, string vuran)
         {
             if (miktar <= 0 || OlduMu)
                 return;
 
+            SonVuran = vuran;
             can = Mathf.Max(0, can - miktar);
             CanDegisti?.Invoke(can);
             if (can == 0)
@@ -68,7 +74,7 @@ namespace NU36
             !(kaynak != Taraf.Notr && kaynak == taraf) && !(yalnizPatlama && tur != HasarTuru.Patlama);
 
         /// <summary>Lab 8: damage with its cause and the shooter's side. Returns true if it did damage.</summary>
-        public bool Vur(int miktar, HasarTuru tur, Taraf kaynak)
+        public bool Vur(int miktar, HasarTuru tur, Taraf kaynak, string vuran = null)
         {
             if (kaynak != Taraf.Notr && kaynak == taraf)
                 return false;
@@ -79,7 +85,7 @@ namespace NU36
             }
             if (miktar <= 0 || OlduMu)
                 return false;
-            Vur(miktar);
+            Vur(miktar, vuran);
             return true;
         }
     }

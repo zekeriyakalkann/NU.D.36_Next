@@ -203,8 +203,8 @@ namespace NU36
             for (int i = 0; i < OyunAyarlari.Liste.Length; i++)
             {
                 OyunAyarlari.Ayar a = OyunAyarlari.Liste[i];
-                ayarDugmeleri[a.Ad] = MenuArayuzu.Dugme(ayar, a.Ad, a.Yazi(), dugmeSeti, 0.5f, 0f, 325f + i * 83f, new Vector2(440f, 80f),
-                    () => { a.Degistir(); AyarYazilariniYenile(); }, 28);
+                ayarDugmeleri[a.Ad] = MenuArayuzu.Dugme(ayar, a.Ad, a.Yazi(), dugmeSeti, 0.5f, 0f, 318f + i * 70f, new Vector2(440f, 67f),
+                    () => { a.Degistir(); AyarYazilariniYenile(); }, 26);
             }
             geri = MenuArayuzu.Dugme(ayar, "Geri", "GERİ", dugmeSeti, 0.5f, 0f, 830f, new Vector2(300f, 84f), () => SayfaAc(false), 30);
             ayarSayfasi.SetActive(false);

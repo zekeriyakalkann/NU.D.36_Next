@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 12 Denge: oyun testi formları</title>
+<style>
+  :root { --ink: #1b1712; --soluk: #5d564c; --cizgi: #8a8174; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e4da; color: var(--ink); font: 10.5pt/1.4 "Segoe UI", Arial, sans-serif; }
+  .sayfa { width: 210mm; min-height: 297mm; margin: 12px auto; padding: 13mm 15mm; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.2); }
+  h1 { font-size: 17pt; margin: 0 0 3mm; }
+  h2 { font-size: 11.5pt; margin: 4.5mm 0 1.5mm; border-bottom: 1px solid var(--cizgi); padding-bottom: 1mm; }
+  .ust { color: var(--soluk); font-size: 9pt; margin-bottom: 3mm; }
+  .soru { border: 2px solid var(--ink); padding: 3mm 4mm; font-size: 13pt; font-weight: 600; margin-bottom: 3mm; }
+  .soru span { display: block; font-size: 9pt; font-weight: 400; color: var(--soluk); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid var(--cizgi); padding: 1.4mm 2mm; vertical-align: top; text-align: left; }
+  th { background: #efe8da; font-weight: 600; }
+  .alan td { height: 9mm; } .uzun td { height: 12mm; }
+  .not { color: var(--soluk); font-size: 9pt; }
+  .kutu { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1px solid var(--ink); vertical-align: -0.5mm; margin: 0 1mm 0 3mm; }
+  li { margin-bottom: 1.2mm; } ol, ul { margin: 1mm 0; padding-left: 6mm; }
+  @page { size: A4; margin: 0; }
+  @media print { body { background: none; } .sayfa { margin: 0; box-shadow: none; break-after: page; } .ekran { display: none; } }
+  @media (max-width: 230mm) { .sayfa { width: auto; min-height: 0; margin: 0; padding: 16px; } }
+</style>
+</head>
+<body>
+<p class="ekran" style="max-width:210mm;margin:12px auto">Yazdırmak için Ctrl+P, kâğıt A4, kenar boşluğu "Yok". 1. sayfa testi yapan için yönerge. 2. sayfa gözlem formu: <b>her oyuncu için bir tane</b>. 3. sayfa hata raporu: bulunan her hata için bir tane.</p>
+
+<section class="sayfa">
+  <div class="ust">NU.D.36 · Hafta 12 Denge · Testi yapanın yönergesi</div>
+  <h1>Oyun testi yönergesi</h1>
+  <div class="soru"><span>Araştırma sorusu</span>Oyuncular Bölüm 5'te en çok nerede ve neden vuruluyor?</div>
+  <h2>Testten önce</h2>
+  <ul>
+    <li>En az üç kişi. Oyunu daha önce oynamamış olmaları iyidir.</li>
+    <li>Oyun: <b>Builds\Windows_Oyun\NU.D.36.exe</b>. Başka bilgisayara götürürken klasörün tamamını kopyala.</li>
+    <li>Oyun yavaşsa SEÇENEKLER'den <b>GRAFİK: DÜŞÜK</b> seç ve forma yaz.</li>
+    <li>Forma ad yazma. Oyuncuya numara ver; kayıtla form, oturum numarasıyla eşleşir.</li>
+  </ul>
+  <h2>Her oyuncuyla</h2>
+  <ol>
+    <li>Ana menüde <b>SEFER</b>, sonra <b>YENİ OYUNCU</b> (iki kez tıkla). Her oyuncu yeni bir oturum numarası alır.</li>
+    <li>Kayıt sorusunu <b>oyuncu kendisi</b> okuyup cevaplasın. KAYDETME derse saygı göster: test yine yapılır, yalnız form doldurulur.</li>
+    <li>SEFER sayfasının altındaki <b>oturum no</b>'yu forma yaz.</li>
+    <li>SEFER'den <b>Bölüm 1</b>'i bir kez oynasın (ısınma ve itibar verisi).</li>
+    <li>Ana menüde <b>GÖREVE BAŞLA</b> ile <b>Bölüm 5</b>'i iki kez oynasın. İkinci uçuş için bitince <b>R</b>.</li>
+    <li>Uçuşlar bitince soruları sor, cevabı oyuncunun kendi sözleriyle yaz.</li>
+  </ol>
+  <h2>Oynarken</h2>
+  <ul>
+    <li>Yalnız şunu söyle: "Kontroller menüde yazıyor. Oynarken aklından geçeni sesli söyle."</li>
+    <li>Yol gösterme, ipucu verme, oyunu savunma. Sorarsa: "Sen ne yapardın?"</li>
+    <li>İki dakikadan uzun takılırsa yardım et ve forma "yardım edildi" yaz.</li>
+    <li>Gördüğünü yaz, yorumunu değil: "Geçitten çıkınca 3 kez sola döndü" iyi, "kafası karıştı" kötü.</li>
+  </ul>
+  <h2>Testten sonra</h2>
+  <ol>
+    <li>Oyunu kapat. Başka bilgisayarda oynandıysa kayıt dosyasını (<b>%USERPROFILE%\AppData\LocalLow\DefaultCompany\NU.D.36_Unity\Kayitlar\*.csv</b>) projedeki <b>OyunTesti\kayitlar</b> klasörüne kopyala.</li>
+    <li>Bu bilgisayarda: <b>powershell -ExecutionPolicy Bypass -File Tools\Denge\kayitlari_topla.ps1</b>. Kayıtları toplar, haritayı ve tabloları çıkarır.</li>
+    <li>Doldurulmuş formların fotoğrafını ya da taramasını <b>OyunTesti\formlar</b> klasörüne koy.</li>
+  </ol>
+</section>
+
+<section class="sayfa">
+  <div class="ust">NU.D.36 · Hafta 12 Denge · Gözlem formu (her oyuncu için bir tane)</div>
+  <div class="soru"><span>Araştırma sorusu</span>Oyuncular Bölüm 5'te en çok nerede ve neden vuruluyor?</div>
+  <table class="alan">
+    <tr><th style="width:24%">Oyuncu no (ad yazma)</th><td style="width:26%"></td><th style="width:24%">Oturum no (SEFER sayfası)</th><td></td></tr>
+    <tr><th>Tarih ve saat</th><td></td><th>Gözlemi yapan</th><td></td></tr>
+    <tr><th>Uçuş oyunu deneyimi</th><td><span class="kutu" style="margin-left:0"></span>Yok<span class="kutu"></span>Az<span class="kutu"></span>Çok</td><th>Oyun kaydı / grafik</th><td><span class="kutu" style="margin-left:0"></span>Kaydet<span class="kutu"></span>Kaydetme<br><span class="kutu" style="margin-left:0"></span>Yüksek<span class="kutu"></span>Düşük</td></tr>
+  </table>
+  <h2>Uçuşlar</h2>
+  <table class="alan">
+    <tr><th style="width:17%">Uçuş</th><th style="width:27%">Nasıl bitti?</th><th>İlk vurulduğu yer ve o sırada ne yapıyordu?</th><th style="width:15%">Yardım edildi mi?</th></tr>
+    <tr><td>Bölüm 1</td><td></td><td>(Bölüm 1'de ateş eden yok)</td><td></td></tr>
+    <tr><td>Bölüm 5, 1. uçuş</td><td></td><td></td><td></td></tr>
+    <tr><td>Bölüm 5, 2. uçuş</td><td></td><td></td><td></td></tr>
+  </table>
+  <h2>Gözlemler (gördüğün davranış ve duyduğun söz)</h2>
+  <table class="uzun">
+    <tr><th style="width:15%">Dakika</th><th style="width:20%">Yer<br><span class="not">geçit / kıyı / açık koy</span></th><th>Ne yaptı, ne dedi?</th><th style="width:20%">Neden vuruldu?<br><span class="not">avcı arkadan / önden / kendi bombası / çarpma</span></th></tr>
+    <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <h2>Uçuştan sonra sorulanlar</h2>
+  <table class="uzun">
+    <tr><td style="width:46%">1. En çok nerede zorlandın?</td><td></td></tr>
+    <tr><td>2. Seni kim, nereden vurdu? Fark ettin mi?</td><td></td></tr>
+    <tr><td>3. Avcılar: çok kolay / tam kararında / çok zor? Neden?</td><td></td></tr>
+    <tr><td>4. Anlamadığın ya da bozuk görünen bir şey oldu mu?</td><td></td></tr>
+  </table>
+</section>
+
+<section class="sayfa">
+  <div class="ust">NU.D.36 · Hafta 12 Denge · Hata raporu (her hata için bir tane)</div>
+  <h1>Hata raporu</h1>
+  <table class="alan">
+    <colgroup><col style="width:24%"><col style="width:28%"><col style="width:18%"><col></colgroup>
+    <tr><th>Kısa başlık</th><td colspan="3"></td></tr>
+    <tr><th>Hata no / tarih</th><td></td><th>Oturum no</th><td></td></tr>
+    <tr><th>Bölüm ve yer</th><td></td><th>Ne sıklıkta?</th><td><span class="kutu" style="margin-left:0"></span>Hep<span class="kutu"></span>Bazen<span class="kutu"></span>1 kez</td></tr>
+  </table>
+  <h2>Adımlar (başka biri aynısını yapabilsin)</h2>
+  <table class="uzun"><tr><td style="width:8%">1</td><td></td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td></td></tr></table>
+  <h2>Beklenen sonuç</h2>
+  <table><tr><td style="height:22mm"></td></tr></table>
+  <h2>Gerçekleşen sonuç</h2>
+  <table><tr><td style="height:22mm"></td></tr></table>
+  <h2>Düzeltme (düzeltince doldur)</h2>
+  <table class="uzun"><tr><th style="width:26%">Neden oluyordu?</th><td></td></tr><tr><th>Ne değişti?</th><td></td></tr><tr><th>Nasıl doğrulandı?</th><td></td></tr></table>
+</section>
+</body>
+</html>

@@ -49,14 +49,17 @@ namespace NU36
             surum = YolEngeli.Surum;
             kapali = (bool[])arazi.Clone();
             foreach (YolEngeli e in YolEngeli.Hepsi)
+            {
+                YolEngeli.Iz iz = e.Al();
                 for (int j = 0; j < Nz; j++)
                 {
                     // Only the rows near the obstacle (60 m covers the longest one, a ship).
-                    if (Mathf.Abs(Z(j) - e.transform.position.z) > 60f) continue;
+                    if (Mathf.Abs(Z(j) - iz.Z) > 60f) continue;
                     for (int i = 0; i < Nx; i++)
-                        if (Mathf.Abs(X(i) - e.transform.position.x) <= 60f && e.Uzaklik(X(i), Z(j)) < Pay)
+                        if (Mathf.Abs(X(i) - iz.X) <= 60f && iz.Uzaklik(X(i), Z(j)) < Pay)
                             kapali[j * Nx + i] = true;
                 }
+            }
         }
 
         static int HucreBul(float x, float z) =>
@@ -87,16 +90,43 @@ namespace NU36
             return d;
         }
 
+        static readonly List<YolEngeli.Iz> izler = new List<YolEngeli.Iz>(), yakin = new List<YolEngeli.Iz>();
+
+        static void IzleriAl()
+        {
+            izler.Clear();
+            foreach (YolEngeli e in YolEngeli.Hepsi) izler.Add(e.Al());
+        }
+
         /// <summary>True when a tank can drive straight from a to b.</summary>
         public static bool DuzYolAcik(Vector3 a, Vector3 b)
         {
             Hazirla();
+            IzleriAl();
+            return DuzAcik(a, b);
+        }
+
+        /// <summary>The check itself, against the obstacles read by <see cref="IzleriAl"/>. Lab 12: the profile of the crowded
+        /// beach showed 170 ms in one frame here, because every 1.5 m asked every obstacle in the scene; now only those
+        /// near the line are asked. The answer is the same.</summary>
+        static bool DuzAcik(Vector3 a, Vector3 b)
+        {
+            float ux = b.x - a.x, uz = b.z - a.z, kare = ux * ux + uz * uz;
+            yakin.Clear();
+            foreach (YolEngeli.Iz e in izler)
+            {
+                float t = kare > 1e-6f ? Mathf.Clamp01(((e.X - a.x) * ux + (e.Z - a.z) * uz) / kare) : 0f;
+                float dx = a.x + t * ux - e.X, dz = a.z + t * uz - e.Z, r = e.Yaricap + e.Yarim + Pay + 0.1f;
+                if (dx * dx + dz * dz <= r * r) yakin.Add(e);
+            }
             float boy = Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
             int n = Mathf.Max(1, Mathf.CeilToInt(boy / 1.5f));
             for (int k = 0; k <= n; k++)
             {
                 float x = Mathf.Lerp(a.x, b.x, (float)k / n), z = Mathf.Lerp(a.z, b.z, (float)k / n);
-                if (arazi[HucreBul(x, z)] || EngelUzakligi(x, z) < Pay) return false;
+                if (arazi[HucreBul(x, z)]) return false;
+                foreach (YolEngeli.Iz e in yakin)
+                    if (e.Uzaklik(x, z) < Pay) return false;
             }
             return true;
         }
@@ -105,6 +135,7 @@ namespace NU36
         public static List<Vector3> Bul(Vector3 bas, Vector3 son)
         {
             Guncelle();
+            IzleriAl();
             int a = EnYakinAcik(bas.x, bas.z), b = EnYakinAcik(son.x, son.z);
             if (a < 0 || b < 0) return null;
 
@@ -160,7 +191,7 @@ namespace NU36
             {
                 int uzak = k;
                 for (int m = ham.Count - 1; m > k; m--)
-                    if (DuzYolAcik(p, ham[m])) { uzak = m; break; }
+                    if (DuzAcik(p, ham[m])) { uzak = m; break; }
                 p = ham[uzak];
                 yol.Add(p);
                 k = uzak + 1;

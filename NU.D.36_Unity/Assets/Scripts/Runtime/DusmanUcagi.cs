@@ -312,11 +312,12 @@ namespace NU36
                 if (n != null) cikis = n.position;
             }
             Vector3 yon = Tank.Sac((nisan - cikis).normalized, sacilma, rastgele);
-            Mermi m = Instantiate(mermiOn, cikis, Quaternion.LookRotation(yon));
+            Mermi m = NesneHavuzu.Al(mermiOn, cikis, Quaternion.LookRotation(yon));
             m.Ates(yon, mermiHizi + hiz, hasar, vurulacak, true, taraf);
             m.Omur = menzil * 1.4f / (mermiHizi + hiz);
             if (namluAlevi != null)
-                Instantiate(namluAlevi, cikis, Quaternion.LookRotation(yon), transform);
+                NesneHavuzu.Al(namluAlevi, cikis, Quaternion.LookRotation(yon), transform);
+            m.Kaynak = Mermi.KaynakAvci;
             AtisSayisi++;
         }
     }

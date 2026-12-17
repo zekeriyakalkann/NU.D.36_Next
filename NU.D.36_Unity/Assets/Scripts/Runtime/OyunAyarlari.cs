@@ -10,7 +10,8 @@ namespace NU36
     /// </summary>
     public static class OyunAyarlari
     {
-        public const string KaliteAnahtari = "NU36.Kalite", TamEkranAnahtari = "NU36.TamEkran", SesAnahtari = "NU36.Ses",
+        // Lab 12: a new key. In the players before it "low" was missing, so a click stored 0 = high.
+        public const string KaliteAnahtari = "NU36.Grafik", TamEkranAnahtari = "NU36.TamEkran", SesAnahtari = "NU36.Ses",
             MuzikAnahtari = "NU36.Muzik", EfektAnahtari = "NU36.Efekt", SarsintiAnahtari = "NU36.Sarsinti";
 
         /// <summary>Volume steps the SES button cycles through (1 → 0.75 → … → 0 → 1).</summary>
@@ -39,6 +40,8 @@ namespace NU36
             new Ayar("Sarsinti", () => SarsintiYazisi, () => Sarsinti = SonrakiAdim(SarsintiAdimlari, Sarsinti)),
             new Ayar("Kalite", () => KaliteYazisi, () => Kalite = SonrakiKalite(Kalite, QualitySettings.names.Length)),
             new Ayar("Ekran", () => EkranYazisi, () => TamEkran = !TamEkran),
+            // Lab 12: only after the player was told in the main menu what is logged (OlayKaydi.Izin not null).
+            new Ayar("Kayit", () => KayitYazisi, () => { if (OlayKaydi.Izin != null) OlayKaydi.Izin = !OlayKaydi.Aciksa; }),
         };
 
         public static float MuzikSesi { get => Oku(MuzikAnahtari); set => PlayerPrefs.SetFloat(MuzikAnahtari, Mathf.Clamp01(value)); }
@@ -126,6 +129,7 @@ namespace NU36
         public static string MuzikYazisi => $"MÜZİK: {Yuzde(MuzikSesi)}";
         public static string EfektYazisi => $"EFEKT SESİ: {Yuzde(EfektSesi)}";
         public static string SarsintiYazisi => $"SARSINTI: {Yuzde(Sarsinti)}";
+        public static string KayitYazisi => OlayKaydi.Izin == null ? "OYUN KAYDI: SORULMADI" : OlayKaydi.Aciksa ? "OYUN KAYDI: AÇIK" : "OYUN KAYDI: KAPALI";
         static string Yuzde(float x) => x <= 0f ? "KAPALI" : $"%{Mathf.RoundToInt(x * 100f)}";
     }
 }

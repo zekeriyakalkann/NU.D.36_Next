@@ -342,7 +342,7 @@ namespace NU36
         void Sicrat(Vector3 p, float enAz)
         {
             if (sicramaOn != null)
-                Instantiate(sicramaOn, new Vector3(p.x, Mathf.Max(p.y, enAz), p.z), Quaternion.identity);
+                NesneHavuzu.Al(sicramaOn, new Vector3(p.x, Mathf.Max(p.y, enAz), p.z), Quaternion.identity);
         }
 
         void TankIndir(CikarmaTanki t)

@@ -13,6 +13,29 @@ namespace NU36
         static AudioClip mermi, top, patlama, uyari;
         static AudioSource onizleme;
 
+        /// <summary>Lab 12: a source that plays one clip; free again after <see cref="Bitis"/>.</summary>
+        sealed class Kaynak { public AudioSource Ses; public float Bitis; }
+        static readonly System.Collections.Generic.Dictionary<AudioClip, System.Collections.Generic.List<Kaynak>> kaynaklar =
+            new System.Collections.Generic.Dictionary<AudioClip, System.Collections.Generic.List<Kaynak>>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Baslat() => kaynaklar.Clear();
+
+        /// <summary>Lab 12: a finished source of this clip, or a new one. The sources go with the scene.</summary>
+        static Kaynak BosKaynak(AudioClip klip)
+        {
+            if (!kaynaklar.TryGetValue(klip, out var liste))
+                kaynaklar[klip] = liste = new System.Collections.Generic.List<Kaynak>();
+            for (int i = liste.Count - 1; i >= 0; i--)
+            {
+                if (liste[i].Ses == null) liste.RemoveAt(i);
+                else if (NesneHavuzu.Etkin && Time.time >= liste[i].Bitis) return liste[i];
+            }
+            var yeni = new Kaynak { Ses = new GameObject("Ses " + klip.name).AddComponent<AudioSource>() };
+            liste.Add(yeni);
+            return yeni;
+        }
+
         public static AudioClip Mermi => mermi ??= Uret("Mermi", 0.12f, 1, (t, r) =>
             (r() * 2f - 1f) * Mathf.Exp(-t / 0.018f) * 0.9f + Mathf.Sin(2f * Mathf.PI * 150f * t) * Mathf.Exp(-t / 0.03f) * 0.6f);
 
@@ -65,12 +88,12 @@ namespace NU36
             return c;
         }
 
-        /// <summary>Plays <paramref name="klip"/> at <paramref name="nokta"/> (3D). Returns the temporary source.</summary>
+        /// <summary>Plays <paramref name="klip"/> at <paramref name="nokta"/> (3D). Returns the source (used again later).</summary>
         public static AudioSource Cal(AudioClip klip, Vector3 nokta, float ses = 1f, float enAz = 15f, float enCok = 900f, float perde = 1f)
         {
-            var go = new GameObject("Ses " + klip.name);
-            go.transform.position = nokta;
-            var a = go.AddComponent<AudioSource>();
+            Kaynak k = BosKaynak(klip);
+            AudioSource a = k.Ses;
+            a.transform.position = nokta;
             a.clip = klip;
             a.volume = ses * OyunAyarlari.EfektSesi;
             a.pitch = perde;
@@ -80,7 +103,9 @@ namespace NU36
             a.maxDistance = enCok;
             a.dopplerLevel = 0f;
             a.Play();
-            Object.Destroy(go, klip.length / Mathf.Max(0.1f, perde) + 0.1f);
+            float sure = klip.length / Mathf.Max(0.1f, perde) + 0.1f;
+            k.Bitis = Time.time + sure;
+            if (!NesneHavuzu.Etkin) Object.Destroy(a.gameObject, sure);   // as before Lab 12 (measurement)
             return a;
         }
     }

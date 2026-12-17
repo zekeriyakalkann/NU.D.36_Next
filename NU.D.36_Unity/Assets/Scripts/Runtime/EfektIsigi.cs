@@ -6,7 +6,7 @@ namespace NU36
     /// Lab 7: drives a point light of an effect. Fire: a flicker around the base intensity (two noise frequencies). Flash: the
     /// intensity falls from the base to zero over <c>sonmeSuresi</c>. Optionally destroys the whole effect after <c>omur</c> seconds.
     /// </summary>
-    public class EfektIsigi : MonoBehaviour
+    public class EfektIsigi : MonoBehaviour, IHavuzNesnesi
     {
         [SerializeField] Light isik;
         [SerializeField, Min(0f)] float temelParlaklik = 8f;
@@ -26,12 +26,19 @@ namespace NU36
             tohum = Random.value * 100f;
         }
 
+        /// <summary>Lab 12: taken from the pool again.</summary>
+        public void HavuzdanAlindi()
+        {
+            yas = 0f;
+            if (isik != null) isik.enabled = true;
+        }
+
         void Update()
         {
             yas += Time.deltaTime;
             if (omur > 0f && yas >= omur)
             {
-                Destroy(gameObject);
+                NesneHavuzu.Ver(gameObject);
                 return;
             }
             if (isik == null)

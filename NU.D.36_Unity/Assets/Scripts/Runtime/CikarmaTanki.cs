@@ -235,7 +235,7 @@ namespace NU36
         void Sicrat(Vector3 p)
         {
             if (sicramaOn != null && p.y < 0.8f)
-                Instantiate(sicramaOn, new Vector3(p.x, Mathf.Max(p.y, 0f), p.z), Quaternion.identity);
+                NesneHavuzu.Al(sicramaOn, new Vector3(p.x, Mathf.Max(p.y, 0f), p.z), Quaternion.identity);
         }
     }
 }

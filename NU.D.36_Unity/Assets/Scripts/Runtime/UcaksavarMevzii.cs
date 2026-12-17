@@ -131,8 +131,9 @@ namespace NU36
             float sacilma = Sacilma(Irtifa);
             if (sacilma > 0f)
                 yon = Sac(yon, sacilma);
-            Mermi m = Instantiate(mermiOn, cikis, Quaternion.LookRotation(yon));
+            Mermi m = NesneHavuzu.Al(mermiOn, cikis, Quaternion.LookRotation(yon));
             m.Ates(yon, mermiHizi, mermiHasari, vurulacak, supurme, taraf);
+            m.Kaynak = Mermi.KaynakUcaksavar;
             AtisSayisi++;
         }
 

@@ -9,8 +9,11 @@ namespace NU36
     /// the old and the new position is skipped. <c>supurme</c> = false is the broken version kept for the experiment:
     /// it only checks a small sphere at the new position, so the round can tunnel through the aircraft.
     /// </summary>
-    public class Mermi : MonoBehaviour
+    public class Mermi : MonoBehaviour, IHavuzNesnesi
     {
+        /// <summary>Lab 12: values of <see cref="Kaynak"/>, written into the flight log with a hit.</summary>
+        public const string KaynakAvci = "avci", KaynakTank = "tank", KaynakUcaksavar = "ucaksavar";
+
         [SerializeField, Min(0f)] float hiz = 260f;
         [SerializeField, Min(0)] int hasar = 8;
         [Tooltip("Layers the round can hit (aircraft and terrain).")]
@@ -30,6 +33,18 @@ namespace NU36
         float yas;
         static readonly Collider[] Tampon = new Collider[4];
 
+        /// <summary>Lab 12: what fired this round (null = not told).</summary>
+        public string Kaynak { get; set; }
+
+        /// <summary>Lab 12: taken from the pool again: as new.</summary>
+        public void HavuzdanAlindi()
+        {
+            yas = 0f;
+            HasarVerdi = false;
+            Vurdugu = null;
+            Kaynak = null;
+        }
+
         public float Hiz => hiz;
         public int Hasar => hasar;
         public Vector3 Yon => yon;
@@ -46,7 +61,7 @@ namespace NU36
         /// <summary>Distance covered per physics step: the number that decides whether tunnelling can happen.</summary>
         public static float AdimUzunlugu(float hiz, float fixedDeltaTime) => hiz * fixedDeltaTime;
 
-        /// <summary>Sets direction, speed and damage. Called by the gun right after Instantiate.</summary>
+        /// <summary>Sets direction, speed and damage. Called by the gun right after taking it from the pool.</summary>
         public void Ates(Vector3 yeniYon, float yeniHiz, int yeniHasar, LayerMask maske, bool supur)
         {
             yon = yeniYon.sqrMagnitude > 1e-8f ? yeniYon.normalized : transform.forward;
@@ -71,13 +86,13 @@ namespace NU36
             yas += Time.fixedDeltaTime;
             if (yas > omur)
             {
-                Destroy(gameObject);
+                NesneHavuzu.Ver(gameObject);
                 return;
             }
             Adim(Time.fixedDeltaTime);
         }
 
-        /// <summary>One physics step. Returns true if the round hit something (it is then destroyed).</summary>
+        /// <summary>One physics step. Returns true if the round hit something (it is then given back to the pool).</summary>
         public bool Adim(float dt)
         {
             float adim = hiz * dt;
@@ -87,7 +102,7 @@ namespace NU36
                 if (Physics.Raycast(transform.position, yon, out RaycastHit vurus, adim, vurulacak, QueryTriggerInteraction.Ignore))
                 {
                     if (isabetEfekti != null)
-                        Instantiate(isabetEfekti, vurus.point, Quaternion.LookRotation(vurus.normal));
+                        NesneHavuzu.Al(isabetEfekti, vurus.point, Quaternion.LookRotation(vurus.normal));
                     Vur(vurus.collider);
                     return true;
                 }
@@ -111,13 +126,13 @@ namespace NU36
             Vurdugu = c;
             var saglik = c.GetComponentInParent<Saglik>();
             if (saglik != null)
-                HasarVerdi = saglik.Vur(hasar, HasarTuru.Mermi, taraf);
+                HasarVerdi = saglik.Vur(hasar, HasarTuru.Mermi, taraf, Kaynak);
 
             var govde = c.attachedRigidbody;
             if (govde != null && !govde.isKinematic)
                 govde.AddForce(yon * 40f, ForceMode.Impulse);
 
-            Destroy(gameObject);
+            NesneHavuzu.Ver(gameObject);
         }
     }
 }

@@ -10,7 +10,7 @@ namespace NU36
     /// The worksheet supplies its own Patlama.cs; that file was not available, so this is a minimal stand-in with the
     /// call shape used in the worksheet: Patlama.Yarat(point, radius, damage, layers).
     /// </summary>
-    public class Patlama : MonoBehaviour
+    public class Patlama : MonoBehaviour, IHavuzNesnesi
     {
         [SerializeField, Min(0.05f)] float sure = 0.9f;
         [Tooltip("Visual diameter / damage radius at full size (2 = the sphere shows the damage radius).")]
@@ -55,15 +55,18 @@ namespace NU36
 
             if (gorsel != null)
             {
-                Patlama p = Instantiate(gorsel, nokta, Quaternion.identity);
+                Patlama p = NesneHavuzu.Al(gorsel, nokta, Quaternion.identity);
                 p.olcek = yaricap;
                 p.transform.localScale = Vector3.one * (yaricap * 0.3f);
                 if (gorsel.kaliciEfekt != null)
-                    Instantiate(gorsel.kaliciEfekt, nokta, Quaternion.identity);
+                    NesneHavuzu.Al(gorsel.kaliciEfekt, nokta, Quaternion.identity);
             }
             Debug.Log($"[Patlama] {nokta:F0}, yarıçap {yaricap:F0} m, {sayi} hedef etkilendi");
             return sayi;
         }
+
+        /// <summary>Lab 12: taken from the pool again.</summary>
+        public void HavuzdanAlindi() => gecen = 0f;
 
         void Update()
         {
@@ -71,7 +74,7 @@ namespace NU36
             float t = gecen / sure;
             if (t >= 1f)
             {
-                Destroy(gameObject);
+                NesneHavuzu.Ver(gameObject);
                 return;
             }
             // Fast growth to the full radius, then shrink away.

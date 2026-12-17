@@ -58,7 +58,7 @@ namespace NU36
 
         void Start()
         {
-            doku = HaritaCiz();
+            doku = HaritaCiz(merkez, yariBoy, cozunurluk);
             if (harita != null) harita.texture = doku;
             Image toplanma = Isaret("Toplanma Noktasi", null, new Color(0.75f, 0.1f, 0.1f, 0.55f), 9f);
             toplanma.rectTransform.anchoredPosition = Harita(H.ToplanmaMerkezi);
@@ -133,9 +133,9 @@ namespace NU36
             return new Vector2((dunya.x - merkez.x) / (2f * yariBoy) * boy.x, (dunya.z - merkez.z) / (2f * yariBoy) * boy.y);
         }
 
-        Texture2D HaritaCiz()
+        /// <summary>Relief map of the square (also the ground of the Lab 12 hit map).</summary>
+        public static Texture2D HaritaCiz(Vector3 merkez, float yariBoy, int n)
         {
-            int n = cozunurluk;
             var t = new Texture2D(n, n, TextureFormat.RGB24, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             Terrain arazi = Terrain.activeTerrain;
             float hucre = 2f * yariBoy / n;

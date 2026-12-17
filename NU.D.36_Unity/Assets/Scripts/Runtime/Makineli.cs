@@ -118,11 +118,11 @@ namespace NU36
             Vector3 cikis = NamluKonumu(sira++);
             Vector3 yon = NisanYonu?.Invoke(cikis) ?? transform.forward;
             float v = mermiHizi + (ucus != null ? Mathf.Max(0f, Vector3.Dot(ucus.HizVektoru, yon)) : 0f);
-            Mermi m = Instantiate(mermiOn, cikis, Quaternion.LookRotation(yon));
+            Mermi m = NesneHavuzu.Al(mermiOn, cikis, Quaternion.LookRotation(yon));
             m.Ates(yon, v, hasar, vurulacak, true, saglik != null ? saglik.Taraf : Taraf.Notr);
             m.Omur = menzil / v;
             if (namluAlevi != null)
-                Instantiate(namluAlevi, cikis, Quaternion.LookRotation(yon), transform);
+                NesneHavuzu.Al(namluAlevi, cikis, Quaternion.LookRotation(yon), transform);
             kalan--;
             AtisSayisi++;
             KalanDegisti?.Invoke(kalan);

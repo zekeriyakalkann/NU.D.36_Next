@@ -5,7 +5,7 @@ Kaynak: kullanıcının isteği (2026-12-11): "Yaptığımız bütün haftaları
 ## 1. Ne değişti
 | Öğe | Önce | Şimdi |
 |---|---|---|
-| Ana menü düğmesi | BÖLÜM SEÇ | **TÜM HAFTALAR** (GÖREVE BAŞLA hâlâ en son görevi, Bölüm 5'i açar) |
+| Ana menü düğmesi | BÖLÜM SEÇ | **TÜM HAFTALAR** (GÖREVE BAŞLA hâlâ en son görevi, Bölüm 5'i açar; 2026-12-16'dan beri araya **SEFER** sayfası girdi, `Lab12_Implementation.md`) |
 | Hafta listesi | Yalnız isimler; 8 haftayla GERİ ekranın altına taşıyordu | Sol sütunda Hafta 2–9; adım sayıya göre küçülür, GERİ ekranda |
 | Ayrıntı kartı | Yok | Sağda: önizleme resmi, başlık, sahne adı ve sırası, haftanın kısa açıklaması (ne yapılır, nasıl oynanır). Fareyle üstüne gelinen ya da klavye / gamepad ile seçilen haftayı gösterir |
 | Oynama | Tık | Tık ya da Enter (değişmedi) |
