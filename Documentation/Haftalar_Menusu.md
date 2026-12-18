@@ -24,6 +24,10 @@ Her hafta sahnesinde Esc çalışır: Bölüm 3–5 (Rota07, Bölüm 4, Bölüm 
 | 7 | Rota07 | Gece görevi: köprü, ışıldaklar, şafaktan önce dönüş |
 | 8 | Bolum4_KursunDaglari | Treni koru |
 | 9 | Bolum5_KartalGecidi | Çıkarma gemilerini durdur |
+| 10 | Bolum5_KartalGecidi | Düşman Hattı: gemi ve avcı durumları, tohum (2026-12-18) |
+| 11 | Bolum5_KartalGecidi | Kokpit: nişangâh, ARKANDA AVCI, sarsıntı, ayarlar (2026-12-18) |
+| 12 | (SEFER sayfası) | Denge: itibar, oyun kaydı (2026-12-18) |
+| 13 | (KÜNYE sayfası) | Sortie Tamam: sürüm, künye (2026-12-18) |
 
 Rota04 (HUD'suz Lab 4) ayrı satır değil: Hafta 4 son hâliyle (Rota04Hud) gösterilir. Rota04 ve SampleScene build'de kalır.
 
@@ -37,3 +41,12 @@ Rota04 (HUD'suz Lab 4) ayrı satır değil: Hafta 4 son hâliyle (Rota04Hud) gö
 
 ## 4. Oyuncu
 `Builds/Windows_Oyun/NU.D.36.exe`: menüyle başlar, bütün haftalar içinde (`-executeMethod NU36.Editor.BuildCommands.BuildWindowsOyun`).
+
+## 5. Sunum menüsü (2026-12-18)
+Kaynak: kullanıcının isteği (2026-12-18): bütün sahneler adım adım menüde olsun, sunumda seçip oynanabilsin. Plan `Sunum_Menusu_Plan.md`, kararlar D-175 … D-178.
+- **Liste Hafta 2–13 (12 satır).** Hafta 10 ve 11 `Bolum5_KartalGecidi`'ni açar. Hafta 12 menüdeki SEFER sayfasını, Hafta 13 KÜNYE sayfasını açar; oradan GERİ ya da Esc listeye döner.
+- **Kart:** önizleme, açıklama ve "SUNUMDA GÖSTER" adımları (3–5 adım, `AnaMenu.TumHaftalar`). Önizleme: Hafta 2–9 `<sahne>.png`, Hafta 10–13 `Hafta1x.png` (`HaftaOnizlemeKayit.LaterWeeks_Preview`).
+- **F1 sunum notu (`SunumNotu`):** listeden açılan haftada ipucu 6 s görünür; F1 adımları sağda gösterir ve gizler. GÖREVE BAŞLA ya da SEFER'den açılan bölümde not yoktur. Hafta 12'den açılan SEFER'de bölüm oynanırsa Hafta 12 notu kalır.
+- **Dönüş:** Esc → ANA MENÜ ile dönünce liste açılır, **sıradaki hafta** seçili gelir (son hafta kendisi).
+- Düğme adları `Hafta_<no>` (eskiden `Bolum_<sahne>`; üç satır aynı sahneyi açtığı için). Değişen sahne yalnız `AnaMenu.unity`.
+- Görseller: `Logs/haftalar/gorsel/tum_haftalar_*.png`, `not_hafta5/7/11_*.png` (`HaftaOnizlemeKayit.PresentationNote_Images`).

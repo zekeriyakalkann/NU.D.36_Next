@@ -61,22 +61,22 @@ namespace NU36.Tests
             // Detail card (D-139): shows the first week on opening, follows the selected week.
             Assert.AreEqual(0, menu.SeciliHafta);
             Assert.AreEqual("HAFTA 2 · ROTA 02", menu.KartBasligi);
-            MenuArayuzu.Sec(menu.Dugme("Bolum_Rota07"));
+            MenuArayuzu.Sec(menu.Dugme("Hafta_7"));
             yield return null;
             Assert.AreEqual(5, menu.SeciliHafta);
             Assert.AreEqual("HAFTA 7 · GECE GÖREVİ", menu.KartBasligi);
             Assert.AreEqual(menu.Bolumler[5].aciklama, menu.KartAciklamasi);
             Assert.AreSame(menu.Bolumler[5].onizleme, menu.KartResmi);
             // Every week button, GERİ and the card lie inside the screen (8 weeks pushed GERİ off it before D-139).
-            foreach (string ad in menu.Bolumler.Select(b => "Bolum_" + b.sahne).Append("Geri_Bolumler"))
+            foreach (string ad in menu.Bolumler.Select(b => b.DugmeAdi).Append("Geri_Bolumler"))
                 EkranIcinde((RectTransform)menu.Dugme(ad).transform, ad);
             EkranIcinde((RectTransform)menu.Dugme("Geri_Bolumler").transform.parent.Find("Kart"), "Kart");
-            Assert.IsTrue(menu.Dugme("Bolum_Rota05").gameObject.activeInHierarchy);
+            Assert.IsTrue(menu.Dugme("Hafta_5").gameObject.activeInHierarchy);
             Assert.IsFalse(menu.Dugme("Basla").gameObject.activeInHierarchy, "main panel hidden");
             foreach (AnaMenu.Bolum b in menu.Bolumler)
-                Assert.IsTrue(menu.Dugme("Bolum_" + b.sahne).interactable, b.sahne + " is in the build");
-            Assert.AreEqual("HAFTA 5 · SINIR HATTI", menu.Dugme("Bolum_Rota05").Yazi);
-            menu.Dugme("Bolum_Rota05").onClick.Invoke();
+                Assert.IsTrue(menu.Dugme(b.DugmeAdi).interactable, b.ad + " can be opened");
+            Assert.AreEqual("HAFTA 5 · SINIR HATTI", menu.Dugme("Hafta_5").Yazi);
+            menu.Dugme("Hafta_5").onClick.Invoke();
             Assert.AreEqual("Rota05", yuklenen.Last());
             menu.BolumAc("YokBoyleSahne");
             Assert.AreEqual("Rota05", yuklenen.Last(), "a scene that is not in the build is not loaded");

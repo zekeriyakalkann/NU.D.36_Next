@@ -246,38 +246,90 @@ MonoBehaviour:
   altBaslik: "B\xF6l\xFCm 5 \xB7 Kartal Ge\xE7idi"
   gorevSahnesi: Bolum5_KartalGecidi
   bolumler:
-  - ad: "Hafta 2 \xB7 Rota 02"
+  - hafta: 2
+    ad: "Hafta 2 \xB7 Rota 02"
     sahne: Rota02
+    sayfa: 
     aciklama: "Vekt\xF6rler ve y\xF6nelim. U\xE7ak balona kendi kendine u\xE7ar, d\xF6n\xFC\u015Fte kanat yat\u0131r\u0131r; u\xE7aksavar\u0131n radar\u0131 u\xE7a\u011F\u0131 g\xF6r\xFC\u015F konisinde arar (sonu\xE7 Console'da).\nKontrol yok: izleme sahnesi."
+    adimlar: "U\xE7ak balona kendi kendine u\xE7ar (HedefeGit)\nYakla\u015F\u0131rken kanad\u0131n\u0131 yat\u0131r\u0131r (KanatYatisi)\nU\xE7aksavar\u0131n radar\u0131 u\xE7a\u011F\u0131 g\xF6r\xFC\u015F konisinde arar\nRadar sonucu Console'da: yaln\u0131z Unity'de g\xF6r\xFCn\xFCr"
     onizleme: {fileID: 2800000, guid: e47a246c5e895984e8f745b673024be7, type: 3}
-  - ad: "Hafta 3 \xB7 Rota 03"
+  - hafta: 3
+    ad: "Hafta 3 \xB7 Rota 03"
     sahne: Rota03
+    sayfa: 
     aciklama: "Pilot koltu\u011Fu. U\xE7a\u011F\u0131 klavyeyle u\xE7: W / S burun, A / D yat\u0131\u015F, Q / E d\xFCmen, \u2191 / \u2193 gaz. Takip kameras\u0131 gaza g\xF6re a\xE7\u0131l\u0131r; sa\u011Fl\u0131k ve can yaz\u0131s\u0131.\nSerbest u\xE7u\u015F, g\xF6rev yok."
+    adimlar: "W / S burun, A / D yat\u0131\u015F, Q / E d\xFCmen\n\u2191 / \u2193 gaz: takip kameras\u0131 gazla a\xE7\u0131l\u0131r\nSaglik olay\u0131n\u0131 CanYazisi dinler (g\xF6zlemci)\nCan yaz\u0131s\u0131 Console'da: yaln\u0131z Unity'de g\xF6r\xFCn\xFCr"
     onizleme: {fileID: 2800000, guid: 004a7a1995004c9458d1237d861cdf35, type: 3}
-  - ad: "Hafta 4 \xB7 Ke\u015Fif (HUD)"
+  - hafta: 4
+    ad: "Hafta 4 \xB7 Ke\u015Fif (HUD)"
     sahne: Rota04Hud
+    sayfa: 
     aciklama: "Ke\u015Fif turu. S\xFCre bitmeden \xFC\xE7 ke\u015Fif hedefinin \xFCst\xFCnden ge\xE7, puan\u0131 topla, \xFCsse d\xF6n ve in. \xC7ak\u0131l\u0131rsan ya da s\xFCre dolarsa g\xF6rev ba\u015Far\u0131s\u0131z. G\xF6stergeler HUD'da."
+    adimlar: "H\u0131z \u015Feridinde KALKI\u015E i\u015Fareti: gaz\u0131 a\xE7, kalk\nKenarlarda hedef i\u015Faretleri ve mesafeleri\nHedefin \xFCst\xFCnden ge\xE7: +100 puan\nS\xFCre bitmeden \xFCsse d\xF6n ve in"
     onizleme: {fileID: 2800000, guid: 03c3755d6c18e0d40b35ac5ea2657ad4, type: 3}
-  - ad: "Hafta 5 \xB7 S\u0131n\u0131r Hatt\u0131"
+  - hafta: 5
+    ad: "Hafta 5 \xB7 S\u0131n\u0131r Hatt\u0131"
     sahne: Rota05
+    sayfa: 
     aciklama: "B\xF6l\xFCm 2. U\xE7aksavarlar ve ses dedekt\xF6r\xFC s\u0131n\u0131r\u0131 koruyor: tepelerin arkas\u0131na saklan. D\xF6rt m\xFChimmat mevziini b\u0131rakma penceresinde (45\u201370\xB0 dal\u0131\u015F, 120\u2013260 m) bombayla vur; \xFCste ikmal al."
+    adimlar: "Tepenin arkas\u0131na saklan: radar g\xF6remez\nSes dedekt\xF6r\xFC sesi gecikmeyle duyar, top oraya atar\nDALI\u015E g\xF6stergesi: 45\u201370\xB0, 120\u2013260 m b\u0131rakma penceresi\nD\xF6rt m\xFChimmat mevziini bombala, \xFCste ikmal al"
     onizleme: {fileID: 2800000, guid: fdaed04755861ad4283f74a1859b77f3, type: 3}
-  - ad: "Hafta 6 \xB7 Gri Kutu"
+  - hafta: 6
+    ad: "Hafta 6 \xB7 Gri Kutu"
     sahne: Bolum3_GriKutu
+    sayfa: 
     aciklama: "B\xF6l\xFCm 3'\xFCn k\xE2\u011F\u0131t haritas\u0131 (1 kare = 200 m) gri kutu olarak: pist, nehir, k\xF6pr\xFC, \u0131\u015F\u0131ldak ve top yerleri. Kronometre k\xF6pr\xFCye var\u0131\u015F\u0131 ve piste d\xF6n\xFC\u015F\xFC \xF6l\xE7er; R yeniden ba\u015Flat\u0131r."
+    adimlar: "K\xE2\u011F\u0131t haritan\u0131n gri kutusu: 1 kare = 200 m\nPist, nehir, k\xF6pr\xFC, \u0131\u015F\u0131ldak ve top yerleri\nKronometre k\xF6pr\xFCye var\u0131\u015F\u0131 ve piste d\xF6n\xFC\u015F\xFC \xF6l\xE7er\nR: yeniden ba\u015Flat"
     onizleme: {fileID: 2800000, guid: 3011cfd9e8e1a214ba6b08a7cb689f7d, type: 3}
-  - ad: "Hafta 7 \xB7 Gece G\xF6revi"
+  - hafta: 7
+    ad: "Hafta 7 \xB7 Gece G\xF6revi"
     sahne: Rota07
+    sayfa: 
     aciklama: "B\xF6l\xFCm 3 gece. I\u015F\u0131ldaklardan ve iz mermilerinden ka\xE7arak nehirdeki k\xF6pr\xFCy\xFC bombala, \u015Fafaktan \xF6nce \xFCsse d\xF6n ve in. Yard\u0131mlar: K kolay u\xE7u\u015F, T / O hedefleme, M GPS."
+    adimlar: "Gece kalk\u0131\u015F\u0131: gaz\u0131 sonuna kadar a\xE7 (\u2191)\nI\u015F\u0131ldaklardan ve iz mermilerinden ka\xE7\nT hedef, O at\u0131\u015F yard\u0131m\u0131, M GPS: k\xF6pr\xFCy\xFC bombala\n\u015Eafaktan \xF6nce \xFCsse d\xF6n ve in"
     onizleme: {fileID: 2800000, guid: 776fc93479c44de41954b273f16ea3bb, type: 3}
-  - ad: "Hafta 8 \xB7 Kur\u015Fun Da\u011Flar\u0131"
+  - hafta: 8
+    ad: "Hafta 8 \xB7 Kur\u015Fun Da\u011Flar\u0131"
     sahne: Bolum4_KursunDaglari
+    sayfa: 
     aciklama: "B\xF6l\xFCm 4. Da\u011Flardaki treni koru: tanklar\u0131, u\xE7aksavarlar\u0131 ve d\xFC\u015Fman u\xE7aklar\u0131n\u0131 makineli (Ctrl / sol t\u0131k) ve bombayla sustur. Tren g\xFCvenli b\xF6lgeye var\u0131nca \xFCsse d\xF6n."
+    adimlar: "Trenin \xFCst\xFCnde ba\u015Fla: ye\u015Fil TREN i\u015Fareti\nTank ve u\xE7aksavar: bomba (Space)\nD\xFC\u015Fman u\xE7a\u011F\u0131: makineli (Ctrl / sol t\u0131k)\nTren g\xFCvenli b\xF6lgede: \xFCsse d\xF6n, G\xD6REV TAMAM"
     onizleme: {fileID: 2800000, guid: 370fa1ee93be28f4e96e936f9c60e20b, type: 3}
-  - ad: "Hafta 9 \xB7 Kartal Ge\xE7idi"
+  - hafta: 9
+    ad: "Hafta 9 \xB7 Kartal Ge\xE7idi"
     sahne: Bolum5_KartalGecidi
+    sayfa: 
     aciklama: "B\xF6l\xFCm 5. Ge\xE7itten koya u\xE7 ve tank \xE7\u0131karan 12 \xE7\u0131karma gemisini durdur; koruma u\xE7aklar\u0131 sana sald\u0131r\u0131r. Karaya 12 tank \xE7\u0131karsa k\u0131y\u0131 d\xFC\u015Fer."
+    adimlar: "Ge\xE7itten koya u\xE7 (M: GPS)\n\xC7\u0131karma gemilerini bombala: KARADA TANK x / 12\nKoruma u\xE7aklar\u0131 sald\u0131r\u0131r: makineli\n12 gemi durursa tamam, 12 tank \xE7\u0131karsa ba\u015Far\u0131s\u0131z"
     onizleme: {fileID: 2800000, guid: 0d4da7cfa7cdf6e468a2bd18a3494678, type: 3}
+  - hafta: 10
+    ad: "Hafta 10 \xB7 D\xFC\u015Fman Hatt\u0131"
+    sahne: Bolum5_KartalGecidi
+    sayfa: 
+    aciklama: "B\xF6l\xFCm 5'in d\xFC\u015Fmanlar\u0131na ak\u0131l. Gemiler d\xF6rt durumdan ge\xE7er; avc\u0131 g\xF6r\xFCr, duyar ve geri \xE7ekilir; karaya \xE7\u0131kan tanklar engellerin aras\u0131ndan toplanma yerine yol bulur. \xC7\u0131karma d\xFCzeni bir tohumdan gelir."
+    adimlar: "GEM\u0130LER sat\u0131r\u0131: A\xC7IKTA \u2192 YANA\u015E \u2192 \u0130ND\u0130R \u2192 \xC7EK\u0130L\nAVCILAR sat\u0131r\u0131: DEVR\u0130YE, TESP\u0130T, TAK\u0130P, ATE\u015E, GER\u0130 \xC7EK\u0130L\nKaraya \xE7\u0131kan tank toplanma yerine yol bulur\nTOHUM sat\u0131r\u0131; bitince R yeni d\xFCzen, Y ayn\u0131 d\xFCzen"
+    onizleme: {fileID: 2800000, guid: c48ebe2d23053c24bb54fa6950d323cb, type: 3}
+  - hafta: 11
+    ad: "Hafta 11 \xB7 Kokpit"
+    sahne: Bolum5_KartalGecidi
+    sayfa: 
+    aciklama: "Ayn\u0131 b\xF6l\xFCmde kokpit: g\xF6stergeler kenarlarda, ni\u015Fang\xE2h makineli hatt\u0131nda. Arkadan gelen avc\u0131 i\xE7in yaz\u0131 ve ses, vurulunca ekran sars\u0131nt\u0131s\u0131. M\xFCzik ve efekt sesi ayr\u0131 ayarlan\u0131r."
+    adimlar: "Ni\u015Fang\xE2h makineli hatt\u0131nda: Ctrl ile ate\u015F\nAvc\u0131 arkana ge\xE7ince ARKANDA AVCI yaz\u0131s\u0131 ve sesi\nVurulunca ekran sars\u0131l\u0131r\nDost bak\u0131r \xFC\xE7gen, d\xFC\u015Fman gri alt\u0131gen\nEsc \u2192 AYARLAR: m\xFCzik, efekt, sars\u0131nt\u0131"
+    onizleme: {fileID: 2800000, guid: 9aa52b974ca764049ba56de0dafb9bad, type: 3}
+  - hafta: 12
+    ad: "Hafta 12 \xB7 Denge"
+    sahne: 
+    sayfa: Sefer
+    aciklama: "Oyuncu verisiyle denge. \u0130zin verilirse her u\xE7u\u015F bu bilgisayara kaydedilir; b\xF6l\xFCm bitince itibar kazan\u0131l\u0131r ve b\xF6l\xFCmler itibarla a\xE7\u0131l\u0131r. \u0130lerleme s\xFCr\xFCml\xFC bir dosyada durur."
+    adimlar: "SEFER: itibar ve kilitli b\xF6l\xFCmler\nBir b\xF6l\xFCm\xFC a\xE7; bitince +\u0130T\u0130BAR yaz\u0131s\u0131\nSE\xC7ENEKLER \u2192 OYUN KAYDI: izin a\xE7 / kapa\nYEN\u0130 OYUNCU: yeni oturum, kay\u0131t sorusu yeniden"
+    onizleme: {fileID: 2800000, guid: ad0a960245bb2d743b7ea1dfe853f0c6, type: 3}
+  - hafta: 13
+    ad: "Hafta 13 \xB7 Sortie Tamam"
+    sahne: 
+    sayfa: Kunye
+    aciklama: "Yay\u0131n: Unity olmadan a\xE7\u0131lan derleme, kapakta s\xFCr\xFCm numaras\u0131, k\xFCnye ekran\u0131, s\xFCr\xFCm notu ve etik s\u0131n\u0131r denetimi."
+    adimlar: "Kapakta s\xFCr\xFCm numaras\u0131\nK\xDCNYE: haz\u0131r asset'ler, yap\u0131mc\u0131, lisans\nSEFER \u2192 SERBEST U\xC7U\u015E: be\u015F b\xF6l\xFCm a\xE7\u0131k\nOyunda Esc \u2192 ANA MEN\xDC; kapakta \xC7IKI\u015E\nS\xFCr\xFCm notu derlemenin yan\u0131nda: SURUM_NOTU.txt"
+    onizleme: {fileID: 2800000, guid: 98e9a15b6973d71459b493c0546eaef5, type: 3}
   geriTusu:
     m_Name: Geri
     m_Type: 1

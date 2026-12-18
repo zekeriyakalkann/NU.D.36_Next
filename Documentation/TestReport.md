@@ -426,3 +426,10 @@ BLOCKED / USER: play test with three people (hit map, threshold, fighter tuning,
 - **Built player (`-nu36-yayin`, RTX 3050, 1920×1080):** cover first with "Sürüm 1.0.0", credits open, five chapters opened from the cover and ran 8 s each (longest frame 10.4–15.8 ms), Esc as a key press paused, ANA MENÜ returned to the cover, ÇIKIŞ closed the game with exit code 0, 0 error messages. Report and pictures: `Logs/lab13/yayin/`.
 - **Pictures looked at:** cover, KÜNYE (1440×1080), SEFER (1920×1080) and all five chapters from the build. Seen: the GPS title of the night mission runs slightly over its frame (known bug in the release note).
 - **NOT TESTED:** a chapter played with the keyboard in the build; the gameplay video.
+
+## 22. Sunum menüsü (TÜM HAFTALAR Hafta 2–13), 2026-12-18
+- **EditMode:** 320 tests, 319 passed, 0 failed, 1 explicit skipped. **PlayMode (all weeks):** 186 tests, all passed; `HaftalarTurTests` now walks Hafta 2–13 (scene weeks loaded for real with the F1 note, page weeks opened and left with GERİ, the next week selected each time).
+- **Builds:** `BuildYayin` (1.0.1) and `BuildWindowsOyun`, 0 errors, 31 warnings. Scenes: only `AnaMenu.unity` changed.
+- **Player from the 1.0.1 zip (`-nu36-yayin`):** cover with "Sürüm 1.0.1", credits, five chapters opened, Esc and ANA MENÜ, ÇIKIŞ (exit code 0), 0 error messages. Longest frame 10.4–17.9 ms, once 34.5 ms in Bölüm 5 while the computer had little free memory (0.5 GB during the test run before); earlier runs 10.7–13.1 ms. Report `Logs/lab13/zipten101/`.
+- **Pictures looked at:** the list with the Hafta 10 card at 4:3; the F1 note over the HUD of Rota05, Rota07 and Bölüm 5 at 16:9 and 4:3 (after moving it up, nothing hidden); the four new previews.
+- **NOT TESTED:** presenting with the keyboard in the built player (F1 pressed by a person).

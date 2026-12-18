@@ -15,7 +15,8 @@ namespace NU36.Editor
     {
         public const string OnizlemeKlasoru = "Assets/UI/Haftalar";
 
-        public static string OnizlemeYolu(string sahne) => $"{OnizlemeKlasoru}/{sahne}.png";
+        public static string OnizlemeYolu(string ad) => $"{OnizlemeKlasoru}/{ad}.png";
+        public static string OnizlemeYolu(AnaMenu.Bolum b) => OnizlemeYolu(b.OnizlemeAdi);
 
         [MenuItem("NU36/Menu/Update TÜM HAFTALAR List")]
         public static void Guncelle()
@@ -43,10 +44,13 @@ namespace NU36.Editor
             for (int i = 0; i < haftalar.Length; i++)
             {
                 SerializedProperty e = liste.GetArrayElementAtIndex(i);
+                e.FindPropertyRelative("hafta").intValue = haftalar[i].hafta;
                 e.FindPropertyRelative("ad").stringValue = haftalar[i].ad;
                 e.FindPropertyRelative("sahne").stringValue = haftalar[i].sahne;
+                e.FindPropertyRelative("sayfa").stringValue = haftalar[i].sayfa;
                 e.FindPropertyRelative("aciklama").stringValue = haftalar[i].aciklama;
-                var resim = AssetDatabase.LoadAssetAtPath<Texture2D>(OnizlemeYolu(haftalar[i].sahne));
+                e.FindPropertyRelative("adimlar").stringValue = haftalar[i].adimlar;
+                var resim = AssetDatabase.LoadAssetAtPath<Texture2D>(OnizlemeYolu(haftalar[i]));
                 e.FindPropertyRelative("onizleme").objectReferenceValue = resim;
                 if (resim != null) resimli++;
             }

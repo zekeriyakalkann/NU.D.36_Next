@@ -13,9 +13,10 @@ namespace NU36
     ///   Ana        — GÖREVE BAŞLA (the latest mission), SEFER, TÜM HAFTALAR, SEÇENEKLER, KONTROLLER,
     ///                KÜNYE, ÇIKIŞ;
     ///   Sefer      — Lab 12: the five chapters, opened by reputation (<see cref="Sefer"/>, <see cref="Ilerleme"/>);
-    ///   Bolumler   — TÜM HAFTALAR: every week's scene in a list with a detail card (preview, description) that follows the
-    ///                highlighted week (a scene that is not in the build is shown disabled); coming back to the menu from a
-    ///                week reopens this list on that week;
+    ///   Bolumler   — TÜM HAFTALAR: Hafta 2–13 in a list with a detail card (preview, description, "Sunumda göster" steps)
+    ///                that follows the highlighted week (a scene that is not in the build is shown disabled); Hafta 12 and 13
+    ///                open the SEFER and KÜNYE pages. Coming back from a week reopens the list on the next week, and the
+    ///                week's steps go with it into the scene (F1, <see cref="SunumNotu"/>);
     ///   Secenekler — music, effects, master volume, screen shake, graphics, full screen (<see cref="OyunAyarlari.Liste"/>);
     ///   Kontroller — the key table;
     ///   Kunye      — Lab 13: the ready-made assets with maker and licence (<see cref="NU36.Kunye"/>).
@@ -29,44 +30,91 @@ namespace NU36
         [Serializable]
         public struct Bolum
         {
+            public int hafta;
             public string ad;
+            /// <summary>Scene to play; empty for a week shown on a page of this menu (<see cref="sayfa"/>).</summary>
             public string sahne;
+            /// <summary>"Sefer" or "Kunye": the week is a page of the menu, not a scene.</summary>
+            public string sayfa;
             [TextArea(2, 5)] public string aciklama;
+            /// <summary>"Sunumda göster": the steps to show, one per line.</summary>
+            [TextArea(3, 6)] public string adimlar;
             public Texture onizleme;
-            public Bolum(string ad, string sahne, string aciklama = "")
+            public Bolum(int hafta, string ad, string sahne, string aciklama, string adimlar, string sayfa = "")
             {
-                this.ad = ad; this.sahne = sahne; this.aciklama = aciklama; onizleme = null;
+                this.hafta = hafta; this.ad = ad; this.sahne = sahne; this.aciklama = aciklama; this.adimlar = adimlar;
+                this.sayfa = sayfa; onizleme = null;
             }
+            public bool SayfaMi => !string.IsNullOrEmpty(sayfa);
+            /// <summary>Preview file name: the scene for Hafta 2–9 (one scene each), the week from Hafta 10 on.</summary>
+            public string OnizlemeAdi => hafta >= 10 ? $"Hafta{hafta}" : sahne;
+            public string DugmeAdi => "Hafta_" + hafta;
         }
 
-        /// <summary>Every week of the course that has a playable scene, in order (the TÜM HAFTALAR list; D-139).
-        /// Previews are assigned in the scene by NU36.Editor.HaftalarMenu.</summary>
+        /// <summary>Every week of the course that can be shown, in order (the TÜM HAFTALAR list; D-139; Hafta 10–13 added on
+        /// 2026-12-18: 10 and 11 open Bölüm 5, 12 the SEFER page, 13 the KÜNYE page). Previews are assigned in the scene by
+        /// NU36.Editor.HaftalarMenu.</summary>
         public static Bolum[] TumHaftalar() => new[]
         {
-            new Bolum("Hafta 2 · Rota 02", "Rota02",
+            new Bolum(2, "Hafta 2 · Rota 02", "Rota02",
                 "Vektörler ve yönelim. Uçak balona kendi kendine uçar, dönüşte kanat yatırır; uçaksavarın radarı uçağı görüş " +
-                "konisinde arar (sonuç Console'da).\nKontrol yok: izleme sahnesi."),
-            new Bolum("Hafta 3 · Rota 03", "Rota03",
+                "konisinde arar (sonuç Console'da).\nKontrol yok: izleme sahnesi.",
+                "Uçak balona kendi kendine uçar (HedefeGit)\nYaklaşırken kanadını yatırır (KanatYatisi)\n" +
+                "Uçaksavarın radarı uçağı görüş konisinde arar\nRadar sonucu Console'da: yalnız Unity'de görünür"),
+            new Bolum(3, "Hafta 3 · Rota 03", "Rota03",
                 "Pilot koltuğu. Uçağı klavyeyle uç: W / S burun, A / D yatış, Q / E dümen, ↑ / ↓ gaz. Takip kamerası gaza göre " +
-                "açılır; sağlık ve can yazısı.\nSerbest uçuş, görev yok."),
-            new Bolum("Hafta 4 · Keşif (HUD)", "Rota04Hud",
+                "açılır; sağlık ve can yazısı.\nSerbest uçuş, görev yok.",
+                "W / S burun, A / D yatış, Q / E dümen\n↑ / ↓ gaz: takip kamerası gazla açılır\n" +
+                "Saglik olayını CanYazisi dinler (gözlemci)\nCan yazısı Console'da: yalnız Unity'de görünür"),
+            new Bolum(4, "Hafta 4 · Keşif (HUD)", "Rota04Hud",
                 "Keşif turu. Süre bitmeden üç keşif hedefinin üstünden geç, puanı topla, üsse dön ve in. Çakılırsan ya da " +
-                "süre dolarsa görev başarısız. Göstergeler HUD'da."),
-            new Bolum("Hafta 5 · Sınır Hattı", "Rota05",
+                "süre dolarsa görev başarısız. Göstergeler HUD'da.",
+                "Hız şeridinde KALKIŞ işareti: gazı aç, kalk\nKenarlarda hedef işaretleri ve mesafeleri\n" +
+                "Hedefin üstünden geç: +100 puan\nSüre bitmeden üsse dön ve in"),
+            new Bolum(5, "Hafta 5 · Sınır Hattı", "Rota05",
                 "Bölüm 2. Uçaksavarlar ve ses dedektörü sınırı koruyor: tepelerin arkasına saklan. Dört mühimmat mevziini " +
-                "bırakma penceresinde (45–70° dalış, 120–260 m) bombayla vur; üste ikmal al."),
-            new Bolum("Hafta 6 · Gri Kutu", "Bolum3_GriKutu",
+                "bırakma penceresinde (45–70° dalış, 120–260 m) bombayla vur; üste ikmal al.",
+                "Tepenin arkasına saklan: radar göremez\nSes dedektörü sesi gecikmeyle duyar, top oraya atar\n" +
+                "DALIŞ göstergesi: 45–70°, 120–260 m bırakma penceresi\nDört mühimmat mevziini bombala, üste ikmal al"),
+            new Bolum(6, "Hafta 6 · Gri Kutu", "Bolum3_GriKutu",
                 "Bölüm 3'ün kâğıt haritası (1 kare = 200 m) gri kutu olarak: pist, nehir, köprü, ışıldak ve top yerleri. " +
-                "Kronometre köprüye varışı ve piste dönüşü ölçer; R yeniden başlatır."),
-            new Bolum("Hafta 7 · Gece Görevi", "Rota07",
+                "Kronometre köprüye varışı ve piste dönüşü ölçer; R yeniden başlatır.",
+                "Kâğıt haritanın gri kutusu: 1 kare = 200 m\nPist, nehir, köprü, ışıldak ve top yerleri\n" +
+                "Kronometre köprüye varışı ve piste dönüşü ölçer\nR: yeniden başlat"),
+            new Bolum(7, "Hafta 7 · Gece Görevi", "Rota07",
                 "Bölüm 3 gece. Işıldaklardan ve iz mermilerinden kaçarak nehirdeki köprüyü bombala, şafaktan önce üsse dön " +
-                "ve in. Yardımlar: K kolay uçuş, T / O hedefleme, M GPS."),
-            new Bolum("Hafta 8 · Kurşun Dağları", "Bolum4_KursunDaglari",
+                "ve in. Yardımlar: K kolay uçuş, T / O hedefleme, M GPS.",
+                "Gece kalkışı: gazı sonuna kadar aç (↑)\nIşıldaklardan ve iz mermilerinden kaç\n" +
+                "T hedef, O atış yardımı, M GPS: köprüyü bombala\nŞafaktan önce üsse dön ve in"),
+            new Bolum(8, "Hafta 8 · Kurşun Dağları", "Bolum4_KursunDaglari",
                 "Bölüm 4. Dağlardaki treni koru: tankları, uçaksavarları ve düşman uçaklarını makineli (Ctrl / sol tık) ve " +
-                "bombayla sustur. Tren güvenli bölgeye varınca üsse dön."),
-            new Bolum("Hafta 9 · Kartal Geçidi", "Bolum5_KartalGecidi",
+                "bombayla sustur. Tren güvenli bölgeye varınca üsse dön.",
+                "Trenin üstünde başla: yeşil TREN işareti\nTank ve uçaksavar: bomba (Space)\n" +
+                "Düşman uçağı: makineli (Ctrl / sol tık)\nTren güvenli bölgede: üsse dön, GÖREV TAMAM"),
+            new Bolum(9, "Hafta 9 · Kartal Geçidi", "Bolum5_KartalGecidi",
                 "Bölüm 5. Geçitten koya uç ve tank çıkaran 12 çıkarma gemisini durdur; koruma uçakları sana saldırır. " +
-                "Karaya 12 tank çıkarsa kıyı düşer."),
+                "Karaya 12 tank çıkarsa kıyı düşer.",
+                "Geçitten koya uç (M: GPS)\nÇıkarma gemilerini bombala: KARADA TANK x / 12\n" +
+                "Koruma uçakları saldırır: makineli\n12 gemi durursa tamam, 12 tank çıkarsa başarısız"),
+            new Bolum(10, "Hafta 10 · Düşman Hattı", "Bolum5_KartalGecidi",
+                "Bölüm 5'in düşmanlarına akıl. Gemiler dört durumdan geçer; avcı görür, duyar ve geri çekilir; karaya çıkan " +
+                "tanklar engellerin arasından toplanma yerine yol bulur. Çıkarma düzeni bir tohumdan gelir.",
+                "GEMİLER satırı: AÇIKTA → YANAŞ → İNDİR → ÇEKİL\nAVCILAR satırı: DEVRİYE, TESPİT, TAKİP, ATEŞ, GERİ ÇEKİL\n" +
+                "Karaya çıkan tank toplanma yerine yol bulur\nTOHUM satırı; bitince R yeni düzen, Y aynı düzen"),
+            new Bolum(11, "Hafta 11 · Kokpit", "Bolum5_KartalGecidi",
+                "Aynı bölümde kokpit: göstergeler kenarlarda, nişangâh makineli hattında. Arkadan gelen avcı için yazı ve ses, " +
+                "vurulunca ekran sarsıntısı. Müzik ve efekt sesi ayrı ayarlanır.",
+                "Nişangâh makineli hattında: Ctrl ile ateş\nAvcı arkana geçince ARKANDA AVCI yazısı ve sesi\n" +
+                "Vurulunca ekran sarsılır\nDost bakır üçgen, düşman gri altıgen\nEsc → AYARLAR: müzik, efekt, sarsıntı"),
+            new Bolum(12, "Hafta 12 · Denge", "",
+                "Oyuncu verisiyle denge. İzin verilirse her uçuş bu bilgisayara kaydedilir; bölüm bitince itibar kazanılır ve " +
+                "bölümler itibarla açılır. İlerleme sürümlü bir dosyada durur.",
+                "SEFER: itibar ve kilitli bölümler\nBir bölümü aç; bitince +İTİBAR yazısı\n" +
+                "SEÇENEKLER → OYUN KAYDI: izin aç / kapa\nYENİ OYUNCU: yeni oturum, kayıt sorusu yeniden", "Sefer"),
+            new Bolum(13, "Hafta 13 · Sortie Tamam", "",
+                "Yayın: Unity olmadan açılan derleme, kapakta sürüm numarası, künye ekranı, sürüm notu ve etik sınır denetimi.",
+                "Kapakta sürüm numarası\nKÜNYE: hazır asset'ler, yapımcı, lisans\nSEFER → SERBEST UÇUŞ: beş bölüm açık\n" +
+                "Oyunda Esc → ANA MENÜ; kapakta ÇIKIŞ\nSürüm notu derlemenin yanında: SURUM_NOTU.txt", "Kunye"),
         };
 
         public enum Panel { Ana, Bolumler, Secenekler, Kontroller, Sefer, Kunye }
@@ -104,12 +152,14 @@ namespace NU36
         readonly Dictionary<Panel, RectTransform> paneller = new Dictionary<Panel, RectTransform>();
         readonly Dictionary<Panel, Selectable> ilkSecim = new Dictionary<Panel, Selectable>();
         readonly Dictionary<string, MenuDugmesi> dugmeler = new Dictionary<string, MenuDugmesi>();
-        Text kartBaslik, kartSahne, kartAciklama, kartResimYok;
+        Text kartBaslik, kartSahne, kartAciklama, kartAdimlar, kartResimYok;
         RawImage kartResim;
 
-        /// <summary>Scene of the week last opened from TÜM HAFTALAR: coming back to the menu reopens that list with the
-        /// week selected (cleared once used, and by GÖREVE BAŞLA).</summary>
-        static string donusSahnesi;
+        /// <summary>Week last opened from TÜM HAFTALAR: coming back to the menu reopens that list with the next week
+        /// selected, for a presentation in order (cleared once used, and by GÖREVE BAŞLA).</summary>
+        static int donusHafta = -1;
+        /// <summary>Week whose page (SEFER, KÜNYE) was opened from the list: GERİ or Esc there goes back to the list.</summary>
+        static int sayfaHaftasi = -1;
         /// <summary>Lab 12: the last chapter was opened from SEFER: coming back reopens that page.</summary>
         static bool donusSefer;
 
@@ -133,16 +183,24 @@ namespace NU36
         public int SeciliHafta { get; private set; } = -1;
         public string KartBasligi => kartBaslik != null ? kartBaslik.text : "";
         public string KartAciklamasi => kartAciklama != null ? kartAciklama.text : "";
+        public string KartAdimlari => kartAdimlar != null ? kartAdimlar.text : "";
         public Texture KartResmi => kartResim != null && kartResim.enabled ? kartResim.texture : null;
 
         /// <summary>Forgets the week to return to; for tests.</summary>
-        public static void DonusuUnut() { donusSahnesi = null; donusSefer = false; }
+        public static void DonusuUnut()
+        {
+            DonusSifirla();
+            sayfaHaftasi = -1;
+            SunumNotu.Temizle();
+        }
+
+        static void DonusSifirla() { donusHafta = -1; donusSefer = false; }
         public string GorevSahnesi => gorevSahnesi;
         public IReadOnlyList<Bolum> Bolumler => bolumler;
         public Texture DugmeSeti => dugmeSeti;
         public Texture Arkaplan => arkaplan;
 
-        /// <summary>Button by its object name (e.g. "Basla", "Bolum_Rota07", "Geri_Secenekler"); for tests.</summary>
+        /// <summary>Button by its object name (e.g. "Basla", "Hafta_7", "Geri_Secenekler"); for tests.</summary>
         public MenuDugmesi Dugme(string ad) => dugmeler.TryGetValue(ad, out MenuDugmesi d) ? d : null;
 
         void Awake()
@@ -151,29 +209,40 @@ namespace NU36
             AudioListener.pause = false;
             OyunAyarlari.Uygula();
             Kur();
-            int donus = HaftaSirasi(donusSahnesi);
+            int donus = donusHafta;
             bool sefer = donusSefer;
-            DonusuUnut();
-            PanelAc(donus >= 0 ? Panel.Bolumler : sefer ? Panel.Sefer : Panel.Ana);
-            if (donus >= 0)
-            {
-                MenuArayuzu.Sec(Dugme("Bolum_" + bolumler[donus].sahne));
-                HaftaGoster(donus);
-            }
+            DonusSifirla();
+            if (donus >= 0 && donus < bolumler.Length) ListeyeDon(donus);
+            else PanelAc(sefer ? Panel.Sefer : Panel.Ana);
             if (OlayKaydi.Izin == null) IzinSor();
         }
 
-        int HaftaSirasi(string sahne)
+        /// <summary>Opens the week list with the week after <paramref name="i"/> selected (the last one stays).</summary>
+        void ListeyeDon(int i)
         {
-            for (int i = 0; sahne != null && i < bolumler.Length; i++)
-                if (bolumler[i].sahne == sahne) return i;
-            return -1;
+            PanelAc(Panel.Bolumler);
+            int sonraki = Mathf.Min(i + 1, bolumler.Length - 1);
+            MenuArayuzu.Sec(Dugme(bolumler[sonraki].DugmeAdi));
+            HaftaGoster(sonraki);
+        }
+
+        /// <summary>GERİ and Esc: back to the list when the page was opened as a week, else to the main panel.</summary>
+        public void GeriGit()
+        {
+            if ((Acik == Panel.Sefer || Acik == Panel.Kunye) && sayfaHaftasi >= 0)
+            {
+                int i = sayfaHaftasi;
+                sayfaHaftasi = -1;
+                ListeyeDon(i);
+            }
+            else PanelAc(Panel.Ana);
         }
 
         void Start()
         {
             if (DuraklatmaMenusu.Kalici == null)
                 DuraklatmaMenusu.KaliciOlustur(dugmeSeti, SceneManager.GetActiveScene().name);
+            SunumNotu.KaliciOlustur(SceneManager.GetActiveScene().name);
         }
 
         void OnEnable() => geriTusu.Enable();
@@ -182,7 +251,7 @@ namespace NU36
         void Update()
         {
             if (geriTusu.WasPressedThisFrame() && Acik != Panel.Ana && !IzinSoruluyor)
-                PanelAc(Panel.Ana);
+                GeriGit();
         }
 
         // ------------------------------------------------------------------ actions
@@ -198,7 +267,8 @@ namespace NU36
         {
             string sahne = NU36.Sefer.Bolumler[no - 1].Sahne;
             if (!(SerbestUcus || Ilerleme.AcikMi(no)) || !MenuArayuzu.SahneVar(sahne)) return;
-            DonusuUnut();
+            DonusSifirla();
+            if (sayfaHaftasi < 0) SunumNotu.Temizle();   // the Hafta 12 note stays when SEFER was opened as that week
             donusSefer = true;
             SahneYukle(sahne);
         }
@@ -256,13 +326,31 @@ namespace NU36
             }
         }
 
+        /// <summary>Plays the first week of the list that opens <paramref name="sahne"/> (nothing when it is not in the build).</summary>
         public void BolumAc(string sahne)
         {
-            if (!MenuArayuzu.SahneVar(sahne))
+            for (int i = 0; i < bolumler.Length; i++)
+                if (bolumler[i].sahne == sahne) { HaftaAc(i); return; }
+        }
+
+        /// <summary>Week <paramref name="i"/> of the list: plays its scene or opens its page, and keeps its steps for F1.</summary>
+        public void HaftaAc(int i)
+        {
+            if (i < 0 || i >= bolumler.Length) return;
+            Bolum b = bolumler[i];
+            if (b.SayfaMi)
+            {
+                DonusuUnut();
+                sayfaHaftasi = i;
+                SunumNotu.Ayarla(b.ad, b.adimlar);
+                PanelAc(b.sayfa == "Sefer" ? Panel.Sefer : Panel.Kunye);
                 return;
+            }
+            if (!MenuArayuzu.SahneVar(b.sahne)) return;
             DonusuUnut();
-            donusSahnesi = sahne;
-            SahneYukle(sahne);
+            donusHafta = i;
+            SunumNotu.Ayarla(b.ad, b.adimlar);
+            SahneYukle(b.sahne);
         }
 
         public void PanelAc(Panel p)
@@ -289,8 +377,10 @@ namespace NU36
             Bolum b = bolumler[i];
             bool var = MenuArayuzu.SahneVar(b.sahne);
             kartBaslik.text = MenuArayuzu.Buyuk(b.ad);
-            kartSahne.text = var ? $"Sahne: {b.sahne}   ·   {i + 1} / {bolumler.Length}" : $"Sahne: {b.sahne}   ·   build'de yok";
+            kartSahne.text = b.SayfaMi ? $"Menüde {(b.sayfa == "Sefer" ? "SEFER" : "KÜNYE")} sayfası   ·   {i + 1} / {bolumler.Length}"
+                : var ? $"Sahne: {b.sahne}   ·   {i + 1} / {bolumler.Length}" : $"Sahne: {b.sahne}   ·   build'de yok";
             kartAciklama.text = string.IsNullOrEmpty(b.aciklama) ? "" : b.aciklama;
+            kartAdimlar.text = SunumNotu.Numarali(b.adimlar);
             kartResim.texture = b.onizleme;
             kartResim.enabled = b.onizleme != null;
             kartResimYok.enabled = b.onizleme == null;
@@ -353,18 +443,17 @@ namespace NU36
             // All weeks (D-139): the list in the column (step shrinks with the count so GERİ stays on screen), a detail card
             // on the right that follows the highlighted / selected week. Click or Enter plays the week.
             RectTransform bp = YeniPanel(kok, Panel.Bolumler, "TÜM HAFTALAR", 105f, 60);
-            float haftaAdimi = Mathf.Min(96f, 740f / Mathf.Max(1, bolumler.Length));
-            var bb = new Vector2(400f, Mathf.Min(90f, haftaAdimi - 6f));
+            float haftaAdimi = Mathf.Min(96f, 744f / Mathf.Max(1, bolumler.Length));
+            var bb = new Vector2(420f, Mathf.Min(90f, haftaAdimi - 6f));
             for (int i = 0; i < bolumler.Length; i++)
             {
-                string sahne = bolumler[i].sahne;
                 int sira = i;
-                MenuDugmesi d = Ekle(bp, Panel.Bolumler, "Bolum_" + sahne, MenuArayuzu.Buyuk(bolumler[i].ad), 200f + i * haftaAdimi, bb,
-                    () => BolumAc(sahne), 28);
-                d.interactable = MenuArayuzu.SahneVar(sahne);
+                MenuDugmesi d = Ekle(bp, Panel.Bolumler, bolumler[i].DugmeAdi, MenuArayuzu.Buyuk(bolumler[i].ad), 196f + i * haftaAdimi, bb,
+                    () => HaftaAc(sira), haftaAdimi < 70f ? 25 : 28);
+                d.interactable = bolumler[i].SayfaMi || MenuArayuzu.SahneVar(bolumler[i].sahne);
                 d.Secildi += () => HaftaGoster(sira);
             }
-            Ekle(bp, Panel.Bolumler, "Geri_Bolumler", "GERİ", 200f + bolumler.Length * haftaAdimi + 30f, new Vector2(330f, 100f),
+            Ekle(bp, Panel.Bolumler, "Geri_Bolumler", "GERİ", Mathf.Min(196f + bolumler.Length * haftaAdimi + 30f, 1000f), new Vector2(330f, 90f),
                 () => PanelAc(Panel.Ana), 34);
             KartKur(bp);
 
@@ -429,7 +518,7 @@ namespace NU36
                 "", 22, TextAnchor.MiddleLeft, MenuArayuzu.Soluk, false);
             Ekle(p, Panel.Sefer, "SerbestUcus", "", 690f, new Vector2(400f, 84f), () => { SerbestUcus = !SerbestUcus; SeferiYenile(); }, 28);
             Ekle(p, Panel.Sefer, "YeniOyuncu", "YENİ OYUNCU", 782f, new Vector2(400f, 84f), YeniOyuncu, 28);
-            Ekle(p, Panel.Sefer, "Geri_Sefer", "GERİ", 900f, new Vector2(330f, 100f), () => PanelAc(Panel.Ana), 34);
+            Ekle(p, Panel.Sefer, "Geri_Sefer", "GERİ", 900f, new Vector2(330f, 100f), GeriGit, 34);
         }
 
         /// <summary>Lab 13: the credits: ready-made assets on the plate, our own work in the column.</summary>
@@ -452,7 +541,7 @@ namespace NU36
                 SigdirMetin(MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Yapimci" + i, levha), 0.5f, 0f, y + 33f, new Vector2(710f, 34f)),
                     v.Alt, 23, TextAnchor.MiddleLeft, MenuArayuzu.Soluk, false));
             }
-            Ekle(p, Panel.Kunye, "Geri_Kunye", "GERİ", 900f, new Vector2(330f, 100f), () => PanelAc(Panel.Ana), 34);
+            Ekle(p, Panel.Kunye, "Geri_Kunye", "GERİ", 900f, new Vector2(330f, 100f), GeriGit, 34);
         }
 
         /// <summary>One line that shrinks instead of running over the plate.</summary>
@@ -503,30 +592,45 @@ namespace NU36
             kenar.effectColor = new Color(0.74f, 0.55f, 0.25f, 0.85f);
             kenar.effectDistance = new Vector2(3f, -3f);
 
-            RectTransform cerceve = MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Cerceve", kart), 0.5f, 0f, 245f, new Vector2(720f, 406f));
+            RectTransform cerceve = MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Cerceve", kart), 0.5f, 0f, 196f, new Vector2(584f, 330f));
             MenuArayuzu.Renk(cerceve, new Color(0.45f, 0.34f, 0.17f, 1f));
-            RectTransform resim = MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Onizleme", cerceve), 0.5f, 0f, 203f, new Vector2(712f, 400f));
+            RectTransform resim = MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Onizleme", cerceve), 0.5f, 0f, 165f, new Vector2(576f, 324f));
             MenuArayuzu.Renk(resim, new Color(0.08f, 0.07f, 0.06f, 1f));
             RectTransform foto = MenuArayuzu.Rt("Resim", resim);
             MenuArayuzu.Doldur(foto);
             kartResim = foto.gameObject.AddComponent<RawImage>();
             kartResim.raycastTarget = false;
             kartResim.enabled = false;
-            kartResimYok = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("ResimYok", resim), 0.5f, 0f, 200f, new Vector2(680f, 40f)),
+            kartResimYok = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("ResimYok", resim), 0.5f, 0f, 162f, new Vector2(560f, 40f)),
                 "Önizleme yok", 26, TextAnchor.MiddleCenter, MenuArayuzu.Soluk, false);
 
-            kartBaslik = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartBaslik", kart), 0.5f, 0f, 490f, new Vector2(720f, 60f)),
-                "", 40, TextAnchor.MiddleLeft, MenuArayuzu.Krem);
-            kartSahne = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartSahne", kart), 0.5f, 0f, 537f, new Vector2(720f, 34f)),
-                "", 22, TextAnchor.MiddleLeft, MenuArayuzu.Soluk, false);
-            RectTransform cizgi = MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Cizgi", kart), 0.5f, 0f, 564f, new Vector2(720f, 2f));
+            kartBaslik = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartBaslik", kart), 0.5f, 0f, 396f, new Vector2(720f, 50f)),
+                "", 36, TextAnchor.MiddleLeft, MenuArayuzu.Krem);
+            kartSahne = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartSahne", kart), 0.5f, 0f, 432f, new Vector2(720f, 28f)),
+                "", 21, TextAnchor.MiddleLeft, MenuArayuzu.Soluk, false);
+            RectTransform cizgi = MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Cizgi", kart), 0.5f, 0f, 454f, new Vector2(720f, 2f));
             MenuArayuzu.Renk(cizgi, new Color(0.74f, 0.55f, 0.25f, 0.7f));
-            kartAciklama = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartAciklama", kart), 0.5f, 0f, 700f, new Vector2(720f, 240f)),
-                "", 27, TextAnchor.UpperLeft, MenuArayuzu.Krem, false);
-            kartAciklama.horizontalOverflow = HorizontalWrapMode.Wrap;
-            kartAciklama.lineSpacing = 1.1f;
-            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartIpucu", kart), 0.5f, 0f, 862f, new Vector2(720f, 34f)),
-                "Tık ya da Enter: oyna   ·   Oyunda Esc → ANA MENÜ: buraya dön", 22, TextAnchor.MiddleCenter, MenuArayuzu.Soluk, false);
+            kartAciklama = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartAciklama", kart), 0.5f, 0f, 525f, new Vector2(720f, 124f)),
+                "", 23, TextAnchor.UpperLeft, MenuArayuzu.Krem, false);
+            Sigdir(kartAciklama, 23);
+            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartAdimBaslik", kart), 0.5f, 0f, 610f, new Vector2(720f, 30f)),
+                "SUNUMDA GÖSTER", 23, TextAnchor.MiddleLeft, new Color(1f, 0.8f, 0.42f, 1f));
+            kartAdimlar = MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartAdimlar", kart), 0.5f, 0f, 727f, new Vector2(720f, 196f)),
+                "", 23, TextAnchor.UpperLeft, MenuArayuzu.Krem, false);
+            Sigdir(kartAdimlar, 23);
+            kartAdimlar.lineSpacing = 1.12f;
+            MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("KartIpucu", kart), 0.5f, 0f, 865f, new Vector2(720f, 30f)),
+                "Tık ya da Enter: aç   ·   Oyunda F1: sunum notu   ·   Esc → ANA MENÜ: buraya", 20, TextAnchor.MiddleCenter, MenuArayuzu.Soluk, false);
+        }
+
+        /// <summary>Wrapping text that shrinks to fit its box instead of running out of it.</summary>
+        static void Sigdir(Text t, int enBuyuk)
+        {
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 15;
+            t.resizeTextMaxSize = enBuyuk;
         }
 
         RectTransform YeniPanel(RectTransform kok, Panel p, string ust, float baslikY, int baslikBoyutu)
