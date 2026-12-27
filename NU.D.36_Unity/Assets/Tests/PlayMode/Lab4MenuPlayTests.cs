@@ -125,6 +125,7 @@ namespace NU36.Tests
             SceneManager.SetActiveScene(scene);
             var camGo = new GameObject("Cam");
             Camera cam = camGo.AddComponent<Camera>();
+            camGo.transform.position = new Vector3(0f, 30_000f, 0f);   // away from whatever the previous test left loaded at the origin
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.55f, 0.75f, 0.95f);   // stand-in for the game view behind the table
             var canvasGo = new GameObject("Canvas", typeof(RectTransform));
@@ -135,7 +136,7 @@ namespace NU36.Tests
             var scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
 
-            Texture2D bgTex = LoadPng("menu-arkaplan.png"), buttons = LoadPng("dugme-seti.png"), table = LoadPng("puan-tablosu.png");
+            Texture2D bgTex = LoadPng("menu-arkaplan-ucus.png"), buttons = LoadPng("dugme-seti.png"), table = LoadPng("puan-tablosu.png");
 
             foreach (bool menu in new[] { true, false })
                 foreach (Vector2Int r in new[] { new Vector2Int(1920, 1080), new Vector2Int(1280, 720), new Vector2Int(2560, 1080) })

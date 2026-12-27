@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Arazi_Gece
+  m_Shader: {fileID: 4800000, guid: 33894cf3444f4f6439e0c01b36c9fe3f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _ORTU
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Cayir:
+        m_Texture: {fileID: 2800000, guid: 4ce8fd221e0e805499f68eaf6862ae46, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CayirN:
+        m_Texture: {fileID: 2800000, guid: 8ba2ee53b31c9434cadd09a626006ed3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Kar:
+        m_Texture: {fileID: 2800000, guid: f89cf23fe5d4d7443bc2d911f98e4539, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Kaya:
+        m_Texture: {fileID: 2800000, guid: c148af99e93a13044bc9fbf14f2e6fd2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _KayaN:
+        m_Texture: {fileID: 2800000, guid: 4b0d2b74c6a33014fb2880bd46f5729d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Kum:
+        m_Texture: {fileID: 2800000, guid: cb2a655b09215e141b69f85387e0a572, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Ortu:
+        m_Texture: {fileID: 2800000, guid: 1afc2921815a9b64ab52a43e9bd5d229, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Ucurum:
+        m_Texture: {fileID: 2800000, guid: 6d6a174a0b80d73498a5db9851d22a80, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _UcurumN:
+        m_Texture: {fileID: 2800000, guid: 387f8dc74f845f843acb61369ae460bc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Zemin:
+        m_Texture: {fileID: 2800000, guid: c2816c6d82eb7f446a9f5012f9d34fbd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ZeminN:
+        m_Texture: {fileID: 2800000, guid: 0e0c036a0fc165d47acd027825afa43f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AgacSonu: 2000
+    - _KarSiniri: 560
+    - _OrtuVar: 1
+    m_Colors:
+    - _CayirRenk: {r: 0.31711298, g: 0.38410562, b: 0.20906556, a: 1}
+    - _DagKaya: {r: 110, g: 270, b: 0, a: 0}
+    - _Gomme: {r: 0, g: 1, b: 0, a: 0}
+    - _KumRenk: {r: 0.5563933, g: 0.5189478, b: 0.45533055, a: 1}
+    - _KuruRenk: {r: 0.4901088, g: 0.451667, b: 0.31711298, a: 1}
+    - _OrmanRenk: {r: 0.1755816, g: 0.23746115, b: 0.13816991, a: 1}
+    - _OrtuAlan: {r: -4000, g: -4000, b: 0.000125, a: 0}
+    - _TasRenk: {r: 0.4901088, g: 0.47542977, b: 0.451667, a: 1}
+    - _TasRenk2: {r: 0.44297093, g: 0.3929778, b: 0.34064335, a: 1}
+    - _ToprakRenk: {r: 0.34580207, g: 0.293372, b: 0.22658291, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -14,7 +14,7 @@ namespace NU36.Tests
     {
         const string Rota04Path = "Assets/Scenes/Rota04.unity";
         // MD5 recorded before Lab 4 phase 1 (2026-10-19).
-        const string Rota03Md5 = "8d210ec5e8591cda4b0f48473db09e96";
+        const string Rota03Md5 = SahneOzeti.Rota03;
 
         Scene scene;
 
@@ -43,7 +43,7 @@ namespace NU36.Tests
         [Test]
         public void EarlierScenes_AreByteIdentical()
         {
-            Assert.AreEqual("fee5968598add072519e4abffc067647", Md5("Assets/Scenes/Rota02.unity"));
+            Assert.AreEqual(SahneOzeti.Rota02, Md5("Assets/Scenes/Rota02.unity"));
             Assert.AreEqual(Rota03Md5, Md5("Assets/Scenes/Rota03.unity"));
             Assert.AreEqual("d6526b592015a080816b5f6ef43545b9", Md5("Assets/Scenes/SampleScene.unity"));
         }

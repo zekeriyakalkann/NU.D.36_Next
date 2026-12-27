@@ -22,12 +22,15 @@ namespace NU36
         [Tooltip("Grid cells per chunk side (the cell is Boyut / (parcaSayisi · hucre) m).")]
         [SerializeField, Range(4, 120)] int hucre = 50;
         [SerializeField] bool agaclar = true;
+        [Tooltip("Off: only the colliders; the scenery system (ManzaraYeri) draws this land.")]
+        [SerializeField] bool cizim = true;
 
         readonly List<GameObject> uretilen = new List<GameObject>();
         static List<Vector4> agacOnbellek;
 
         public float HucreBoyutu => GeceHaritasi.Boyut / (parcaSayisi * hucre);
         public int ParcaSayisi => parcaSayisi;
+        public bool Cizim { get => cizim; set => cizim = value; }
         public bool Hazir => uretilen.Count > 0;
 
         void OnEnable() => Olustur();
@@ -42,7 +45,7 @@ namespace NU36
             int n = parcaSayisi * hucre;
             float adim = GeceHaritasi.Boyut / n;
             float[] izgara = YukseklikIzgarasi(n, adim);
-            var agacListesi = agaclar ? AgacParcalari(parca) : null;
+            var agacListesi = agaclar && cizim ? AgacParcalari(parca) : null;
             int agacSayisi = 0;
             for (int j = 0; j < parcaSayisi; j++)
                 for (int i = 0; i < parcaSayisi; i++)
@@ -88,7 +91,9 @@ namespace NU36
             go.layer = gameObject.layer;
             go.transform.SetParent(transform, false);
             go.GetComponent<MeshFilter>().sharedMesh = m;
-            go.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            var r = go.GetComponent<MeshRenderer>();
+            r.sharedMaterial = mat;
+            r.enabled = cizim;
             uretilen.Add(go);
             return go;
         }

@@ -47,8 +47,8 @@ namespace NU36.Tests
             Assert.IsTrue(arazi.KapsiyorMu(ucak.position.x, ucak.position.z));
             Assert.That(AraziUretici.Yukseklik(ucak.position.x, ucak.position.z), Is.LessThan(ucak.position.y - 10f));
             Assert.IsTrue(RenderSettings.fog);
-            Assert.AreEqual("NU36/GradientSky", RenderSettings.skybox.shader.name);
-            Assert.AreEqual(2200f, cam.farClipPlane);
+            Assert.AreEqual("NU36/ManzaraGokyuzu", RenderSettings.skybox.shader.name);
+            Assert.AreEqual(15000f, cam.farClipPlane);
 
             // Every renderer visible, with the terrain shader that compiled for this platform.
             Renderer[] renderers = arazi.GetComponentsInChildren<Renderer>();
@@ -66,6 +66,7 @@ namespace NU36.Tests
             int cocuk0 = arazi.transform.childCount;
             int gc0 = GC.CollectionCount(0);
             ucus.GazAyarla(1f);
+            ucus.enabled = false; // only Adim below moves it: its own Update could cross a chunk border after the window was centred
             var log = new StringBuilder("frame,x,y,z,heading_deg,center_chunk_x,center_chunk_z,ready,pending\n");
             int bosluk = 0, enCokBekleyen = 0, frame = 0;
             float enUzakAdim = 0f;
@@ -125,7 +126,7 @@ namespace NU36.Tests
             Assert.AreEqual(mesh0, MeshSayisi(), "No meshes created while flying");
             Assert.Greater(Vector3.Distance(Vector3.zero, new Vector3(ucak.position.x, 0, ucak.position.z)), 2500f, "Flew more than 2.5 km");
             Assert.AreEqual(0, arazi.GetComponentsInChildren<Collider>().Length);
-            Assert.That(arazi.transform.GetComponentsInChildren<MeshFilter>().All(f => f.sharedMesh.vertexCount == AraziUretici.KoseSayisi(arazi.Hucre)));
+            Assert.That(arazi.transform.GetComponentsInChildren<MeshFilter>().All(f => f.sharedMesh.vertexCount == arazi.ChunkKoseSayisi));
         }
 
         [UnityTest]

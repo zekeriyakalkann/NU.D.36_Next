@@ -125,11 +125,11 @@ namespace NU36.Tests
 
         // ---------------------------------------------------------------- grey box scene (Step 05)
 
-        [TestCase("Assets/Scenes/Rota02.unity", "fee5968598add072519e4abffc067647")]
-        [TestCase("Assets/Scenes/Rota03.unity", "8d210ec5e8591cda4b0f48473db09e96")]
-        [TestCase("Assets/Scenes/Rota04.unity", "af087d445491ebe41ba67b8854e84d5b")]
-        [TestCase("Assets/Scenes/Rota04Hud.unity", "a13583317e0e8c804e205564695d91e7")]
-        [TestCase("Assets/Scenes/Rota05.unity", "b1d4844f7c9d7b54d4ae36ae5f6b1d36")]
+        [TestCase("Assets/Scenes/Rota02.unity", SahneOzeti.Rota02)]
+        [TestCase("Assets/Scenes/Rota03.unity", SahneOzeti.Rota03)]
+        [TestCase("Assets/Scenes/Rota04.unity", SahneOzeti.Rota04)]
+        [TestCase("Assets/Scenes/Rota04Hud.unity", SahneOzeti.Rota04Hud)]
+        [TestCase("Assets/Scenes/Rota05.unity", SahneOzeti.Rota05)]
         public void EarlierScenes_AreByteIdentical(string path, string md5) => Assert.AreEqual(md5, Md5(path));
 
         [Test]

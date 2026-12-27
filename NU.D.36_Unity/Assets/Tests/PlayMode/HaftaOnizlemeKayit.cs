@@ -27,25 +27,7 @@ namespace NU36.Tests
             AudioListener.pause = false;
         }
 
-        static void Kaydet(Camera cam, string dosya)
-        {
-            var hdr = new RenderTexture(En, Boy, 24, RenderTextureFormat.DefaultHDR);
-            RenderTexture eski = cam.targetTexture;
-            cam.targetTexture = hdr;
-            cam.Render();
-            cam.targetTexture = eski;
-            var ldr = new RenderTexture(En, Boy, 0);
-            Graphics.Blit(hdr, ldr);
-            RenderTexture.active = ldr;
-            var tex = new Texture2D(En, Boy, TextureFormat.RGB24, false);
-            tex.ReadPixels(new Rect(0, 0, En, Boy), 0, 0);
-            tex.Apply();
-            RenderTexture.active = null;
-            Directory.CreateDirectory(Dir);
-            File.WriteAllBytes(Path.Combine(Dir, dosya), tex.EncodeToPNG());
-            Object.Destroy(tex);
-            foreach (RenderTexture r in new[] { hdr, ldr }) { r.Release(); Object.Destroy(r); }
-        }
+        static IEnumerator Kaydet(Camera cam, string dosya) => KareKaydi.Cek(cam, Path.Combine(Dir, dosya), En, Boy);
 
         [UnityTest]
         public IEnumerator EveryWeek_Preview()
@@ -60,7 +42,7 @@ namespace NU36.Tests
                     yield return null;
                 Camera cam = Camera.main;
                 Assert.IsNotNull(cam, b.sahne + ": main camera");
-                Kaydet(cam, b.sahne + ".png");
+                yield return Kaydet(cam, b.sahne + ".png");
                 Debug.Log($"[Haftalar] preview {b.sahne}.png");
             }
         }
@@ -83,7 +65,7 @@ namespace NU36.Tests
             float t = Time.realtimeSinceStartup;
             while (Time.realtimeSinceStartup - t < 4f)
                 yield return null;
-            MenuGorselKayit.Kaydet(Camera.main, "Hafta11", En, Boy, gecici);
+            yield return MenuGorselKayit.KaydetKare(Camera.main, "Hafta11", En, Boy, gecici);
             Tasi("Hafta11");
 
             CikarmaGemisi gemi = Object.FindObjectsByType<CikarmaGemisi>(FindObjectsSortMode.InstanceID).First();
@@ -94,7 +76,7 @@ namespace NU36.Tests
             bakis.transform.position = g - gemi.transform.forward * 62f + Vector3.up * 26f + gemi.transform.right * 34f;
             bakis.transform.LookAt(g + Vector3.up * 4f);
             Camera.main.enabled = false;
-            Kaydet(bakis, "Hafta10.png");
+            yield return Kaydet(bakis, "Hafta10.png");
             Debug.Log("[Haftalar] preview Hafta10.png");
 
             yield return SceneManager.LoadSceneAsync("AnaMenu", LoadSceneMode.Single);
@@ -134,7 +116,7 @@ namespace NU36.Tests
                 not.Degistir();
                 yield return null;
                 foreach (Vector2Int boy in new[] { new Vector2Int(1920, 1080), new Vector2Int(1440, 1080) })
-                    MenuGorselKayit.Kaydet(Camera.main, "not_hafta" + h, boy.x, boy.y, klasor);
+                    yield return MenuGorselKayit.KaydetKare(Camera.main, "not_hafta" + h, boy.x, boy.y, klasor);
                 not.Degistir();
             }
             SunumNotu.Temizle();

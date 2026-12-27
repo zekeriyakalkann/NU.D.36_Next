@@ -2769,7 +2769,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 3520518399117955780, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
+  - {fileID: 2100000, guid: 651a958255ccc41489ab33ee45401d89, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5265,6 +5265,7 @@ MonoBehaviour:
   duman: {fileID: 6462894042535977812}
   egilen: {fileID: 6993792995434073333}
   egilme: {x: 6, y: 0, z: 9}
+  serbestHedef: 0
 --- !u!1 &8614269097309937398
 GameObject:
   m_ObjectHideFlags: 0
@@ -5394,11 +5395,11 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -7752290007161701606, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
-  - {fileID: 2781410738928257789, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
-  - {fileID: 595301776619799988, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
-  - {fileID: 3520518399117955780, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
-  - {fileID: -1362402942781197322, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
+  - {fileID: 2100000, guid: e4cb99b26dd6b934fb1c4ad2f0d945a8, type: 2}
+  - {fileID: 2100000, guid: 9c01feb932623254c8d333236f2d5baf, type: 2}
+  - {fileID: 2100000, guid: 42abdbe74156c1a418658ebaac5132ae, type: 2}
+  - {fileID: 2100000, guid: 651a958255ccc41489ab33ee45401d89, type: 2}
+  - {fileID: 2100000, guid: e52b0000e0e89fc489068e31443a67f0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5550,9 +5551,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2781410738928257789, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
-  - {fileID: 595301776619799988, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
-  - {fileID: -7752290007161701606, guid: d0a3c4726d378574595850aadffb20c8, type: 3}
+  - {fileID: 2100000, guid: 9c01feb932623254c8d333236f2d5baf, type: 2}
+  - {fileID: 2100000, guid: 42abdbe74156c1a418658ebaac5132ae, type: 2}
+  - {fileID: 2100000, guid: e4cb99b26dd6b934fb1c4ad2f0d945a8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

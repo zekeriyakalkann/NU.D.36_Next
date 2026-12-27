@@ -15,7 +15,7 @@ namespace NU36.Tests
     {
         const string Rota03Path = "Assets/Scenes/Rota03.unity";
         // MD5 of the scene files before the terrain work (recorded 2026-10-19).
-        const string Rota02Md5 = "fee5968598add072519e4abffc067647";
+        const string Rota02Md5 = SahneOzeti.Rota02;
         const string SampleSceneMd5 = "d6526b592015a080816b5f6ef43545b9";
 
         Scene scene;
@@ -146,18 +146,19 @@ namespace NU36.Tests
             GameObject ucak = scene.GetRootGameObjects().Single(g => g.name == "Uçak");
             Assert.IsNotNull(sonsuz);
             Assert.AreSame(ucak.transform, sonsuz.Hedef);
-            Assert.AreEqual("NU36/LowPolyTerrain", sonsuz.Materyal.shader.name);
+            Assert.AreEqual("NU36/ManzaraArazi", sonsuz.Materyal.shader.name); // new look since 2026-12-27
             Assert.AreEqual(0, arazi.transform.childCount, "Chunks are created at runtime, not saved in the scene");
             Assert.IsNull(arazi.GetComponent<Collider>());
             Camera cam = scene.GetRootGameObjects().Single(g => g.name == "Main Camera").GetComponent<Camera>();
-            Assert.AreEqual(2200f, cam.farClipPlane);
+            Assert.AreEqual(15000f, cam.farClipPlane);
         }
 
+        // Until 2026-12-27 Rota02 had no land; the user then asked for better graphics in weeks 1–3.
         [Test]
-        public void Rota02_HasNoTerrainFogOrSkyChange()
+        public void Rota02_HasTheSameLandAsRota03()
         {
             scene = EditorSceneManager.OpenScene("Assets/Scenes/Rota02.unity", OpenSceneMode.Additive);
-            Assert.IsFalse(scene.GetRootGameObjects().Any(g => g.name == "Arazi" || g.GetComponentInChildren<SonsuzArazi>() != null));
+            Assert.IsTrue(scene.GetRootGameObjects().Single(g => g.name == "Arazi").GetComponent<SonsuzArazi>().Manzara);
         }
     }
 }

@@ -66,10 +66,10 @@ namespace NU36.Tests
             Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.path == Lab9SceneBuilder.ScenePath && s.enabled), "Bölüm 5 in Build Settings");
             Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.path == Lab8SceneBuilder.ScenePath && s.enabled), "Bölüm 4 still in Build Settings");
             // Hashes taken before Lab 9 (Logs/lab9/sahne_md5_once.txt). AnaMenu changed on purpose (MenuTests checks it).
-            Assert.AreEqual("b307549021f4aecb0fe616ed19c7771a", Md5(Lab8SceneBuilder.ScenePath), "Bölüm 4 unchanged");
-            Assert.AreEqual("bbc0599bbc5ebca4ba97d5d3ad41b5a9", Md5("Assets/Scenes/Rota07.unity"), "Rota07 unchanged");
-            Assert.AreEqual("2864ebcaf382e90c2ce17ec78a3bb590", Md5("Assets/Scenes/Bolum3_GriKutu.unity"), "Bolum3_GriKutu unchanged");
-            Assert.AreEqual("b1d4844f7c9d7b54d4ae36ae5f6b1d36", Md5("Assets/Scenes/Rota05.unity"), "Rota05 unchanged");
+            Assert.AreEqual(SahneOzeti.Bolum4_KursunDaglari, Md5(Lab8SceneBuilder.ScenePath), "Bölüm 4 unchanged");
+            Assert.AreEqual(SahneOzeti.Rota07, Md5("Assets/Scenes/Rota07.unity"), "Rota07 unchanged");
+            Assert.AreEqual(SahneOzeti.Bolum3_GriKutu, Md5("Assets/Scenes/Bolum3_GriKutu.unity"), "Bolum3_GriKutu unchanged");
+            Assert.AreEqual(SahneOzeti.Rota05, Md5("Assets/Scenes/Rota05.unity"), "Rota05 unchanged");
         }
 
         [Test]

@@ -26,6 +26,10 @@ namespace NU36
 
         Mesh mesh;
 
+        /// <summary>The hill's shape as plain numbers, for the scenery's height function.</summary>
+        public KirHaritasi.TepeBicimi Bicim =>
+            new KirHaritasi.TepeBicimi(new Vector2(transform.position.x, transform.position.z), yukseklik, yaricap, duzensizlik, tohum, halka, dilim);
+
         public float Yukseklik => yukseklik;
         public float Yaricap => yaricap;
 
@@ -66,7 +70,7 @@ namespace NU36
                     float r = i <= halka ? kenar * i / halka : kenar * 1.06f;
                     float x = Mathf.Cos(aci) * r, z = Mathf.Sin(aci) * r;
                     // Terrain mesh height under the vertex, relative to this object.
-                    float zemin = AraziUretici.YuzeyYuksekligi(transform.position.x + x, transform.position.z + z) - transform.position.y;
+                    float zemin = Zemin(transform.position.x + x, transform.position.z + z) - transform.position.y;
                     float y = i < halka ? zemin + ProfilYuksekligi(x, z)
                             : i == halka ? zemin - 1.5f   // foot slightly below the ground
                             : zemin - etek;               // skirt
@@ -114,6 +118,10 @@ namespace NU36
             mc.sharedMesh = null;
             mc.sharedMesh = mesh;
         }
+
+        // The ground under the hill (in the scenery of Hafta 5 the drawn land already contains the hill itself).
+        static float Zemin(float x, float z) =>
+            ManzaraUretici.Harita is KirHaritasi k ? k.Taban(x, z, out _, out _) : AraziUretici.YuzeyYuksekligi(x, z);
 
         static void Yuz(Vector3 a, Vector3 b, Vector3 c, float tabanY, int j, int no,
             Vector3[] koseler, Vector3[] normaller, Color32[] renkler, ref int k)

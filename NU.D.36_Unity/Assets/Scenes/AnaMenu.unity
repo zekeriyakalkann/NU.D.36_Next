@@ -240,7 +240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26cfa39e9f27b784c8529d4f75e22d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: NU36.Runtime::NU36.AnaMenu
-  arkaplan: {fileID: 2800000, guid: 9f0e66de45303324bbe1ad572939222d, type: 3}
+  arkaplan: {fileID: 2800000, guid: 0f151f008f438574383f9bf44340d4e7, type: 3}
   dugmeSeti: {fileID: 2800000, guid: c885c114cf5097c418aa513ea57ab546, type: 3}
   baslik: NU.D.36
   altBaslik: "B\xF6l\xFCm 5 \xB7 Kartal Ge\xE7idi"
@@ -250,8 +250,8 @@ MonoBehaviour:
     ad: "Hafta 2 \xB7 Rota 02"
     sahne: Rota02
     sayfa: 
-    aciklama: "Vekt\xF6rler ve y\xF6nelim. U\xE7ak balona kendi kendine u\xE7ar, d\xF6n\xFC\u015Fte kanat yat\u0131r\u0131r; u\xE7aksavar\u0131n radar\u0131 u\xE7a\u011F\u0131 g\xF6r\xFC\u015F konisinde arar (sonu\xE7 Console'da).\nKontrol yok: izleme sahnesi."
-    adimlar: "U\xE7ak balona kendi kendine u\xE7ar (HedefeGit)\nYakla\u015F\u0131rken kanad\u0131n\u0131 yat\u0131r\u0131r (KanatYatisi)\nU\xE7aksavar\u0131n radar\u0131 u\xE7a\u011F\u0131 g\xF6r\xFC\u015F konisinde arar\nRadar sonucu Console'da: yaln\u0131z Unity'de g\xF6r\xFCn\xFCr"
+    aciklama: "Vekt\xF6rler ve y\xF6nelim. U\xE7ak balona kendi kendine u\xE7ar, d\xF6n\xFC\u015Fte kanat yat\u0131r\u0131r; u\xE7aksavar\u0131n radar\u0131 u\xE7a\u011F\u0131 g\xF6r\xFC\u015F konisinde arar: g\xF6rd\xFC\u011F\xFCnde yerdeki alan ye\u015Fil, g\xF6rmedi\u011Finde k\u0131rm\u0131z\u0131.\nKontrol yok: izleme sahnesi."
+    adimlar: "U\xE7ak balona kendi kendine u\xE7ar (HedefeGit)\nYakla\u015F\u0131rken kanad\u0131n\u0131 yat\u0131r\u0131r (KanatYatisi)\nYerdeki radar alan\u0131: ye\u015Fil g\xF6r\xFCyor, k\u0131rm\u0131z\u0131 g\xF6rm\xFCyor\nU\xE7aksavar\u0131n namlular\u0131 g\xF6r\xFClen u\xE7a\u011F\u0131 izler"
     onizleme: {fileID: 2800000, guid: e47a246c5e895984e8f745b673024be7, type: 3}
   - hafta: 3
     ad: "Hafta 3 \xB7 Rota 03"

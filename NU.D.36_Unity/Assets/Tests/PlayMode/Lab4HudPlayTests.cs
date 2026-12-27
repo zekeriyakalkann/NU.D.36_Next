@@ -132,20 +132,37 @@ namespace NU36.Tests
                 Texture2D off = Read(rt);
                 canvas.enabled = true;
 
+                // The panels cover the view: the HUD alone on black and on grey. What it covers is the same
+                // in both (against the level itself the olive panel may match the grass).
+                (int maske, CameraClearFlags bayrak, Color renk) = (cam.cullingMask, cam.clearFlags, cam.backgroundColor);
+                foreach (Transform t in canvas.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 31;   // a layer of its own
+                cam.cullingMask = 1 << 31;
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = Color.black;
+                yield return null;
+                yield return null;
+                Texture2D siyah = Read(rt);
+                cam.backgroundColor = new Color(0.5f, 0.5f, 0.5f);
+                yield return null;
+                yield return null;
+                Texture2D gri = Read(rt);
+                (cam.cullingMask, cam.clearFlags, cam.backgroundColor) = (maske, bayrak, renk);
+                bool Orter(int x, int y) => Diff(siyah.GetPixel(x, y), gri.GetPixel(x, y)) < 0.05f;
+
                 File.WriteAllBytes(Path.Combine(dir, $"hud_{r.x}x{r.y}.png"), on.EncodeToPNG());
                 Assert.AreEqual(r.x, on.width);
                 Assert.AreEqual(r.y, on.height);
 
                 // frame body: reference point (50, 900) of the 16:9 frame
                 float s = Mathf.Min(r.x / 1920f, r.y / 1080f);
-                int fx = Mathf.RoundToInt(r.x / 2f + (50f - 960f) * s), fy = Mathf.RoundToInt((1080f - 900f) * s);
-                Assert.Greater(Diff(on.GetPixel(fx, fy), off.GetPixel(fx, fy)), 0.08f, $"frame visible at {r.x}x{r.y}");
+                Assert.IsTrue(Orter(Mathf.RoundToInt(r.x / 2f + (50f - 960f) * s), Mathf.RoundToInt((1080f - 900f) * s)), $"frame visible at {r.x}x{r.y}");
+                Assert.IsFalse(Orter(r.x / 2, r.y * 2 / 3), "the middle stays free (and the check can fail)");
                 // dial face: reference point (200, 830) is the speed dial centre
                 int dx0 = Mathf.RoundToInt(r.x / 2f + (170f - 960f) * s), dy0 = Mathf.RoundToInt((1080f - 790f) * s);
-                Assert.Greater(Diff(on.GetPixel(dx0, dy0), off.GetPixel(dx0, dy0)), 0.15f, $"dial drawn at {r.x}x{r.y}");
+                Assert.IsTrue(Orter(dx0, dy0) && siyah.GetPixel(dx0, dy0).r > 0.3f, $"dial (light face) drawn at {r.x}x{r.y}");
                 // left screen edge, just above the bottom: a side panel on wide screens, the frame itself otherwise
-                Assert.Greater(Diff(on.GetPixel(6, 100), off.GetPixel(6, 100)), 0.08f, $"left edge covered at {r.x}x{r.y}");
-                Assert.Greater(Diff(on.GetPixel(r.x - 7, 100), off.GetPixel(r.x - 7, 100)), 0.08f, $"right edge covered at {r.x}x{r.y}");
+                Assert.IsTrue(Orter(6, 100), $"left edge covered at {r.x}x{r.y}");
+                Assert.IsTrue(Orter(r.x - 7, 100), $"right edge covered at {r.x}x{r.y}");
                 // mission text, top left: the HUD adds pixels there
                 int tx = Mathf.RoundToInt(60f * s), ty = r.y - Mathf.RoundToInt(48f * s);
                 float textDiff = 0f;
@@ -155,6 +172,8 @@ namespace NU36.Tests
 
                 Object.Destroy(on);
                 Object.Destroy(off);
+                Object.Destroy(siyah);
+                Object.Destroy(gri);
                 cam.targetTexture = null;
                 rt.Release();
                 Object.Destroy(rt);

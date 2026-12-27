@@ -194,7 +194,7 @@ Plan: `Lab11_Plan.md`. State: `Lab11_Implementation.md`.
 Plan: `Lab12_Plan.md`. State: `Lab12_Implementation.md`. Balance note: `Lab12_Denge_Notu.md`.
 - **Tests:** EditMode `-testFilter NU36.Tests.Lab12Tests`; PlayMode `-testFilter NU36.Tests.Lab12PlayTests` (about 1 min); images (explicit) `-testFilter NU36.Tests.Lab12GorselKayit` → `Logs/lab12/gorsel/`.
 - **Play test:** `OyunTesti/gozlem_formu.html` (instructions, observation form, bug report), then `powershell -ExecutionPolicy Bypass -File Tools\Denge\kayitlari_topla.ps1` → `OyunTesti/sonuc/sonuc.html`. Unity must be closed.
-- **Frame time:** `Builds\Windows_Oyun\NU.D.36.exe -nu36-olcum <full path.txt> [-nu36-sure 30] [-nu36-havuzsuz] [-nu36-kalite 0]`; `-force-device-index 1` uses the Intel chip. The game closes itself.
+- **Frame time:** `Builds\Windows_Oyun\NU.D.36.exe -nu36-olcum <full path.txt> [-nu36-sure 30] [-nu36-havuzsuz] [-nu36-kalite 0] [-nu36-sahne <scene>] [-nu36-kapat arazi,bitki]`; `-force-device-index 1` uses the Intel chip. The game closes itself.
 - **Profiler:** `BuildCommands.BuildWindowsProfil` → `Builds/Windows_Profil/`; add `-nu36-profil <file.raw> -nu36-sure 5`. Report: `-executeMethod NU36.Editor.Lab12Profil.Rapor -nu36Raw <file.raw> -nu36Cikti <file.txt>` (batch); window: `Lab12Profil.PencereAc -nu36Raw <file.raw>` (visible editor).
 
 ## Lab 13: Sortie Tamam (release)
@@ -215,3 +215,27 @@ Details: `Haftalar_Menusu.md` (D-139 … D-141).
 - **New previews:** `-runTests -testPlatform PlayMode -testFilter NU36.Tests.HaftaOnizlemeKayit` → `Assets/UI/Haftalar/*.png`, then the command above.
 - **Tests:** EditMode `-testFilter NU36.Tests.MenuTests`; PlayMode `-testFilter "NU36.Tests.MenuPlayTests;NU36.Tests.HaftalarTurTests"`.
 - **Player:** `BuildWindowsOyun` → `Builds/Windows_Oyun/NU.D.36.exe` (menu first, every week).
+
+## Look of Hafta 1–3 (2026-12-27)
+Details: `Hafta1-3_Gorsel.md`. Editor menu **NU36 → Görsel → Hafta 1–3 Görünümünü Uygula**, or in batch mode (Editor closed):
+
+```
+Unity.exe -batchmode -projectPath "<workspace>\NU.D.36_Unity" -executeMethod NU36.Editor.Hafta123Gorsel.Uygula -logFile "<workspace>\Logs\hafta123\uygula.log"
+```
+
+It updates `Assets/Manzara` in place and saves only Rota02 and Rota03. Run it again after the Lab 2 or Lab 3 scene builder. If a scene file changes, put its new MD5 into `SahneOzeti` (`Tests/EditMode/Hafta123Tests.cs`).
+
+- Pictures and frame times → `Logs/hafta123/`: `-runTests -testPlatform PlayMode -testFilter NU36.Tests.Hafta123GorselKayit`
+- Sky and foliage pictures again (absolute paths): `blender.exe --background --factory-startup --disable-autoexec --python Tools/Blender/manzara/gokyuzu.py -- <8k.hdr> <Gokyuzu_Kumulus.exr> 8192` and `… bitki_dokulari.py -- <output folder>`.
+
+## Look of Hafta 4–13 (2026-12-27)
+Details: `Hafta4-13_Gorsel.md`. Editor menu **NU36 → Görsel**, or in batch mode (Editor closed), `-executeMethod`:
+
+- `NU36.Editor.Hafta456Gorsel.Uygula`: Rota04, Rota04Hud, Rota05, Bolum3_GriKutu.
+- `NU36.Editor.Hafta789Gorsel.Uygula`: Rota07, Bolum4_KursunDaglari, Bolum5_KartalGecidi (one scene: `.Gece`, `.Daglar`, `.Gecit`).
+
+Run them **last**, after any Lab 4–11 scene builder or `Apply`. They can be run again. Afterwards put the new MD5 values of the scene files into `SahneOzeti` (`Tests/EditMode/Hafta123Tests.cs`).
+
+- Pictures → `Logs/gorsel/resim/`: `-runTests -testPlatform PlayMode -testFilter NU36.Tests.HaftaGorselKayit`
+- Cover picture → `Logs/gorsel/resim/menu_*.png`: `-testFilter NU36.Tests.MenuArkaplanKayit`; copy the chosen one to `Assets/UI/menu-arkaplan-ucus.png`, then `NU36.Editor.HaftalarMenu.Guncelle`.
+- Tests: EditMode `NU36.Tests.SonHaftalarGorselTests`, PlayMode `NU36.Tests.SonHaftalarPlayTests`.

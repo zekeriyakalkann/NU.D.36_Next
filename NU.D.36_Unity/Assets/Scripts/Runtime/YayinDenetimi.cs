@@ -110,13 +110,13 @@ namespace NU36
                 yield return Bekle(1f);
                 var ucus = FindAnyObjectByType<UcusKontrol>();
                 Vector3 bas = ucus != null ? ucus.transform.position : Vector3.zero;
-                float son = Time.realtimeSinceStartup + BolumSuresi, enUzun = 0f;
+                float son = Time.realtimeSinceStartup + BolumSuresi, enUzun = 0f, neZaman = 0f;
                 int kare = 0;
                 while (Time.realtimeSinceStartup < son)
                 {
                     yield return null;
                     kare++;
-                    enUzun = Mathf.Max(enUzun, Time.unscaledDeltaTime);
+                    if (Time.unscaledDeltaTime > enUzun) { enUzun = Time.unscaledDeltaTime; neZaman = BolumSuresi - (son - Time.realtimeSinceStartup); }
                 }
                 float yol = ucus != null ? Vector3.Distance(bas, ucus.transform.position) : 0f;
                 yield return Resim($"yayin_bolum{bolum.No}");
@@ -141,8 +141,8 @@ namespace NU36
                 yield return Yuklensin("AnaMenu");
                 bool dondu = FindAnyObjectByType<AnaMenu>() != null;
                 Yaz(string.Format(CultureInfo.InvariantCulture,
-                    "Bölüm {0} ({1}): {2}; {3} kare / {4:F0} s, en uzun kare {5:F1} ms, uçak {6:F0} m gitti; Esc {7}: {8}; ANA MENÜ: {9}",
-                    bolum.No, bolum.Sahne, acildi ? "açıldı" : "AÇILMADI", kare, BolumSuresi, enUzun * 1000f, yol, esc, durdu ? "durdu" : "DURMADI", dondu ? "kapağa döndü" : "DÖNMEDİ"));
+                    "Bölüm {0} ({1}): {2}; {3} kare / {4:F0} s, en uzun kare {5:F1} ms ({10:F1}. saniyede), uçak {6:F0} m gitti; Esc {7}: {8}; ANA MENÜ: {9}",
+                    bolum.No, bolum.Sahne, acildi ? "açıldı" : "AÇILMADI", kare, BolumSuresi, enUzun * 1000f, yol, esc, durdu ? "durdu" : "DURMADI", dondu ? "kapağa döndü" : "DÖNMEDİ", neZaman));
             }
             OlayKaydi.Izin = izin;
             PlayerPrefs.Save();

@@ -46,6 +46,22 @@ Bölüm 5'te kullanılan hazır varlıklar. Yeni indirilenler: kum dokusu (24.11
 - **İnsan figürü:** Gemi prefab'ında tanklar dışındaki her parça temel şekildir. Sahnede adı insanı çağrıştıran nesne yoktur; bu denetimi `Lab9Tests` yapar (`Logs/lab9/harita_olcumu.txt`). Gemiden yalnız tank iner. Görüntüler: `Logs/lab9/gorsel/`.
 - **Arma, bayrak:** Gemi düz gri; tank ve uçak Bölüm 4'teki gibi işaretsiz.
 
+# VARLIKLAR — Hafta 1–3 görünümü (27.12.2026)
+
+Rota02 ve Rota03 sahnelerinin manzarası. İndirme tarihi: 27.12.2026. İndirilen dosyaların asılları `Indirilenler/Manzara/` klasöründedir (`KAYNAKLAR.txt`).
+
+| Varlık | Proje içindeki yeri | Kaynak bağlantısı | Lisans | Değiştirildi mi |
+|---|---|---|---|---|
+| Gökyüzü: `Gokyuzu_Kumulus.exr` | `Manzara/Dokular` | Poly Haven, "Kloofendal 48d Partly Cloudy (Pure Sky)", **Greg Zaal**, gökyüzü düzenlemesi **Jarod Guest**: https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | CC0 | Evet: ufkun altı kesildi, güneş diski kaldırıldı ve en parlak değerler sınırlandı (`Tools/Blender/manzara/gokyuzu.py`); oyunda mavi tonu hafif değiştirildi |
+| Çayır dokusu: `rocky_terrain_02`; 2K, Diffuse ve Normal (GL) | `Manzara/Dokular` | Poly Haven, **Amal Kumar**: https://polyhaven.com/a/rocky_terrain_02 | CC0 | Hayır: dosyalar aynen; renk tonu gölgelendiricide verilir |
+| Yakın zemin dokusu: `forrest_ground_01`; 2K, Diffuse ve Normal (GL) | `Manzara/Dokular` | Poly Haven, **Rob Tuytel**: https://polyhaven.com/a/forrest_ground_01 | CC0 | Hayır (aynı) |
+| Kar dokusu: `snow_02`; 2K, Diffuse | `Manzara/Dokular` | Poly Haven, **Rob Tuytel**: https://polyhaven.com/a/snow_02 | CC0 | Hayır (aynı) |
+| Kaya, yamaç ve kum dokuları: `aerial_rocks_02`, `cliff_side`, `coast_sand_01` | `Bolum4/Dokular`, `Bolum5/Dokular` | Poly Haven: https://polyhaven.com (her dokunun bağlantısı yukarıdaki Bölüm 4 ve 5 tablolarında) | CC0 | Hayır (aynı) |
+
+Kendi yapımımız: dal, yaprak ve ot resimleri (`Tools/Blender/manzara/bitki_dokulari.py` ile çizildi), ağaç, çalı, kaya, balon donanımı ve mevzi modelleri (`Scripts/Editor/ManzaraVarliklari.cs`, `Hafta123Gorsel.cs`), gürültü ve dalga dokuları, bütün gölgelendiriciler (`Manzara/Shaderlar`). İnsan figürü, bayrak ve arma yoktur; balonun kırmızı-krem dilimleri bir işaret taşımaz.
+
+**Hafta 4–13 (27.12.2026):** aynı dosyalar kullanılır; yeni indirme yoktur. Kendi yapımımız olan ekler: örtü haritaları (`Manzara/Dokular/Ortu_*.png`, `Scripts/Editor/OrtuHaritasi.cs`), pist, kamp, mühimmat mevzii, dinleyici ve deniz kayası modelleri (`HaftaYapilari.cs`, `Hafta789Gorsel.cs`), yapı yüzeyleri (`Manzara/Shaderlar/YapiYuzeyi.shader`) ve menünün kapak resmi (`UI/menu-arkaplan-ucus.png`, oyunun içinden çekildi).
+
 # Yapımcılar ve yazı tipleri (Hafta 13)
 Poly Haven dokularının yapımcıları, sitenin kendi kaydından (17.12.2026): `cliff_side`: James Ray Cock, Dario Barresi (fotoğraf), Jenelle van Heerden (işleme); `aerial_rocks_02`, `aerial_grass_rock`, `coast_sand_01`: Rob Tuytel; `gravel_road`: Amal Kumar.
 

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Ot
+  m_Shader: {fileID: 4800000, guid: e22ca0c051b7a6842802c1d79044a8bc, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _CIM_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 7aeb937fbf24cce478cfe591d400976a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cim: 1
+    - _Cull: 0
+    - _Gecirgen: 0.25
+    - _Kesme: 0.3
+    - _Salinim: 0.08
+    m_Colors:
+    - _BaseColor: {r: 0.8962438, g: 0.8860039, b: 0.93092453, a: 1}
+    - _IkinciRenk: {r: 1.1839929, g: 0.95468706, b: 1.2381744, a: 1}
+    - _Solma: {r: -2, g: -1, b: 52, a: 92}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

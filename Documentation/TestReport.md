@@ -433,3 +433,14 @@ BLOCKED / USER: play test with three people (hit map, threshold, fighter tuning,
 - **Player from the 1.0.1 zip (`-nu36-yayin`):** cover with "Sürüm 1.0.1", credits, five chapters opened, Esc and ANA MENÜ, ÇIKIŞ (exit code 0), 0 error messages. Longest frame 10.4–17.9 ms, once 34.5 ms in Bölüm 5 while the computer had little free memory (0.5 GB during the test run before); earlier runs 10.7–13.1 ms. Report `Logs/lab13/zipten101/`.
 - **Pictures looked at:** the list with the Hafta 10 card at 4:3; the F1 note over the HUD of Rota05, Rota07 and Bölüm 5 at 16:9 and 4:3 (after moving it up, nothing hidden); the four new previews.
 - **NOT TESTED:** presenting with the keyboard in the built player (F1 pressed by a person).
+
+## 23. Görünüm yenilemesi / better graphics, Hafta 1–13, 2026-12-27
+- **EditMode:** 347 tests, 346 passed, 0 failed, 1 explicit skipped (`Logs/gorsel/tam_edit.xml`).
+- **PlayMode (all weeks, in three parts because a single run was stopped when the computer ran low on memory):** 195 different tests. Hafta 2–6: 98 of 99 passed (`play_a.xml`); Hafta 7–8: 54 of 54 (`play_b.xml`); Hafta 9–13, menu and the new tests: 42 of 42 (`play_c.xml`). The one failure, `Lab4HudPlayTests.Screenshots_AtFourResolutions…`, compared single pixels of the olive panel with the grass behind it; the panel was there (picture looked at). The check now uses two flat backgrounds; the class then passed twice, 4 of 4 (`hud.xml`). No game code changed after the three parts.
+- **New tests:** `SonHaftalarGorselTests` (wiring, materials and shaders, drawn land within 0.15 m of the Terrain collider at 3 000 points, night land, plants off runways, rails and beach, guns), `SonHaftalarPlayTests` (six scenes in play: land in the first frame, plants drawn, drawn ground within 0.3 m of what a ray meets, shared settings put back on leaving).
+- **Pictures looked at** (`Logs/gorsel/resim/`): Hafta 4–9, cover, all week previews.
+- **Found and fixed:** drawn ground up to 20 m from the collider at the foot of cliffs (D-199); sound locator of Rota05 under the ground (D-195).
+- **Built player** (`Builds/Windows_Oyun`, self-check `-nu36-yayin`, `Logs/gorsel/oyuncu/yayin.txt`): all five chapters open, run 8 s, pause with Esc and return to the cover; no error messages. Pictures looked at.
+- **Frame times** (`Hafta4-13_Gorsel.md` §5): RTX 3050 at high graphics, median at most 13.0 ms, longest 16.8 ms. Intel UHD at low graphics: Bölüm 5 at its most crowded 57 ms on average before the fix of D-201, 27.8 ms after it (longest 32.6 ms); Rota03 has single frames up to 34.2 ms (target 33.3 ms). Intel UHD at high graphics: 120 ms, not playable.
+- **After D-201/D-202, on the final code:** EditMode 346 of 346, 1 explicit skipped (`tam_edit3.xml`); PlayMode Hafta 2–6 99 of 99 (`play_a2.xml`), Hafta 7–8 54 of 54 (`play_b2.xml`), Hafta 9–13 42 of 42 (`play_c2.xml`).
+- **NOT TESTED:** play by keyboard with the new look; whole levels on the Intel chip.

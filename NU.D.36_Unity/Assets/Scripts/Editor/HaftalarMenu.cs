@@ -54,6 +54,8 @@ namespace NU36.Editor
                 e.FindPropertyRelative("onizleme").objectReferenceValue = resim;
                 if (resim != null) resimli++;
             }
+            var kapak = AssetDatabase.LoadAssetAtPath<Texture2D>(MenuSceneBuilder.KapakYolu);   // D-197: the cover shows the game itself
+            if (kapak != null) so.FindProperty("arkaplan").objectReferenceValue = kapak;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene))
@@ -67,7 +69,9 @@ namespace NU36.Editor
     {
         void OnPreprocessTexture()
         {
-            if (!assetPath.Replace('\\', '/').StartsWith(HaftalarMenu.OnizlemeKlasoru + "/"))
+            string yol = assetPath.Replace('\\', '/');
+            bool kapak = yol == MenuSceneBuilder.KapakYolu;
+            if (!kapak && !yol.StartsWith(HaftalarMenu.OnizlemeKlasoru + "/"))
                 return;
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Default;
@@ -75,7 +79,8 @@ namespace NU36.Editor
             ti.wrapMode = TextureWrapMode.Clamp;
             ti.sRGBTexture = true;
             ti.alphaSource = TextureImporterAlphaSource.None;
-            ti.maxTextureSize = 1024;
+            ti.npotScale = TextureImporterNPOTScale.None;
+            ti.maxTextureSize = kapak ? 4096 : 1024;
             ti.textureCompression = TextureImporterCompression.CompressedHQ;
         }
     }

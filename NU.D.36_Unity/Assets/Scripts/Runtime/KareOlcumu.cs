@@ -6,6 +6,7 @@ using System.Text;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Profiling;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace NU36
@@ -17,6 +18,8 @@ namespace NU36
     /// guns firing without a pause and a guided bomb every 1.5 s, while the guard fighters attack. Ships, fighters and the
     /// aircraft get so much health that the crowd stays. Options: <c>-nu36-havuzsuz</c> (no object pool, for comparison),
     /// <c>-nu36-profil &lt;file.raw&gt;</c> (Profiler recording, development build only: keep -nu36-sure short). Then it quits.
+    /// <c>-nu36-sahne Rota03</c> (2026-12-27) measures another scene as it is, with a picture beside the file.
+    /// <c>-nu36-kapat arazi,bitki</c> leaves parts of the picture out, to find what costs the time (see <see cref="Kapat"/>).
     /// </summary>
     public class KareOlcumu : MonoBehaviour
     {
@@ -47,7 +50,69 @@ namespace NU36
             k.cikti = dosya;
             k.profil = Arg("-nu36-profil");
             if (float.TryParse(Arg("-nu36-sure"), NumberStyles.Float, CultureInfo.InvariantCulture, out float s)) k.sure = Mathf.Max(5f, s);
+            string sahne = Arg("-nu36-sahne");
+            if (!string.IsNullOrEmpty(sahne)) { k.StartCoroutine(k.OlcSahne(sahne)); return; }
             k.StartCoroutine(k.Olc(Array.IndexOf(Environment.GetCommandLineArgs(), "-nu36-havuzsuz") < 0));
+        }
+
+        /// <summary>Frame times of a scene that runs by itself (Hafta 2 and 3), low and high graphics.</summary>
+        IEnumerator OlcSahne(string sahne)
+        {
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = -1;
+            Screen.SetResolution(1920, 1080, false);
+            var s = new StringBuilder($"{sahne}, {SystemInfo.graphicsDeviceName}\n");
+            bool tek = int.TryParse(Arg("-nu36-kalite"), out int secilen);
+            for (int kalite = 0; kalite < 2; kalite++)
+            {
+                if (tek && kalite != secilen) continue;
+                QualitySettings.SetQualityLevel(kalite, true);
+                QualitySettings.vSyncCount = 0;
+                yield return SceneManager.LoadSceneAsync(sahne);
+                for (int k = 0; k < 3; k++) yield return null;   // the land is built in Start
+                Kapat();
+                float acilis = Time.realtimeSinceStartup;   // by the clock: the delta of the first frames still holds the loading
+                for (int k = 0; k < 30 || Time.realtimeSinceStartup - acilis < 2f; k++) yield return null;
+                var uzunlar = new StringBuilder();
+                var ms = new System.Collections.Generic.List<float>();
+                for (float t = 0f; t < sure; t += Time.unscaledDeltaTime) 
+                {
+                    yield return null;
+                    ms.Add(Time.unscaledDeltaTime * 1000f);
+                    if (Time.unscaledDeltaTime > 0.05f) uzunlar.Append(string.Format(CultureInfo.InvariantCulture, " {0:F0} ms at {1:F1} s;", Time.unscaledDeltaTime * 1000f, Time.realtimeSinceStartup - acilis));
+                }
+                ms.Sort();
+                s.AppendLine(string.Format(CultureInfo.InvariantCulture, "quality {0} ({1}), {2}x{3}: median {4:F1} ms, 99% {5:F1} ms, longest {6:F1} ms, {7} frames",
+                    kalite, QualitySettings.names[kalite], Screen.width, Screen.height, ms[ms.Count / 2], ms[(int)(ms.Count * 0.99f)], ms[ms.Count - 1], ms.Count));
+                if (uzunlar.Length > 0) s.AppendLine("  over 50 ms (time since the scene opened):" + uzunlar);
+                ScreenCapture.CaptureScreenshot(Path.ChangeExtension(cikti, null) + $"_{kalite}.png");
+                yield return new WaitForSecondsRealtime(0.5f);
+            }
+            File.WriteAllText(cikti, s.ToString());
+            Application.Quit();
+        }
+
+        /// <summary>Switches off what -nu36-kapat names: arazi, su, yapi (by shader), bitki, gok, golge, post, hud, kamera (all but the main one).</summary>
+        static void Kapat()
+        {
+            string liste = Arg("-nu36-kapat");
+            if (string.IsNullOrEmpty(liste)) return;
+            Camera ana = Camera.main;
+            foreach (string p in liste.Split(','))
+                switch (p)
+                {
+                    case "bitki": foreach (BitkiOrtusu b in FindObjectsByType<BitkiOrtusu>(FindObjectsInactive.Exclude)) b.enabled = false; break;
+                    case "gok": ana.clearFlags = CameraClearFlags.SolidColor; break;
+                    case "golge": foreach (Light l in FindObjectsByType<Light>(FindObjectsInactive.Exclude)) l.shadows = LightShadows.None; break;
+                    case "post": ana.GetUniversalAdditionalCameraData().renderPostProcessing = false; break;
+                    case "hud": foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsInactive.Exclude)) c.enabled = false; break;
+                    case "kamera": foreach (Camera c in FindObjectsByType<Camera>(FindObjectsInactive.Exclude)) if (c != ana) c.enabled = false; break;
+                    default:
+                        string ad = p == "arazi" ? "NU36/ManzaraArazi" : p == "su" ? "NU36/ManzaraSu" : "NU36/YapiYuzeyi";
+                        foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsInactive.Include))
+                            if (r.sharedMaterial != null && r.sharedMaterial.shader.name == ad) r.forceRenderingOff = true;
+                        break;
+                }
         }
 
         IEnumerator Olc(bool havuz)
@@ -60,6 +125,9 @@ namespace NU36
             yield return SceneManager.LoadSceneAsync(Sahne);
             yield return null;
             if (int.TryParse(Arg("-nu36-kalite"), out int kalite)) QualitySettings.SetQualityLevel(kalite, true);   // 0 = GRAFİK: DÜŞÜK
+
+            for (int k = 0; k < 3; k++) yield return null;
+            Kapat();
 
             var ucus = FindAnyObjectByType<UcusKontrol>();
             var gorev = FindAnyObjectByType<KartalGecidiGorevi>();

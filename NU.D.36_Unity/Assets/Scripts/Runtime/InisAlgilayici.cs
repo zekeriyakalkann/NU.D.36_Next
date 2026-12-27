@@ -41,7 +41,7 @@ namespace NU36
         bool kalkiyor;   // left the surface at take-off speed; not held down again until the wheels touch
 
         /// <summary>Ground height at (x, z). Replaceable, e.g. by tests.</summary>
-        public Func<float, float, float> ZeminYuksekligi = (x, z) => AraziUretici.YuzeyYuksekligi(x, z);
+        public Func<float, float, float> ZeminYuksekligi = ZeminOlcer.Kaba;
 
         /// <summary>Raised once with the reason when the aircraft crashes.</summary>
         public event Action<string> Cakildi;
@@ -185,6 +185,7 @@ namespace NU36
             SonDususHizi = ucus != null ? -ucus.DikeyHiz : 0f;
 
             string neden = Siniflandir(hiz, Mathf.Abs(pitch - egim), yatis, zeminEgimi, SonDususHizi);
+            if (ZeminOlcer.Suda(p.x, p.z)) neden = "suya düştü";
             if (neden != null)
             {
                 Cakti = true;

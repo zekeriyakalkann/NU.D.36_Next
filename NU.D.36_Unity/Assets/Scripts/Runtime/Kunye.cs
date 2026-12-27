@@ -22,7 +22,9 @@ namespace NU36
             new Varlik("Düşman uçağı", "Aeroplane", "Gilang Romadhan, poly.pizza/m/9VeIc0cybp4", "CC BY 3.0, değiştirildi"),
             new Varlik("Yamaç dokusu", "Cliff Side", "James Ray Cock, Dario Barresi, Jenelle van Heerden (Poly Haven)", "CC0"),
             new Varlik("Zemin dokuları", "Aerial Rocks 02, Aerial Grass Rock, Coast Sand 01", "Rob Tuytel (Poly Haven)", "CC0"),
-            new Varlik("Ray yatağı dokusu", "Gravel Road", "Amal Kumar (Poly Haven)", "CC0"),
+            new Varlik("Orman zemini ve kar dokusu", "Forrest Ground 01, Snow 02", "Rob Tuytel (Poly Haven)", "CC0"),
+            new Varlik("Ray yatağı ve çayır dokusu", "Gravel Road, Rocky Terrain 02", "Amal Kumar (Poly Haven)", "CC0"),
+            new Varlik("Gökyüzü", "Kloofendal 48d Partly Cloudy (Pure Sky)", "Greg Zaal, Jarod Guest (Poly Haven)", "CC0"),
             new Varlik("Müzik", "Determined Pursuit", "Emma_MA (OpenGameArt)", "CC0"),
             new Varlik("Gösterge yazıları", "Inter", "The Inter Project Authors", "SIL OFL 1.1"),
         };

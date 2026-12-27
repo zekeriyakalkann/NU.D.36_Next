@@ -86,6 +86,26 @@ Shader "NU36/GeceGokyuzu"
                 return renk * smoothstep(0.22, 0.0, r) * parlak * goz * _YildizParlakligi;
             }
 
+            float Deger(float3 p)
+            {
+                float3 i = floor(p), f = frac(p);
+                f = f * f * (3 - 2 * f);
+                float4 a = float4(Hash3(i), Hash3(i + float3(1, 0, 0)), Hash3(i + float3(0, 1, 0)), Hash3(i + float3(1, 1, 0)));
+                float4 b = float4(Hash3(i + float3(0, 0, 1)), Hash3(i + float3(1, 0, 1)), Hash3(i + float3(0, 1, 1)), Hash3(i + float3(1, 1, 1)));
+                float4 c = lerp(a, b, f.z);
+                float2 e = lerp(c.xy, c.zw, f.y);
+                return lerp(e.x, e.y, f.x);
+            }
+
+            // The Milky Way: a broad, broken band across the sky.
+            half3 Samanyolu(float3 d)
+            {
+                float u = dot(d, normalize(float3(0.62, 0.38, -0.68)));
+                float n = Deger(d * 5.0 + 40.0) * 0.5 + Deger(d * 11.0 + 60.0) * 0.3 + Deger(d * 27.0 + 80.0) * 0.2;
+                float bant = exp(-u * u * 26.0) * smoothstep(0.28, 0.72, n + 0.12) * (1 - 0.7 * exp(-u * u * 420.0) * smoothstep(0.4, 0.6, n));
+                return half3(0.040, 0.047, 0.066) * bant;
+            }
+
             half4 frag(Varyings input) : SV_Target
             {
                 float3 d = normalize(input.dir);
@@ -94,7 +114,7 @@ Shader "NU36/GeceGokyuzu"
                 if (d.y < 0)
                     col = _Ufuk.rgb * 0.9;
 
-                col += Yildizlar(d) * smoothstep(0.04, 0.3, d.y);
+                col += (Yildizlar(d) + Samanyolu(d) * saturate(_YildizParlakligi * 0.5)) * smoothstep(0.04, 0.3, d.y);
 
                 float3 ay = normalize(_AyYonu.xyz);
                 float c = dot(d, ay);

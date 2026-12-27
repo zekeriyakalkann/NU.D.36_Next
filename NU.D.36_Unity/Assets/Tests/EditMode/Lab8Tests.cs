@@ -197,7 +197,7 @@ namespace NU36.Tests
         {
             Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.path == Lab8SceneBuilder.ScenePath && s.enabled), "Bölüm 4 in Build Settings");
             // Lab 7 Tests check Rota02 … Bolum3_GriKutu; the scenes added since then:
-            Assert.AreEqual("bbc0599bbc5ebca4ba97d5d3ad41b5a9", Md5("Assets/Scenes/Rota07.unity"), "Rota07 unchanged");
+            Assert.AreEqual(SahneOzeti.Rota07, Md5("Assets/Scenes/Rota07.unity"), "Rota07 unchanged");
             // AnaMenu changed on purpose in phase 3 (GÖREVE BAŞLA → Bölüm 4); MenuTests checks it.
         }
 

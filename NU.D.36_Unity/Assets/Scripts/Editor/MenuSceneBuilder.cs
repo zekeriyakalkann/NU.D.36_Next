@@ -16,6 +16,8 @@ namespace NU36.Editor
         public const string SceneName = "AnaMenu";
         public const string ScenePath = "Assets/Scenes/" + SceneName + ".unity";
         public const string ArkaplanYolu = "Assets/UI/menu-arkaplan.png";
+        /// <summary>Cover picture taken in the game (D-197); HaftalarMenu.Guncelle puts it on the cover.</summary>
+        public const string KapakYolu = "Assets/UI/menu-arkaplan-ucus.png";
 
         [MenuItem("NU36/Menu/Create AnaMenu Scene")]
         public static void Create()

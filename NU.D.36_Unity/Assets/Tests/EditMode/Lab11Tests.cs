@@ -142,7 +142,7 @@ namespace NU36.Tests
             // somebody has looked at it. The other shapes are drawn in code.
             string[] bakilan =
             {
-                "Assets/UI/dugme-seti.png", "Assets/UI/menu-arkaplan.png", "Assets/UI/gosterge-ibre.png", "Assets/UI/gaz-kolu-plakasi.png",
+                "Assets/UI/dugme-seti.png", "Assets/UI/menu-arkaplan.png", "Assets/UI/menu-arkaplan-ucus.png", "Assets/UI/gosterge-ibre.png", "Assets/UI/gaz-kolu-plakasi.png",
                 "Assets/UI/gaz-kolu-topuz.png", "Assets/Lab7/UI/gece-hiz-kadrani.png",
             };
             GameObject[] roots = Ac();

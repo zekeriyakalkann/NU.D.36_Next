@@ -41,7 +41,17 @@ namespace NU36.Tests
             return tex;
         }
 
-        internal static void Kaydet(Camera oyun, string ad, int w, int h, string klasor = null)
+        /// <summary>As <see cref="Kaydet"/>, but the game view comes from ordinary frames, so the plants are in it.</summary>
+        internal static IEnumerator KaydetKare(Camera oyun, string ad, int w, int h, string klasor = null)
+        {
+            string gecici = Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "../../Logs/gorsel")), "kare_gecici.png");
+            yield return KareKaydi.Cek(oyun, gecici, w, h);
+            var t = new Texture2D(2, 2, TextureFormat.RGB24, false);
+            t.LoadImage(File.ReadAllBytes(gecici));
+            Kaydet(oyun, ad, w, h, klasor, t);
+        }
+
+        internal static void Kaydet(Camera oyun, string ad, int w, int h, string klasor = null, Texture2D hazir = null)
         {
             // Game view (with its post-processing).
             var hdr = new RenderTexture(w, h, 24, RenderTextureFormat.DefaultHDR);
@@ -50,7 +60,7 @@ namespace NU36.Tests
             oyun.targetTexture = null;
             var ldr = new RenderTexture(w, h, 0);
             Graphics.Blit(hdr, ldr);
-            Texture2D zemin = Oku(ldr, TextureFormat.RGB24);
+            Texture2D zemin = hazir != null ? hazir : Oku(ldr, TextureFormat.RGB24);
 
             // UI: every active overlay canvas on a UI camera far from the world.
             var camGo = new GameObject("UiKamera");

@@ -50,3 +50,7 @@ Kaynak: kullanıcının isteği (2026-12-18): bütün sahneler adım adım menü
 - **Dönüş:** Esc → ANA MENÜ ile dönünce liste açılır, **sıradaki hafta** seçili gelir (son hafta kendisi).
 - Düğme adları `Hafta_<no>` (eskiden `Bolum_<sahne>`; üç satır aynı sahneyi açtığı için). Değişen sahne yalnız `AnaMenu.unity`.
 - Görseller: `Logs/haftalar/gorsel/tum_haftalar_*.png`, `not_hafta5/7/11_*.png` (`HaftaOnizlemeKayit.PresentationNote_Images`).
+
+## 6. Görünüm yenilemesi (2026-12-27)
+- **Kapak resmi:** `Assets/UI/menu-arkaplan-ucus.png`, oyunun içinden çekildi (Rota07'de şafak). Eski `menu-arkaplan.png` duruyor. `HaftalarMenu.Guncelle` yeni resmi menüye bağlar.
+- **Önizlemeler** yeni görünümle yeniden çekildi. `HaftaOnizlemeKayit` artık normal karelerden resim alır, çünkü `Camera.Render` bitkileri çizmez. Kapak değişirse Hafta 12 ve 13 önizlemeleri için bu testi `HaftalarMenu.Guncelle`'den sonra bir kez daha çalıştırın.

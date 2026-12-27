@@ -15,7 +15,7 @@ namespace NU36.Tests
     {
         const string HudPath = "Assets/Scenes/Rota04Hud.unity";
         // MD5 of Rota04.unity before the HUD work (recorded 2026-10-20, after Lab 4 phase 2).
-        const string Rota04Md5 = "af087d445491ebe41ba67b8854e84d5b";
+        const string Rota04Md5 = SahneOzeti.Rota04;
 
         Scene scene;
 
@@ -118,8 +118,8 @@ namespace NU36.Tests
             string[] paths = EditorBuildSettings.scenes.Select(s => s.path).ToArray();
             Assert.AreEqual(HudPath, paths[4], "Rota04Hud is the fifth scene");
             Assert.AreEqual(Rota04Md5, Md5("Assets/Scenes/Rota04.unity"), "Rota04 must stay byte-identical");
-            Assert.AreEqual("fee5968598add072519e4abffc067647", Md5("Assets/Scenes/Rota02.unity"));
-            Assert.AreEqual("8d210ec5e8591cda4b0f48473db09e96", Md5("Assets/Scenes/Rota03.unity"));
+            Assert.AreEqual(SahneOzeti.Rota02, Md5("Assets/Scenes/Rota02.unity"));
+            Assert.AreEqual(SahneOzeti.Rota03, Md5("Assets/Scenes/Rota03.unity"));
             Assert.AreEqual("d6526b592015a080816b5f6ef43545b9", Md5("Assets/Scenes/SampleScene.unity"));
         }
 

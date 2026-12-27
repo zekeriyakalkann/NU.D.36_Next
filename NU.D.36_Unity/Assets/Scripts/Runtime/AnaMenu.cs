@@ -58,9 +58,9 @@ namespace NU36
         {
             new Bolum(2, "Hafta 2 · Rota 02", "Rota02",
                 "Vektörler ve yönelim. Uçak balona kendi kendine uçar, dönüşte kanat yatırır; uçaksavarın radarı uçağı görüş " +
-                "konisinde arar (sonuç Console'da).\nKontrol yok: izleme sahnesi.",
+                "konisinde arar: gördüğünde yerdeki alan yeşil, görmediğinde kırmızı.\nKontrol yok: izleme sahnesi.",
                 "Uçak balona kendi kendine uçar (HedefeGit)\nYaklaşırken kanadını yatırır (KanatYatisi)\n" +
-                "Uçaksavarın radarı uçağı görüş konisinde arar\nRadar sonucu Console'da: yalnız Unity'de görünür"),
+                "Yerdeki radar alanı: yeşil görüyor, kırmızı görmüyor\nUçaksavarın namluları görülen uçağı izler"),
             new Bolum(3, "Hafta 3 · Rota 03", "Rota03",
                 "Pilot koltuğu. Uçağı klavyeyle uç: W / S burun, A / D yatış, Q / E dümen, ↑ / ↓ gaz. Takip kamerası gaza göre " +
                 "açılır; sağlık ve can yazısı.\nSerbest uçuş, görev yok.",
@@ -535,7 +535,7 @@ namespace NU36
             for (int i = 0; i < NU36.Kunye.Hazirlar.Length; i++)
             {
                 NU36.Kunye.Varlik v = NU36.Kunye.Hazirlar[i];
-                float y = 125f + i * 88f;
+                float y = 116f + i * 72f;
                 SigdirMetin(MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Varlik" + i, levha), 0.5f, 0f, y, new Vector2(710f, 36f)),
                     v.Baslik, 25, TextAnchor.MiddleLeft, MenuArayuzu.Krem));
                 SigdirMetin(MenuArayuzu.Metin(MenuArayuzu.Yerlestir(MenuArayuzu.Rt("Yapimci" + i, levha), 0.5f, 0f, y + 33f, new Vector2(710f, 34f)),

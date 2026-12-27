@@ -281,6 +281,18 @@ namespace NU36
             return new Vector3(-hx, 2f * e, -hz).normalized;
         }
 
+        /// <summary>1 on farmland (flat, low, dry ground outside the villages and the airfield), for the drawn land and its plants.</summary>
+        public static float Tarla(float x, float z)
+        {
+            float d = NehirUzakligi(x, z);
+            if (d < 75f || x * x + z * z > 3000f * 3000f) return 0f;
+            float t = Mathf.InverseLerp(0.02f, 0.08f, AraziUretici.Fbm(x / 900f - 9f, z / 900f + 2f, 2, 541u));
+            if (t <= 0f || PistMaskesi(x, z) > 0f) return 0f;
+            t *= Mathf.InverseLerp(105f, 135f, KoyUzakligi(x, z)) * Mathf.InverseLerp(30f, 45f, MevziUzakligi(x, z)) * Mathf.InverseLerp(20f, 6f, TepeKatkisi(x, z));
+            if (t <= 0f) return 0f;
+            return t * Mathf.InverseLerp(0.975f, 0.988f, Normal(x, z, 8f).y);
+        }
+
         // ---- masks for colour and forest -------------------------------------------------------------------------------
 
         public static float KoyUzakligi(float x, float z)

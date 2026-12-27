@@ -28,16 +28,16 @@ Material:
     - _AyBoyutu: 1.6
     - _AyParlakligi: 5
     - _Egri: 0.45
-    - _Hale: 0.6
+    - _Hale: 1
     - _Safak: 0
-    - _YildizParlakligi: 2.2
-    - _YildizYogunlugu: 0.045
+    - _YildizParlakligi: 3.4
+    - _YildizYogunlugu: 0.07
     m_Colors:
     - _AyRengi: {r: 0.95, g: 0.96, b: 1, a: 1}
     - _AyYonu: {r: 0.3584006, g: 0.52991927, b: 0.7685926, a: 0}
     - _SafakRengi: {r: 1, g: 0.54999995, b: 0.27999997, a: 1}
     - _SafakYonu: {r: 1, g: 0, b: 0, a: 0}
-    - _Tepe: {r: 0.01, g: 0.014, b: 0.03, a: 1}
-    - _Ufuk: {r: 0.075, g: 0.09, b: 0.12, a: 1}
+    - _Tepe: {r: 0.055, g: 0.085, b: 0.17, a: 1}
+    - _Ufuk: {r: 0.105, g: 0.135, b: 0.19, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
