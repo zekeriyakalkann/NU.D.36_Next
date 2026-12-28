@@ -1,6 +1,6 @@
 # NU.D.36 · Sürüm 1.0.1
 
-**Tarih:** 18.12.2026 · **Platform:** Windows 10/11, 64 bit
+**Tarih:** 28.12.2026 (ilk paket 18.12.2026) · **Platform:** Windows 10/11, 64 bit
 
 Çalıştırmak için klasörü zip'ten çıkar ve `NU.D.36.exe` dosyasını aç. Kurulum gerekmez.
 
@@ -9,13 +9,15 @@
 - Her haftanın kartında "Sunumda göster" adımları var.
 - Listeden açılan bir haftada F1 o haftanın adımlarını ekranın sağında gösterir ve gizler.
 - Bir haftadan Esc → ANA MENÜ ile dönünce sıradaki hafta seçili gelir; sunum Enter ile ilerler.
+- Görünüm bütün haftalarda yenilendi (27.12.2026): dokulu arazi, ağaçlar, su, gökyüzü ve ışık; yapılar, uçaksavarlar, gemiler, gece görevi ve kapak resmi. Görevler ve oynanış değerleri değişmedi.
+- GRAFİK: DÜŞÜK yeni görünümde tümleşik ekran kartları için hafifletildi: Bölüm 5'in en kalabalık anında Intel UHD ile kare başına yaklaşık 27 ms (kısa ölçüm).
 
 ## Düzeltilenler
-- Yok (1.0.0'dan beri hata bildirilmedi).
+- Sınır Hattı'nda ses dinleyicisi toprağın içinde kalıyordu; artık zeminin üstünde duruyor.
 
 ## Bilinen hatalar ve eksikler
 - Denge testi bekliyor: itibar eşikleri ve avcıların saldırganlığı henüz gerçek oyuncularla denenmedi.
-- Intel UHD gibi tümleşik ekran kartlarında yüksek grafik ağır çalışır (kare başına yaklaşık 68 ms). Seçeneklerden GRAFİK: DÜŞÜK yapılmalı.
+- Intel UHD gibi tümleşik ekran kartlarında yüksek grafik ağır çalışır (Bölüm 5'te kare başına yaklaşık 119 ms). Seçeneklerden GRAFİK: DÜŞÜK yapılmalı.
 - Sınır Hattı'ndaki uçak yine NU.D.36'dır; dersin Hurricane modeli elimizde yoktu.
 - Hafta 2 ve 3'ün radar ve can sonuçları yalnız Unity Console'a yazılır, derlenmiş oyunda görünmez.
 - Serbest uçuşta bitirilen bölüm de itibar kazandırır.
